@@ -4,7 +4,7 @@
 
 ## Ce qu’elle montre
 
-**Projet**, en haut, choisit entre **Tous mes projets** et un projet ; le choix est gardé dans l’adresse : un lien montre la même chose à qui peut la voir.
+**Projet**, en haut, choisit entre **Tous mes projets** et un projet ; le choix est gardé dans l’adresse : un lien montre la même chose à qui peut la voir. Au-delà de cinquante projets, un champ de recherche sous la liste trouve les autres.
 
 | Carte                                  | Ce qu’elle compte                                                                                  |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -20,7 +20,7 @@ Un graphique montre ses 50 plus grands groupes, et compte le reste ensemble sous
 
 ## Vos propres graphiques
 
-**Ajouter un graphique** demande quoi compter et comment le montrer. Le menu d’un graphique (**⋮**) le modifie, le monte ou le descend, ou le supprime. Vos graphiques sont à vous seul : personne d’autre ne les voit, et chacun organise sa propre page. Vous pouvez en garder jusqu’à 30.
+**Ajouter un graphique** demande quoi compter et comment le montrer. Le menu d’un graphique (**⋮**) le modifie, le monte ou le descend, ou le supprime ; sa poignée et son coin [organisent la page](#organiser-la-page). Vos graphiques sont à vous seul : personne d’autre ne les voit, et chacun organise sa propre page. Vous pouvez en garder jusqu’à 30.
 
 | Choix        | Ce qu’il règle                                                                                                                                                                                                      |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -37,6 +37,15 @@ Un graphique qui suit la page propose les propriétés de l’instance ; épingl
 La première modification fait des sept graphiques par défaut les vôtres, que vous modifiez ensuite comme les autres. **Revenir aux graphiques par défaut** supprime les vôtres définitivement et ramène les sept.
 
 Si vous perdez _Voir les statistiques_ dans le projet auquel un graphique est épinglé, le graphique le dit et ne montre plus rien, jusqu’à ce que vous le supprimiez.
+
+## Organiser la page
+
+La page est une grille de quatre colonnes sur un grand écran, deux sur une tablette et une sur un téléphone. Un graphique prend une à quatre colonnes et une à quatre rangées ; les graphiques se suivent, et un plus petit comble le trou laissé par un plus grand.
+
+- **Déplacer un graphique** par la poignée devant son titre : faites-le glisser sur le graphique dont il prend la place. Au clavier, appuyez sur Espace sur la poignée, déplacez avec les flèches, puis Espace pour le déposer (Échap le remet à sa place).
+- **Redimensionner un graphique** par son coin en bas à droite : faites-le glisser, le graphique s’aligne sur les colonnes et les rangées. Au clavier, les flèches sur le coin changent la largeur (gauche et droite) et la hauteur (haut et bas).
+
+Ce qui ne tient pas dans un graphique défile à l’intérieur. Sur un écran plus étroit, un graphique garde sa hauteur et prend les colonnes disponibles ; sa largeur revient sur un écran plus large.
 
 ## Ce qui est compté
 

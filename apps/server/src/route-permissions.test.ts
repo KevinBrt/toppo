@@ -82,6 +82,7 @@ const OPEN_API_ROUTES = [
   'GET /api/v1/statistics/dashboard',
   'PUT /api/v1/statistics/dashboard',
   'GET /api/v1/statistics/fields',
+  'GET /api/v1/statistics/projects',
   'GET /api/v1/setup',
   'POST /api/v1/setup',
 ];

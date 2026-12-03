@@ -2,10 +2,13 @@ import {
   type StatisticDashboardRequest,
   type StatisticDashboardResponse,
   type StatisticFieldsResponse,
+  type StatisticProjectsQuery,
+  type StatisticProjectsResponse,
   type StatisticsQuery,
   type StatisticsResponse,
   statisticDashboardResponseSchema,
   statisticFieldsResponseSchema,
+  statisticProjectsResponseSchema,
   statisticsResponseSchema,
 } from '@toppo-tracker/shared';
 import { z } from 'zod';
@@ -32,6 +35,13 @@ export const Statistics = {
   async get(query: StatisticQuery): Promise<StatisticsResponse> {
     return await apiRequest(`/api/v1/statistics${searchOf(query)}`, {
       schema: statisticsResponseSchema,
+    });
+  },
+
+  /** The projects the caller sees statistics in, searched, with the one already chosen. */
+  async projects(query: StatisticProjectsQuery): Promise<StatisticProjectsResponse> {
+    return await apiRequest(`/api/v1/statistics/projects${searchOf(query)}`, {
+      schema: statisticProjectsResponseSchema,
     });
   },
 

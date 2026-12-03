@@ -1,13 +1,12 @@
 import {
   Button,
-  cn,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@toppo-tracker/ui';
 import { EllipsisVerticalIcon } from 'lucide-react';
-import { useId } from 'react';
+import { type ReactNode, useId } from 'react';
 import { useI18n } from '../../../shared/i18n/i18n-provider.tsx';
 import type { Widget } from '../models/widget.model.ts';
 import { WidgetContent } from './widget-content.tsx';
@@ -22,33 +21,37 @@ export interface WidgetActions {
 }
 
 /**
- * A chart of the dashboard in its card: its title, the project it is pinned to when it is, its
- * actions, and what it shows. A chart of time takes the whole width, the others a column.
+ * A chart of the dashboard in its card, which fills its cell of the grid: the handle it is moved
+ * by, its title, the project it is pinned to when it is, its actions, what it shows, and the
+ * corner it is resized by. What does not fit scrolls inside the card.
  */
 export function WidgetCard({
   widget,
   pageProjectKey,
   actions,
+  handle,
+  resizer,
 }: {
   widget: Widget;
   pageProjectKey: string | undefined;
   actions: WidgetActions;
+  /** The handle the card is dragged by. */
+  handle: ReactNode;
+  /** The corner the card is resized by. */
+  resizer: ReactNode;
 }) {
   const { t } = useI18n();
   const titleId = useId();
-  const wide = widget.shape === 'weeks' || widget.shape === 'flow';
 
   return (
     <section
       aria-labelledby={titleId}
-      className={cn(
-        'flex min-w-0 flex-col gap-4 rounded-xl border border-border bg-surface p-4 shadow-xs sm:p-5',
-        wide && 'lg:col-span-2',
-      )}
+      className="relative flex h-full min-w-0 flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-xs"
     >
-      <div className="flex items-start gap-2">
+      <div className="flex items-center gap-1">
+        <div className="-ml-2 shrink-0">{handle}</div>
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
-          <h2 id={titleId} className="text-sm font-semibold text-foreground">
+          <h2 id={titleId} className="truncate text-sm font-semibold text-foreground">
             {widget.title}
           </h2>
           {widget.projectName ? (
@@ -63,7 +66,7 @@ export function WidgetCard({
               variant="ghost"
               size="icon"
               aria-label={t('statistics.actions', { title: widget.title })}
-              className="-mt-2 -mr-2 shrink-0 text-muted-foreground"
+              className="-mr-2 shrink-0 text-muted-foreground"
             >
               <EllipsisVerticalIcon aria-hidden="true" />
             </Button>
@@ -84,7 +87,14 @@ export function WidgetCard({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <WidgetContent widget={widget} pageProjectKey={pageProjectKey} />
+      <div
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: what scrolls takes the focus, to be scrolled with the keyboard too.
+        tabIndex={0}
+        className="min-h-0 flex-1 overflow-y-auto rounded-md pr-1 focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        <WidgetContent widget={widget} pageProjectKey={pageProjectKey} />
+      </div>
+      {resizer}
     </section>
   );
 }

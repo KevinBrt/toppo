@@ -29,6 +29,8 @@ export interface WidgetForm {
   title: string;
   /** `''` when the chart follows the page's project. */
   projectKey: string;
+  /** The name of that project, for the chart's badge; `''` with no project. */
+  projectName: string;
   shape: StatisticShape;
   measure: StatisticMeasure;
   property: string;
@@ -54,6 +56,7 @@ export function formOf(widget: Widget | null): WidgetForm {
   return {
     title: widget?.title ?? '',
     projectKey: widget?.projectKey ?? '',
+    projectName: widget?.projectName ?? '',
     shape: widget?.shape ?? 'bars',
     measure: question?.measure ?? 'count',
     property: question?.property ?? '',

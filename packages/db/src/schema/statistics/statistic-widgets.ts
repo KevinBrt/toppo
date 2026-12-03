@@ -23,6 +23,9 @@ export const statisticWidgets = pgTable(
     /** The project it is pinned to; null when it follows the page's choice. */
     projectId: uuid('project_id').references(() => projects.id, { onDelete: 'cascade' }),
     shape: text('shape', { enum: STATISTIC_SHAPES }).notNull(),
+    /** The columns and rows it takes in the dashboard's grid. */
+    width: integer('width').notNull().default(2),
+    height: integer('height').notNull().default(2),
     /** Checked by `statisticWidgetDraftSchema` as it is written and as it is read. */
     question: jsonb('question').$type<StatisticQuestion>().notNull(),
     ...timestamps,
@@ -40,6 +43,9 @@ export const statisticWidgets = pgTable(
       'statistic_widgets_shape_check',
       sql`${table.shape} in ('number', 'bars', 'weeks', 'flow')`,
     ),
+    // Mirror STATISTIC_SIZE_MAX (`@toppo-tracker/shared`).
+    check('statistic_widgets_width_check', sql`${table.width} between 1 and 4`),
+    check('statistic_widgets_height_check', sql`${table.height} between 1 and 4`),
     check('statistic_widgets_question_object', sql`jsonb_typeof(${table.question}) = 'object'`),
   ],
 );

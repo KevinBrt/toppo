@@ -1,7 +1,7 @@
 import { DEFAULT_PRIORITIES, DEFAULT_STATUSES } from '@toppo-tracker/core';
 import type { StatisticWidget } from '@toppo-tracker/shared';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import {
   ADA,
   defaultField,
@@ -42,6 +42,8 @@ function ownChart(
     project: null,
     lost: false,
     shape: 'bars',
+    width: 2,
+    height: 2,
     question: { measure: 'count', state: 'all', groupBy: 'status' },
     ...rest,
   };
@@ -304,6 +306,133 @@ describe('the statistics screen', () => {
     await screen.getByRole('menuitem', { name: 'Remove' }).click();
 
     await expect.element(screen.getByText('Your charts could not be saved.')).toBeVisible();
+  });
+
+  it('moves a chart by its handle with the keyboard, and keeps it the same chart', async () => {
+    const fake = server(GRACE, [ownChart(1, 'First'), ownChart(2, 'Second'), ownChart(3, 'Third')]);
+    const { screen } = await renderApp({ path: '/statistics' });
+    await expect.poll(titles).toEqual(['First', 'Second', 'Third']);
+
+    const handle = screen.getByRole('button', { name: 'Move First' });
+    await expect.element(handle).toHaveAttribute('aria-roledescription', 'movable item');
+    handle.element().focus();
+    await userEvent.keyboard(' ');
+    await userEvent.keyboard('{ArrowRight}');
+    await userEvent.keyboard(' ');
+
+    await expect.poll(titles).toEqual(['Second', 'First', 'Third']);
+    await expect.element(screen.getByText('First dropped at position 2 of 3.')).toBeInTheDocument();
+    // Saved under the ids they had: none was made anew.
+    await expect
+      .poll(() => fake.state.statisticWidgets.map(({ id }) => id.slice(-1)))
+      .toEqual(['2', '1', '3']);
+  });
+
+  it('keeps a chart just added the same card once the server has saved it', async () => {
+    server();
+    const { screen } = await renderApp({ path: '/statistics' });
+    await expect.poll(card('Open issues')).toContain('4');
+
+    await screen.getByRole('button', { name: 'Add a chart' }).click();
+    const dialog = screen.getByRole('dialog', { name: 'New chart' });
+    await dialog.getByLabelText('Title').fill('Mine');
+    await dialog.getByRole('button', { name: 'Apply' }).click();
+    const handle = screen.getByRole('button', { name: 'Move Mine' });
+    await expect.element(handle).toBeInTheDocument();
+    const before = handle.element();
+
+    // The server's answer names the chart by an id: its card is not drawn anew for that.
+    await expect
+      .element(screen.getByRole('button', { name: 'Back to the default charts' }))
+      .toBeVisible();
+    await expect.poll(card('Mine')).toContain('New4');
+    expect(screen.getByRole('button', { name: 'Move Mine' }).element()).toBe(before);
+  });
+
+  it('resizes a chart by its corner with the keyboard, within the grid', async () => {
+    const fake = server(GRACE, [ownChart(1, 'First')]);
+    const { screen } = await renderApp({ path: '/statistics' });
+    await expect.poll(titles).toEqual(['First']);
+    const sizes = () => fake.state.statisticWidgets.map(({ width, height }) => [width, height]);
+
+    const corner = screen.getByRole('button', { name: 'Resize First' });
+    await expect
+      .element(corner)
+      .toHaveAccessibleDescription(
+        'Drag, or press the arrow keys: left and right change the width, up and down the height.',
+      );
+    corner.element().focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect.poll(sizes).toEqual([[3, 2]]);
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.poll(sizes).toEqual([[3, 3]]);
+    await expect
+      .element(screen.getByText('First: width 3 of 4, height 3 of 4.'))
+      .toBeInTheDocument();
+
+    // No wider than the grid: nothing more is saved.
+    await userEvent.keyboard('{ArrowRight}');
+    await expect.poll(sizes).toEqual([[4, 3]]);
+    const saved = fake.requests.length;
+    await userEvent.keyboard('{ArrowRight}');
+    await expect
+      .element(screen.getByText('First: width 4 of 4, height 3 of 4.'))
+      .toBeInTheDocument();
+    expect(fake.requests.length).toBe(saved);
+  });
+
+  it('gives each chart the columns and rows of its size', async () => {
+    server(GRACE, [
+      ownChart(1, 'Small', { width: 1, height: 1 }),
+      ownChart(2, 'Large', { width: 4, height: 3 }),
+    ]);
+    await renderApp({ path: '/statistics' });
+    await expect.poll(titles).toEqual(['Small', 'Large']);
+
+    const heightOf = (name: string) =>
+      [...document.querySelectorAll('section')]
+        .find((section) => section.querySelector('h2')?.textContent === name)
+        ?.getBoundingClientRect() ?? { width: 0, height: 0 };
+    expect(heightOf('Large').width).toBeGreaterThan(heightOf('Small').width * 3);
+    expect(heightOf('Large').height).toBeGreaterThan(heightOf('Small').height * 3);
+  });
+
+  it('searches the projects when there are too many to list', async () => {
+    const many = Array.from({ length: 60 }, (_, at) =>
+      fakeProject(`P${String(at).padStart(2, '0')}`, `Project ${String(at).padStart(2, '0')}`),
+    );
+    fakeServer({ user: GRACE, projects: [...many, fakeProject('ZED', 'Zed, the last one')] });
+    const { screen, router } = await renderApp({ path: '/statistics' });
+
+    const choice = screen.getByLabelText('Project');
+    await expect.element(choice.getByRole('option', { name: 'Project 00' })).toBeInTheDocument();
+    await expect
+      .element(choice.getByRole('option', { name: 'Zed, the last one' }))
+      .not.toBeInTheDocument();
+
+    await screen.getByRole('searchbox', { name: 'Search a project' }).fill('zed');
+    await expect
+      .element(choice.getByRole('option', { name: 'Zed, the last one' }))
+      .toBeInTheDocument();
+    await choice.selectOptions('Zed, the last one');
+
+    expect(router.state.location.search).toMatchObject({ project: 'ZED' });
+    // Still chosen once the search is emptied, though past the first fifty.
+    await screen.getByRole('searchbox', { name: 'Search a project' }).fill('');
+    await expect.element(choice.getByRole('option', { name: 'Project 00' })).toBeInTheDocument();
+    await expect.element(choice).toHaveValue('ZED');
+  });
+
+  it('offers no search while every project is listed', async () => {
+    server();
+    const { screen } = await renderApp({ path: '/statistics' });
+
+    await expect
+      .element(screen.getByLabelText('Project').getByRole('option', { name: 'Zeta API' }))
+      .toBeInTheDocument();
+    await expect
+      .element(screen.getByRole('searchbox', { name: 'Search a project' }))
+      .not.toBeInTheDocument();
   });
 
   it('stacks its cards on phones, without scrolling sideways', async () => {

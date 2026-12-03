@@ -50,7 +50,7 @@ export function WeeksChart({
   const several = series.length > 1;
 
   return (
-    <figure className="m-0 flex flex-col gap-3">
+    <figure className="m-0 flex h-full min-h-52 flex-col gap-3">
       <table className="sr-only">
         <caption>{title}</caption>
         <thead>
@@ -85,13 +85,14 @@ export function WeeksChart({
           ))}
         </ul>
       ) : null}
-      <div aria-hidden="true">
-        <div className="flex items-start gap-2">
+      <div aria-hidden="true" className="flex min-h-0 flex-1 flex-col">
+        <div className="flex min-h-0 flex-1 items-start gap-2">
           <span className="w-6 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
             {format(top)}
           </span>
           <div
-            className="flex h-40 min-w-0 flex-1 items-end border-t border-b border-border"
+            // As high as its card lets it be.
+            className="flex h-full min-w-0 flex-1 items-end border-t border-b border-border"
             onPointerLeave={() => setPointed(null)}
           >
             {weeks.map(({ key, values }) => (

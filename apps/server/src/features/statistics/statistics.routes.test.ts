@@ -8,6 +8,7 @@ import {
   type StatisticsResponse,
   statisticDashboardResponseSchema,
   statisticFieldsResponseSchema,
+  statisticProjectsResponseSchema,
   statisticsResponseSchema,
 } from '@toppo-tracker/shared';
 import { eq, sql } from 'drizzle-orm';
@@ -443,6 +444,81 @@ describe('statistics on properties', () => {
   });
 });
 
+describe('the projects one sees statistics in', () => {
+  const projectsOf = async (who: Person, query = '') => {
+    const response = await call('GET', `/api/v1/statistics/projects?${query}`, who);
+    expect(response.statusCode, response.body).toBe(200);
+    return statisticProjectsResponseSchema.parse(response.json());
+  };
+  const keys = async (who: Person, query = '') =>
+    (await projectsOf(who, query)).projects.map(({ key }) => key);
+
+  // APP was made above, for a property of its own.
+  it('are listed by name, archived ones aside, to those who reach them', async () => {
+    expect(await projectsOf('ada')).toStrictEqual({
+      projects: [
+        { key: 'APP', name: 'App' },
+        { key: 'OPS', name: 'Operations' },
+        { key: 'WEB', name: 'Website' },
+      ],
+      more: false,
+    });
+    expect(await keys('grace')).toStrictEqual(['WEB']);
+  });
+
+  it('are searched by key or name', async () => {
+    expect(await keys('ada', 'search=opera')).toStrictEqual(['OPS']);
+    expect(await keys('ada', 'search=web')).toStrictEqual(['WEB']);
+    expect(await keys('ada', 'search=nothing')).toStrictEqual([]);
+    // A wildcard is a character like another.
+    expect(await keys('ada', 'search=%25')).toStrictEqual([]);
+  });
+
+  it('answer the project already chosen, archived or out of the search, when it is reached', async () => {
+    expect(await keys('ada', 'include=OLD')).toStrictEqual(['APP', 'OPS', 'WEB', 'OLD']);
+    expect(await keys('ada', 'search=opera&include=WEB')).toStrictEqual(['OPS', 'WEB']);
+    expect(await keys('ada', 'include=WEB')).toStrictEqual(['APP', 'OPS', 'WEB']);
+    // Neither one out of reach, nor one that does not exist.
+    expect(await keys('grace', 'include=OPS')).toStrictEqual(['WEB']);
+    expect(await keys('grace', 'include=NOPE')).toStrictEqual(['WEB']);
+  });
+
+  it('stop at fifty, and say that more match', async () => {
+    const { projects, users } = schema;
+    const [ada] = await context.database.db.select().from(users).where(eq(users.id, ids.ada));
+    expect(ada).toBeDefined();
+    const made = await context.database.db
+      .insert(projects)
+      .values(
+        Array.from({ length: 50 }, (_, at) => ({
+          key: `MANY${String(at).padStart(2, '0')}`,
+          name: `Many ${String(at).padStart(2, '0')}`,
+        })),
+      )
+      .returning({ id: projects.id });
+
+    const answered = await projectsOf('ada');
+    expect(answered.projects).toHaveLength(50);
+    expect(answered.more).toBe(true);
+    expect((await projectsOf('ada', 'search=many 4')).more).toBe(false);
+    // Still answered past the first fifty.
+    expect(await keys('ada', 'include=WEB')).toHaveLength(51);
+
+    for (const { id } of made) {
+      await context.database.db.delete(projects).where(eq(projects.id, id));
+    }
+  });
+
+  it('are kept from those who see statistics nowhere', async () => {
+    expect((await call('GET', '/api/v1/statistics/projects', 'rita')).statusCode).toBe(403);
+    expect((await call('GET', '/api/v1/statistics/projects?include=web', 'ada')).statusCode).toBe(
+      400,
+    );
+    const anonymous = await app.inject({ method: 'GET', url: '/api/v1/statistics/projects' });
+    expect(anonymous.statusCode).toBe(401);
+  });
+});
+
 describe('the charts of one’s statistics', () => {
   const bars = (title: string, projectKey: string | null = null) => ({
     title,
@@ -482,6 +558,60 @@ describe('the charts of one’s statistics', () => {
     expect((await dashboardOf('grace')).map(({ title }) => title)).toStrictEqual(['Only one']);
     expect((await save('grace', [])).statusCode).toBe(204);
     expect(await dashboardOf('grace')).toStrictEqual([]);
+  });
+
+  it('take the size of their shape, or the one given', async () => {
+    const saved = await save('grace', [
+      bars('By status'),
+      { title: 'Open', projectKey: null, shape: 'number', question: {} },
+      { title: 'Flow', projectKey: null, shape: 'flow', question: {} },
+      { ...bars('Wide and tall'), width: 4, height: 3 },
+    ]);
+
+    expect(saved.statusCode, saved.body).toBe(204);
+    expect((await dashboardOf('grace')).map(({ width, height }) => [width, height])).toStrictEqual([
+      [2, 2],
+      [2, 1],
+      [4, 2],
+      [4, 3],
+    ]);
+    for (const size of [{ width: 0 }, { width: 5 }, { height: 0 }, { height: 5 }, { width: 1.5 }]) {
+      const refused = await save('grace', [{ ...bars('Out of the grid'), ...size }]);
+      expect(refused.statusCode, JSON.stringify(size)).toBe(400);
+    }
+    expect((await save('grace', [])).statusCode).toBe(204);
+  });
+
+  it('stay the same charts when saved again with their ids', async () => {
+    expect((await save('grace', [bars('First'), bars('Second')])).statusCode).toBe(204);
+    const [first, second] = await dashboardOf('grace');
+    expect((await save('ada', [bars('Ada’s own')])).statusCode).toBe(204);
+    const [adas] = await dashboardOf('ada');
+
+    // Moved, resized, one added; an id sent twice and another person's are new charts.
+    const again = await save('grace', [
+      { ...bars('Second'), id: second?.id, width: 3 },
+      bars('Third'),
+      { ...bars('First'), id: first?.id },
+      { ...bars('First again'), id: first?.id },
+      { ...bars('Not mine'), id: adas?.id },
+    ]);
+
+    expect(again.statusCode, again.body).toBe(204);
+    const after = await dashboardOf('grace');
+    expect(after.map(({ title, width }) => [title, width])).toStrictEqual([
+      ['Second', 3],
+      ['Third', 2],
+      ['First', 2],
+      ['First again', 2],
+      ['Not mine', 2],
+    ]);
+    expect([after[0]?.id, after[2]?.id]).toStrictEqual([second?.id, first?.id]);
+    expect(new Set(after.map(({ id }) => id)).size).toBe(5);
+    // Ada's chart is still hers, untouched.
+    expect(await dashboardOf('ada')).toMatchObject([{ id: adas?.id, title: 'Ada’s own' }]);
+    expect((await save('grace', [])).statusCode).toBe(204);
+    expect((await save('ada', [])).statusCode).toBe(204);
   });
 
   it('refuse a chart that could not be asked', async () => {

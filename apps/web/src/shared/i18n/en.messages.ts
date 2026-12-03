@@ -435,6 +435,11 @@ export const en = {
     moveUp: 'Move up',
     moveDown: 'Move down',
     remove: 'Remove',
+    resize: 'Resize {title}',
+    resizeHint:
+      'Drag, or press the arrow keys: left and right change the width, up and down the height.',
+    resized: '{title}: width {width} of {max}, height {height} of {max}.',
+    searchProject: 'Search a project',
     shapes: {
       bars: 'Bars',
       number: 'A figure',

@@ -80,6 +80,33 @@ test('an administrator adds a chart of their own, pinned to a project, then goes
   await expect(chart.getByRole('listitem')).toHaveText('New3');
   await expectAccessible(page);
 
+  // Added last: moved up with the keyboard, over the chart above, and made a column wider, both kept.
+  const titles = page.locator('section h2');
+  await expect(titles.last()).toHaveText(`Statuses ${key}`);
+  await page.getByRole('button', { name: `Move Statuses ${key}` }).focus();
+  // Each key once the one before was heard: the move listens to the arrows only once begun.
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('button', { name: `Move Statuses ${key}` })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  // The chart above is partly out of sight: the page scrolls as the chart goes up, an arrow at a
+  // time, until it is over another.
+  const over = page.getByText(new RegExp(`^Statuses ${key} is at position [1-7] of 8.$`));
+  await expect(async () => {
+    await page.keyboard.press('ArrowUp');
+    await expect(over).toBeAttached({ timeout: 500 });
+  }).toPass();
+  await page.keyboard.press('Space');
+  await expect(titles.last()).not.toHaveText(`Statuses ${key}`);
+  await page.getByRole('button', { name: `Resize Statuses ${key}` }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByText(`Statuses ${key}: width 3 of 4, height 2 of 4.`)).toBeAttached();
+  await page.reload();
+  await expect(chart).toBeVisible();
+  await expect(titles.last()).not.toHaveText(`Statuses ${key}`);
+  await expectAccessible(page);
+
   await page.getByRole('button', { name: `Actions for Statuses ${key}` }).click();
   await page.getByRole('menuitem', { name: 'Remove' }).click();
   await expect(chart).toBeHidden();

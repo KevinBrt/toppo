@@ -15,6 +15,8 @@ const widget = (rest: Partial<Widget>): Widget => ({
   projectName: null,
   lost: false,
   shape: 'bars',
+  width: 2,
+  height: 2,
   question: { measure: 'count', state: 'all', groupBy: 'status' },
   ...rest,
 });
@@ -24,6 +26,7 @@ describe('formOf', () => {
     expect(formOf(null)).toMatchObject({
       title: '',
       projectKey: '',
+      projectName: '',
       shape: 'bars',
       measure: 'count',
       barGroup: 'status',

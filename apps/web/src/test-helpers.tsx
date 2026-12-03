@@ -122,6 +122,7 @@ import {
   rolePermissionsRequestSchema,
   type SortOrder,
   STATISTIC_GROUPS_MAX,
+  STATISTIC_PROJECTS_MAX,
   STATISTIC_WEEKS_DEFAULT,
   type StatisticFieldsResponse,
   type StatisticGroup,
@@ -129,6 +130,7 @@ import {
   type StatisticWidget,
   savePluginSettingsRequestSchema,
   statisticDashboardRequestSchema,
+  statisticProjectsQuerySchema,
   statisticsQuerySchema,
   TOPPO_VERSION,
   type UserSummary,
@@ -280,6 +282,8 @@ export interface FakeServerState {
   propertyAdaptations: FakeAdaptation[];
   /** The signed-in user's own charts, in order: none, so the default ones, unless set. */
   statisticWidgets: StatisticWidget[];
+  /** How many charts the fake server made, to give each an id of its own. */
+  statisticWidgetsMade: number;
 }
 
 /** A property as the fake server keeps it, with its options in their order. */
@@ -650,6 +654,7 @@ export function fakeServer(initial: Partial<FakeServerState> = {}): FakeServer {
       properties: [],
       propertyAdaptations: [],
       statisticWidgets: [],
+      statisticWidgetsMade: 0,
       ...initial,
     },
     requests: [],
@@ -874,6 +879,8 @@ export function fakeServer(initial: Partial<FakeServerState> = {}): FakeServer {
     'GET /api/v1/statistics': (_body, search) => asSignedIn(state) ?? statisticsOf(state, search),
     'GET /api/v1/statistics/fields': (_body, search) =>
       asSignedIn(state) ?? statisticFieldsOf(state, search),
+    'GET /api/v1/statistics/projects': (_body, search) =>
+      asSignedIn(state) ?? statisticProjectsOf(state, search),
     'GET /api/v1/statistics/dashboard': () =>
       asSignedIn(state) ?? json({ widgets: state.statisticWidgets }),
     'PUT /api/v1/statistics/dashboard': (body) =>
@@ -2449,6 +2456,41 @@ function statisticFieldsOf(state: FakeServerState, search: URLSearchParams): Res
   });
 }
 
+/** An id for a chart the fake server makes: none it gave before. */
+function fakeWidgetId(state: FakeServerState): string {
+  state.statisticWidgetsMade += 1;
+  return `01a1569b-9900-7000-8000-0000000007${String(state.statisticWidgetsMade).padStart(2, '0')}`;
+}
+
+/** `GET /api/v1/statistics/projects`: the projects one sees statistics in, searched and bounded. */
+function statisticProjectsOf(state: FakeServerState, search: URLSearchParams): Response {
+  const asked = statisticProjectsQuerySchema.safeParse(Object.fromEntries(search));
+  if (!asked.success) {
+    return apiError(400, 'VALIDATION_FAILED');
+  }
+  const reached = state.projects.filter((project) =>
+    can(projectPermissionsFor(state, project) ?? [], 'stats.read'),
+  );
+  if (reached.length === 0) {
+    return apiError(403, 'FORBIDDEN');
+  }
+  const wanted = asked.data.search?.toLowerCase() ?? '';
+  const found = reached
+    .filter(
+      ({ key, name, archived }) =>
+        !archived && (key.toLowerCase().includes(wanted) || name.toLowerCase().includes(wanted)),
+    )
+    .toSorted((left, right) => left.name.localeCompare(right.name));
+  const listed = found.slice(0, STATISTIC_PROJECTS_MAX);
+  const included = reached.filter(
+    ({ key }) => key === asked.data.include && !listed.some((project) => project.key === key),
+  );
+  return json({
+    projects: [...listed, ...included].map(({ key, name }) => ({ key, name })),
+    more: found.length > STATISTIC_PROJECTS_MAX,
+  });
+}
+
 /** `PUT /api/v1/statistics/dashboard`: the user's charts, whole; pinned only where they see statistics. */
 function saveStatisticDashboard(state: FakeServerState, body: Record<string, unknown>): Response {
   const asked = statisticDashboardRequestSchema.safeParse(body);
@@ -2456,7 +2498,8 @@ function saveStatisticDashboard(state: FakeServerState, body: Record<string, unk
     return apiError(400, 'VALIDATION_FAILED');
   }
   const widgets: StatisticWidget[] = [];
-  for (const [at, { projectKey, ...widget }] of asked.data.widgets.entries()) {
+  const known = new Set(state.statisticWidgets.map(({ id }) => id));
+  for (const { projectKey, id, ...widget } of asked.data.widgets) {
     const project = state.projects.find(({ key }) => key === projectKey);
     const reads = project && can(projectPermissionsFor(state, project) ?? [], 'stats.read');
     if (projectKey !== null && !reads) {
@@ -2464,7 +2507,8 @@ function saveStatisticDashboard(state: FakeServerState, body: Record<string, unk
     }
     widgets.push({
       ...widget,
-      id: `01a1569b-9900-7000-8000-0000000007${String(at).padStart(2, '0')}`,
+      // A chart saved with its id stays the same chart; any other is a new one.
+      id: id !== undefined && known.delete(id) ? id : fakeWidgetId(state),
       project: project ? { key: project.key, name: project.name } : null,
       lost: false,
     });

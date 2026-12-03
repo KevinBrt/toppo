@@ -21,6 +21,8 @@ export const getStatisticDashboard = defineQuery({
         id: statisticWidgets.id,
         title: statisticWidgets.title,
         shape: statisticWidgets.shape,
+        width: statisticWidgets.width,
+        height: statisticWidgets.height,
         question: statisticWidgets.question,
         pinned: sql<boolean>`${statisticWidgets.projectId} is not null`,
         reads: sql<boolean>`coalesce(${grantedIn(actor.id, ['stats.read'])}, false)`,

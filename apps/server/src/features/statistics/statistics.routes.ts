@@ -3,6 +3,8 @@ import {
   statisticDashboardResponseSchema,
   statisticFieldsQuerySchema,
   statisticFieldsResponseSchema,
+  statisticProjectsQuerySchema,
+  statisticProjectsResponseSchema,
   statisticsQuerySchema,
   statisticsResponseSchema,
 } from '@toppo-tracker/shared';
@@ -13,10 +15,11 @@ import { saveStatisticDashboard } from './commands/save-statistic-dashboard.comm
 import { getStatisticDashboard } from './queries/get-statistic-dashboard.query.ts';
 import { getStatisticFields } from './queries/get-statistic-fields.query.ts';
 import { getStatistics } from './queries/get-statistics.query.ts';
+import { listStatisticProjects } from './queries/list-statistic-projects.query.ts';
 
 /**
- * Counts and averages of the issues the caller reads, where they see statistics; what charts may
- * be made of; and the caller's own charts.
+ * Counts and averages of the issues the caller reads, where they see statistics; the projects and
+ * fields charts may be made of; and the caller's own charts.
  */
 export function registerStatisticsRoutes(app: FastifyInstance): void {
   const routes = app.withTypeProvider<ZodTypeProvider>();
@@ -40,6 +43,18 @@ export function registerStatisticsRoutes(app: FastifyInstance): void {
       },
     },
     (request) => getStatisticFields.execute(request.executionContext, request.query),
+  );
+
+  routes.get(
+    '/api/v1/statistics/projects',
+    {
+      config: { access: listStatisticProjects.access },
+      schema: {
+        querystring: statisticProjectsQuerySchema,
+        response: { 200: statisticProjectsResponseSchema },
+      },
+    },
+    (request) => listStatisticProjects.execute(request.executionContext, request.query),
   );
 
   routes.get(

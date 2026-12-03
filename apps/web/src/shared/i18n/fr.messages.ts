@@ -451,6 +451,11 @@ export const fr: Messages = {
     moveUp: 'Monter',
     moveDown: 'Descendre',
     remove: 'Supprimer',
+    resize: 'Redimensionner {title}',
+    resizeHint:
+      'Faites glisser, ou utilisez les flèches : gauche et droite changent la largeur, haut et bas la hauteur.',
+    resized: '{title} : largeur {width} sur {max}, hauteur {height} sur {max}.',
+    searchProject: 'Chercher un projet',
     shapes: {
       bars: 'Barres',
       number: 'Un chiffre',

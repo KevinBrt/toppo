@@ -1,5 +1,10 @@
-import type { StatisticDashboardRequest, StatisticWidget } from '@toppo-tracker/shared';
-import type { Widget } from '../models/widget.model.ts';
+import {
+  STATISTIC_DEFAULT_SIZES,
+  STATISTIC_SIZE_MAX,
+  type StatisticDashboardRequest,
+  type StatisticWidget,
+} from '@toppo-tracker/shared';
+import type { Widget, WidgetFields, WidgetSize } from '../models/widget.model.ts';
 
 /** How far back the default charts of time read: the weeks of the flow, the days of the average. */
 export const FLOW_WEEKS = 12;
@@ -24,6 +29,7 @@ export function defaultWidgets(titles: DefaultTitles): Widget[] {
     projectKey: null,
     projectName: null,
     lost: false,
+    ...STATISTIC_DEFAULT_SIZES[rest.shape],
     ...rest,
   });
   return [
@@ -45,6 +51,7 @@ export function widgetOf({ id, project, ...widget }: StatisticWidget): Widget {
   return {
     ...widget,
     key: id,
+    id,
     projectKey: project?.key ?? null,
     projectName: project?.name ?? null,
   };
@@ -58,7 +65,15 @@ export function dashboardRequestOf(widgets: readonly Widget[]): StatisticDashboa
   return {
     widgets: widgets
       .filter(({ lost }) => !lost)
-      .map(({ title, projectKey, shape, question }) => ({ title, projectKey, shape, question })),
+      .map(({ id, title, projectKey, shape, width, height, question }) => ({
+        ...(id === undefined ? {} : { id }),
+        title,
+        projectKey,
+        shape,
+        width,
+        height,
+        question,
+      })),
   };
 }
 
@@ -72,6 +87,55 @@ export function moved(widgets: readonly Widget[], key: string, by: -1 | 1): Widg
   }
   const rest = widgets.filter((other) => other.key !== key);
   return [...rest.slice(0, to), widget, ...rest.slice(to)];
+}
+
+/**
+ * The charts under the keys they were saved with, one for one in their order; under their own
+ * when they are not the charts saved (others, or as many by chance after a change elsewhere:
+ * a key then names another chart, which only draws it anew).
+ */
+export function keyedAs(widgets: readonly Widget[], keys: readonly string[]): Widget[] {
+  return widgets.map((widget, at) => ({
+    ...widget,
+    key: keys.length === widgets.length ? (keys[at] ?? widget.key) : widget.key,
+  }));
+}
+
+/** A chart just made in the editor, of the size of its shape, under a key of its own. */
+export function newWidget(key: string, fields: WidgetFields): Widget {
+  return { key, lost: false, ...STATISTIC_DEFAULT_SIZES[fields.shape], ...fields };
+}
+
+/**
+ * The charts with those shown put in a new order, the ones the page hides (a chart by project,
+ * in a single project) keeping their places.
+ */
+export function reordered(widgets: readonly Widget[], shown: readonly Widget[]): Widget[] {
+  const keys = new Set(shown.map(({ key }) => key));
+  const next = [...shown];
+  return widgets.map((widget) => (keys.has(widget.key) ? (next.shift() ?? widget) : widget));
+}
+
+/** The charts with one given another size, kept within the grid. */
+export function resized(widgets: readonly Widget[], key: string, size: WidgetSize): Widget[] {
+  const within = (cells: number) => Math.min(STATISTIC_SIZE_MAX, Math.max(1, Math.round(cells)));
+  return widgets.map((widget) =>
+    widget.key === key
+      ? { ...widget, width: within(size.width), height: within(size.height) }
+      : widget,
+  );
+}
+
+/**
+ * How many cells a side spans once dragged by `delta` pixels: `length` is what it measures while
+ * it spans `span` cells, `gap` what parts two cells.
+ */
+export function cellsAfterDrag(
+  { length, span, gap }: { length: number; span: number; gap: number },
+  delta: number,
+): number {
+  const cell = (length + gap) / span;
+  return Math.min(STATISTIC_SIZE_MAX, Math.max(1, Math.round((length + delta + gap) / cell)));
 }
 
 /**

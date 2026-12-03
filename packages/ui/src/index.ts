@@ -22,6 +22,7 @@ export { Field, type FieldControlProps, type FieldProps } from './components/for
 export { Input, inputClassName } from './components/forms/input.tsx';
 export { PasswordInput, type PasswordInputProps } from './components/forms/password-input.tsx';
 export { Select } from './components/forms/select.tsx';
+export { SortableGrid } from './components/forms/sortable-grid.tsx';
 export {
   SortableList,
   type SortableListMessages,

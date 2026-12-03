@@ -14,6 +14,7 @@ import {
   SHAPES,
   type WidgetForm,
 } from '../../utils/widget-form.util.ts';
+import { ProjectChoice } from './project-choice.tsx';
 import { Choice, FilterChoices, GroupChoices, MeasureChoices } from './widget-choices.tsx';
 
 /**
@@ -23,13 +24,10 @@ import { Choice, FilterChoices, GroupChoices, MeasureChoices } from './widget-ch
  */
 export function WidgetDialog({
   widget,
-  projects,
   onApply,
   onClose,
 }: {
   widget: Widget | null;
-  /** The projects one sees statistics in. */
-  projects: readonly { key: string; name: string }[];
   onApply: (fields: WidgetFields) => void;
   onClose: () => void;
 }) {
@@ -53,7 +51,7 @@ export function WidgetDialog({
       onApply({
         title: form.title.trim(),
         projectKey: form.projectKey || null,
-        projectName: projects.find(({ key }) => key === form.projectKey)?.name ?? null,
+        projectName: form.projectName || null,
         shape: form.shape,
         question: questionOf(form, properties),
       });
@@ -83,18 +81,14 @@ export function WidgetDialog({
             )}
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Choice
+            <ProjectChoice
               label={t('statistics.scope')}
+              noneLabel={t('statistics.form.followsPage')}
               value={form.projectKey}
-              onChange={(projectKey) => set({ projectKey })}
-            >
-              <option value="">{t('statistics.form.followsPage')}</option>
-              {projects.map(({ key, name }) => (
-                <option key={key} value={key}>
-                  {name}
-                </option>
-              ))}
-            </Choice>
+              onChange={(project) =>
+                set({ projectKey: project?.key ?? '', projectName: project?.name ?? '' })
+              }
+            />
             <Choice
               label={t('statistics.form.shape')}
               value={form.shape}

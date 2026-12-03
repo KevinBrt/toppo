@@ -435,6 +435,13 @@
       "when": 1796330890794,
       "tag": "0061_statistic_widgets",
       "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1796332995283,
+      "tag": "0062_statistic_widget_sizes",
+      "breakpoints": true
     }
   ]
 }

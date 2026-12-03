@@ -4,7 +4,7 @@
 
 ## What it shows
 
-**Project**, at the top, chooses between **All my projects** and one project; the choice is kept in the address, so a link shows the same thing to whoever may see it.
+**Project**, at the top, chooses between **All my projects** and one project; the choice is kept in the address, so a link shows the same thing to whoever may see it. Past fifty projects, a search field under the list finds the others.
 
 | Card                              | What it counts                                                                       |
 | --------------------------------- | ------------------------------------------------------------------------------------ |
@@ -20,7 +20,7 @@ A chart shows its 50 largest groups, and counts the rest together as **Others**.
 
 ## Your own charts
 
-**Add a chart** asks what to count and how to show it. The menu of a chart (**⋮**) edits it, moves it up or down, or removes it. Your charts are yours alone: nobody else sees them, and each person arranges their own page. You may keep up to 30.
+**Add a chart** asks what to count and how to show it. The menu of a chart (**⋮**) edits it, moves it up or down, or removes it; its handle and its corner [arrange the page](#arranging-the-page). Your charts are yours alone: nobody else sees them, and each person arranges their own page. You may keep up to 30.
 
 | Choice     | What it sets                                                                                                                                                                           |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -37,6 +37,15 @@ A chart that follows the page offers the properties of the instance; pinned to a
 The first change turns the seven default charts into your own, which you may then edit like any other. **Back to the default charts** removes yours for good and brings the seven back.
 
 If you lose _See statistics_ in the project a chart is pinned to, the chart says so and shows nothing more, until you remove it.
+
+## Arranging the page
+
+The page is a grid of four columns on a wide screen, two on a tablet and one on a phone. A chart takes one to four columns and one to four rows; charts follow one another, and a smaller one fills a hole left by a larger one.
+
+- **Move a chart** by the handle before its title: drag it onto the chart whose place it takes. With the keyboard, press Space on the handle, move with the arrow keys, and press Space again to drop it (Escape puts it back).
+- **Resize a chart** by its bottom right corner: drag it, and the chart snaps to the columns and rows. With the keyboard, the arrow keys on the corner change the width (left and right) and the height (up and down).
+
+What does not fit in a chart scrolls inside it. On a narrower screen a chart keeps its height and takes the columns there are; its width comes back on a wider one.
 
 ## What is counted
 

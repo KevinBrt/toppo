@@ -88,6 +88,9 @@ describe('statisticWidgetDraftSchema', () => {
       projectKey: 'WEB',
       shape: 'bars',
       question: { measure: 'count', state: 'all', groupBy: 'status' },
+      // The size of its shape, none being given.
+      width: 2,
+      height: 2,
     });
   });
 
@@ -112,6 +115,30 @@ describe('statisticWidgetDraftSchema', () => {
     expect(problemsOf(statisticWidgetDraftSchema.safeParse(draft(shape, question)))).toEqual([
       STATISTIC_WIDGET_PROBLEMS.shapeGroup,
     ]);
+  });
+
+  it('takes the size given, within the grid, and keeps the id of the chart it is', () => {
+    const sized = { ...draft('number'), id: PROPERTY, width: 4, height: 3 };
+
+    expect(statisticWidgetDraftSchema.parse(sized)).toMatchObject({
+      id: PROPERTY,
+      width: 4,
+      height: 3,
+    });
+    expect(statisticWidgetDraftSchema.parse(draft('flow', {}))).toMatchObject({
+      width: 4,
+      height: 2,
+    });
+    for (const size of [
+      { width: 0 },
+      { width: 5 },
+      { height: 0 },
+      { height: 5 },
+      { height: 1.5 },
+    ]) {
+      expect(statisticWidgetDraftSchema.safeParse({ ...sized, ...size }).success).toBe(false);
+    }
+    expect(statisticWidgetDraftSchema.safeParse({ ...sized, id: 'one' }).success).toBe(false);
   });
 
   it('refuses a blank title, a title too long and a question that cannot be asked', () => {

@@ -163,6 +163,22 @@ export type StatisticShape = (typeof STATISTIC_SHAPES)[number];
 export const STATISTIC_WIDGETS_MAX = 30;
 export const STATISTIC_TITLE_MAX_LENGTH = 80;
 
+/**
+ * A chart takes one to this many columns of the dashboard, and as many rows: the dashboard is a
+ * grid of that many columns, fewer on narrow screens, where a chart keeps what fits.
+ */
+export const STATISTIC_SIZE_MAX = 4;
+
+/** The size a chart has until its owner gives it another, by how it draws. */
+export const STATISTIC_DEFAULT_SIZES = {
+  number: { width: 2, height: 1 },
+  bars: { width: 2, height: 2 },
+  weeks: { width: 4, height: 2 },
+  flow: { width: 4, height: 2 },
+} as const satisfies Record<StatisticShape, { width: number; height: number }>;
+
+const statisticSizeSchema = z.number().int().min(1).max(STATISTIC_SIZE_MAX);
+
 /** Why a chart cannot be kept, beyond its question. */
 export const STATISTIC_WIDGET_PROBLEMS = {
   /** A figure groups nothing, bars group by something that is no week, columns by a week. */
@@ -179,6 +195,11 @@ const isWeek = (groupBy: string | undefined) =>
  */
 export const statisticWidgetDraftSchema = z
   .object({
+    /** The chart it already is, which then stays the same one; a new chart when absent or unknown. */
+    id: z.uuid().optional(),
+    /** Columns and rows it takes: those of its shape when absent. */
+    width: statisticSizeSchema.optional(),
+    height: statisticSizeSchema.optional(),
     title: z.string().trim().min(1).max(STATISTIC_TITLE_MAX_LENGTH),
     projectKey: projectKeySchema.nullable(),
     shape: z.enum(STATISTIC_SHAPES),
@@ -199,7 +220,12 @@ export const statisticWidgetDraftSchema = z
         message: STATISTIC_WIDGET_PROBLEMS.shapeGroup,
       });
     }
-  });
+  })
+  .transform(({ width, height, ...widget }) => ({
+    ...widget,
+    width: width ?? STATISTIC_DEFAULT_SIZES[widget.shape].width,
+    height: height ?? STATISTIC_DEFAULT_SIZES[widget.shape].height,
+  }));
 
 export type StatisticWidgetDraft = z.input<typeof statisticWidgetDraftSchema>;
 
@@ -221,6 +247,8 @@ const statisticWidgetSchema = z.object({
   /** Pinned to a project its owner no longer sees statistics in: it has nothing to show. */
   lost: z.boolean(),
   shape: z.enum(STATISTIC_SHAPES),
+  width: statisticSizeSchema,
+  height: statisticSizeSchema,
   question: z.object(statisticQuestionShape),
 });
 
@@ -232,6 +260,31 @@ export const statisticDashboardResponseSchema = z.object({
 });
 
 export type StatisticDashboardResponse = z.infer<typeof statisticDashboardResponseSchema>;
+
+/** The projects a chooser of statistics shows at once: past them, one searches. */
+export const STATISTIC_PROJECTS_MAX = 50;
+
+/** Query of `GET /api/v1/statistics/projects`: the projects the caller sees statistics in. */
+export const statisticProjectsQuerySchema = z.object({
+  /** Part of a key or a name, case and accents ignored. */
+  search: z.string().trim().max(100).optional(),
+  /** A project answered whatever the search, archived or not: the one already chosen. */
+  include: projectKeySchema.optional(),
+});
+
+export type StatisticProjectsQuery = z.input<typeof statisticProjectsQuerySchema>;
+
+/** Body of `GET /api/v1/statistics/projects`. */
+export const statisticProjectsResponseSchema = z.object({
+  /** By name, those not archived; then the one to include, when it is not among them. */
+  projects: z
+    .array(z.object({ key: z.string(), name: z.string() }))
+    .max(STATISTIC_PROJECTS_MAX + 1),
+  /** Whether more projects match than are answered. */
+  more: z.boolean(),
+});
+
+export type StatisticProjectsResponse = z.infer<typeof statisticProjectsResponseSchema>;
 
 /** Query of `GET /api/v1/statistics/fields`: what charts may be made of, in a project or in all. */
 export const statisticFieldsQuerySchema = z.object({ projectKey: projectKeySchema.optional() });
