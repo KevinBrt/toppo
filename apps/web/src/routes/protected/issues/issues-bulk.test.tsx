@@ -41,6 +41,7 @@ const RITA: CurrentUser = {
   emailedEvents: [...NOTIFICATION_EVENTS],
   permissions: [],
   managesProjects: false,
+  readsStatistics: false,
 };
 
 /** WEB, with Ada, Grace and Rita in it: WEB-1 and WEB-3 (Rita's) new, WEB-2 in progress. */

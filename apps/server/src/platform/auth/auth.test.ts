@@ -126,6 +126,7 @@ describe('the current user', () => {
       'managesProjects',
       'name',
       'permissions',
+      'readsStatistics',
     ]);
   });
 

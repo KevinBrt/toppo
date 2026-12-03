@@ -33,6 +33,7 @@ const RITA: CurrentUser = {
   emailedEvents: [...NOTIFICATION_EVENTS],
   permissions: [],
   managesProjects: false,
+  readsStatistics: false,
 };
 
 const NEW = defaultField(DEFAULT_STATUSES, 'new');

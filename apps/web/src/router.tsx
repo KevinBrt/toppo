@@ -36,6 +36,7 @@ import { webhooksIndexRoute } from './routes/protected/settings/webhooks/index.r
 import { newWebhookRoute } from './routes/protected/settings/webhooks/new-webhook.route.tsx';
 import { webhookRoute } from './routes/protected/settings/webhooks/webhook.route.tsx';
 import { webhooksRoute } from './routes/protected/settings/webhooks/webhooks.route.tsx';
+import { statisticsRoute } from './routes/protected/statistics/statistics.route.tsx';
 import { forgotPasswordRoute } from './routes/public/forgot-password.route.tsx';
 import { invitationRoute } from './routes/public/invitation.route.tsx';
 import { loginRoute } from './routes/public/login.route.tsx';
@@ -57,6 +58,7 @@ const routeTree = rootRoute.addChildren([
     indexRoute,
     issuesRoute.addChildren([issuesIndexRoute, newIssueRoute, issueRoute]),
     myIssuesRoute,
+    statisticsRoute,
     notificationsRoute,
     pluginPageRoute,
     projectsRoute.addChildren([

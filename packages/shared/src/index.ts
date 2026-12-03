@@ -517,6 +517,22 @@ export {
   type PropertyValue,
 } from './properties/property-values.ts';
 export {
+  STATISTIC_DAYS_MAX,
+  STATISTIC_GROUPS,
+  STATISTIC_GROUPS_MAX,
+  STATISTIC_MEASURES,
+  STATISTIC_STATES,
+  STATISTIC_WEEK_GROUPS,
+  STATISTIC_WEEKS_DEFAULT,
+  type StatisticGroup,
+  type StatisticGroupRow,
+  type StatisticMeasure,
+  type StatisticsQuery,
+  type StatisticsResponse,
+  statisticsQuerySchema,
+  statisticsResponseSchema,
+} from './statistics/statistics.ts';
+export {
   WEBHOOK_DELIVERIES_KEPT,
   WEBHOOK_DELIVERY_STATUSES,
   WEBHOOK_FAILURES_BEFORE_DISABLING,

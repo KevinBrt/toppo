@@ -96,6 +96,7 @@ async function seed(): Promise<void> {
 function requests(admin: string, member: string): [label: string, cookie: string, path: string][] {
   const somebody = psql(`select id from users where email = 'person7@example.com'`).trim();
   const list = '/api/v1/projects/BIG/issues';
+  const stats = '/api/v1/statistics';
   const property = (name: string) =>
     psql(`select id from properties where name = '${name}'`).trim();
   const option = (name: string) =>
@@ -140,6 +141,34 @@ function requests(admin: string, member: string): [label: string, cookie: string
     ['admin: palette, a number alone', admin, '/api/v1/issues/search?search=777'],
     ['admin: palette, a typo', admin, '/api/v1/issues/search?search=facutre'],
     ['admin: list, a typo', admin, `${list}?search=paiment`],
+    ['admin: statistics, open by status, everywhere', admin, `${stats}?state=open&groupBy=status`],
+    [
+      'admin: statistics, open by assignee, everywhere',
+      admin,
+      `${stats}?state=open&groupBy=assignee`,
+    ],
+    ['admin: statistics, by project', admin, `${stats}?state=open&groupBy=project`],
+    [
+      'admin: statistics, created by week, everywhere',
+      admin,
+      `${stats}?groupBy=createdWeek&days=84`,
+    ],
+    ['admin: statistics, time to close, 30 days', admin, `${stats}?measure=resolutionTime&days=30`],
+    [
+      'admin: statistics, large project by status',
+      admin,
+      `${stats}?projectKey=BIG&state=open&groupBy=status`,
+    ],
+    [
+      'member: statistics, open by status, everywhere',
+      member,
+      `${stats}?state=open&groupBy=status`,
+    ],
+    [
+      'member: statistics, closed by week, everywhere',
+      member,
+      `${stats}?groupBy=closedWeek&days=84`,
+    ],
     ['member: list, open, newest', member, `${list}?state=open`],
     ['member: list, mine', member, `${list}?state=open&assignee=me`],
     ['member: palette, a common word', member, '/api/v1/issues/search?search=erreur'],

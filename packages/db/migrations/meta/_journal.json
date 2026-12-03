@@ -421,6 +421,13 @@
       "when": 1796321614301,
       "tag": "0059_status_notifies",
       "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1796326986688,
+      "tag": "0060_stats_read_permission",
+      "breakpoints": true
     }
   ]
 }

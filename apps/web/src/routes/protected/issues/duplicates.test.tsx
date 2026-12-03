@@ -28,6 +28,7 @@ const RITA: CurrentUser = {
   emailedEvents: [...NOTIFICATION_EVENTS],
   permissions: [],
   managesProjects: false,
+  readsStatistics: false,
 };
 
 /**

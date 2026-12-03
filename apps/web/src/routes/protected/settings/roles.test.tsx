@@ -88,9 +88,17 @@ describe('the roles and permissions screen', () => {
               'issue.create',
               'issue.update',
               'issue.assign',
+              'stats.read',
               'comment.create',
             ],
-            to: ['issue.read', 'issue.read.own', 'issue.create', 'issue.update', 'comment.create'],
+            to: [
+              'issue.read',
+              'issue.read.own',
+              'issue.create',
+              'issue.update',
+              'stats.read',
+              'comment.create',
+            ],
           },
           {
             roleId: DEFAULT_ROLE_IDS.requester,

@@ -25,6 +25,7 @@ La matrice montre tous les rôles côte à côte (un à la fois sur un télépho
 | _Modifier les tickets_     | Changer le sujet, la description, le statut, la priorité, la catégorie, les étiquettes et les propriétés d’un ticket ; marquer les doublons |
 | _Assigner les tickets_     | Choisir à qui un ticket est assigné, et remplir les propriétés de type Personne                                                             |
 | _Supprimer des tickets_    | Supprimer des tickets pour de bon                                                                                                           |
+| _Voir les statistiques_    | Lire les [Statistiques](./statistics) : comptes et moyennes des tickets qu’il lit                                                           |
 | _Commenter_                | Écrire des commentaires, et modifier les siens                                                                                              |
 | _Modérer les commentaires_ | Supprimer les commentaires de n’importe qui                                                                                                 |
 | _Paramètres du projet_     | Renommer ou archiver un projet, adapter son workflow et ses propriétés                                                                      |

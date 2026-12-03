@@ -4,6 +4,7 @@ import {
   type AttachmentPlace,
   actionsFor,
   attachmentActionsOf,
+  type CountedGroup,
   can,
   canActOnProjectMember,
   canAttachTo,
@@ -22,6 +23,7 @@ import {
   DEFAULT_TRANSITIONS,
   effectiveProperties,
   FILE_HEAD_LENGTH,
+  foldStatistic,
   followersOf,
   type InstancePermission,
   instancePermissionsOf,
@@ -119,7 +121,11 @@ import {
   resetPasswordRequestSchema,
   rolePermissionsRequestSchema,
   type SortOrder,
+  STATISTIC_GROUPS_MAX,
+  STATISTIC_WEEKS_DEFAULT,
+  type StatisticGroup,
   savePluginSettingsRequestSchema,
+  statisticsQuerySchema,
   TOPPO_VERSION,
   type UserSummary,
   updatePropertyRequestSchema,
@@ -151,6 +157,7 @@ export const ADA: CurrentUser = {
   permissions: instancePermissionsOfRole(DEFAULT_ROLE_IDS.administrator),
   // The fake server works it out from its projects.
   managesProjects: false,
+  readsStatistics: false,
 };
 
 /** A team member, who manages nothing in the instance. */
@@ -162,6 +169,7 @@ export const GRACE: CurrentUser = {
   emailedEvents: [...NOTIFICATION_EVENTS],
   permissions: instancePermissionsOfRole(DEFAULT_ROLE_IDS.team),
   managesProjects: false,
+  readsStatistics: false,
 };
 export const ADA_PASSWORD = 'correct horse battery staple';
 export const GOOD_SETUP_CODE = 'ABCD-EFGH-JKLM';
@@ -653,6 +661,9 @@ export function fakeServer(initial: Partial<FakeServerState> = {}): FakeServer {
         user: state.user && {
           ...state.user,
           managesProjects: state.projects.some((project) => managesProject(state, project)),
+          readsStatistics: state.projects.some((project) =>
+            can(projectPermissionsFor(state, project) ?? [], 'stats.read'),
+          ),
         },
       }),
     'PATCH /api/v1/me': (body) => {
@@ -853,6 +864,7 @@ export function fakeServer(initial: Partial<FakeServerState> = {}): FakeServer {
     'GET /api/v1/projects': (_body, search) => asSignedIn(state) ?? listProjects(state, search),
     'GET /api/v1/plugin-screens': () => asSignedIn(state) ?? json(state.pluginScreens),
     'GET /api/v1/people': (_body, search) => asSignedIn(state) ?? peopleNamed(state, search),
+    'GET /api/v1/statistics': (_body, search) => asSignedIn(state) ?? statisticsOf(state, search),
     'GET /api/v1/issues/assigned': (_body, search) =>
       asSignedIn(state) ?? listAssignedIssues(state, search),
     'GET /api/v1/issues/search': (_body, search) =>
@@ -2333,6 +2345,125 @@ function issueGroupings(
  * `GET /api/v1/issues/assigned`: the signed-in user's issues they may still read, out of archived
  * projects, the most urgent first, then the newest.
  */
+/** The Monday of the week of a moment, in UTC: `2026-11-30`. */
+function mondayOf(moment: string | number): string {
+  const day = new Date(moment);
+  day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
+  return day.toISOString().slice(0, 10);
+}
+
+/** The group an issue counts in, as the server names it: its key, how it reads, its color. */
+function statisticGroupOf(
+  state: FakeServerState,
+  issue: FakeIssue,
+  groupBy: StatisticGroup | undefined,
+): Omit<CountedGroup, 'count' | 'seconds'> {
+  const project = state.projects.find(({ key }) => key === issue.projectKey);
+  const status = workflowOf(state, issue.projectKey).statuses.find(
+    ({ id }) => id === issue.statusId,
+  );
+  const category = state.categories.find(({ id }) => id === issue.categoryId);
+  switch (groupBy) {
+    case 'status':
+      return {
+        key: status?.name ?? null,
+        label: status?.name ?? null,
+        color: status?.color ?? null,
+      };
+    case 'priority':
+      return {
+        key: issue.priorityId,
+        label: state.priorities.find(({ id }) => id === issue.priorityId)?.name ?? null,
+        color: null,
+      };
+    case 'category':
+      return {
+        key: issue.categoryId,
+        label: category?.name ?? null,
+        color: category?.color ?? null,
+      };
+    case 'assignee':
+      return {
+        key: issue.assigneeId,
+        label: state.users.find(({ id }) => id === issue.assigneeId)?.name ?? null,
+        color: null,
+      };
+    case 'project':
+      return {
+        key: issue.projectKey,
+        label: project?.name ?? null,
+        color: project?.color ?? null,
+      };
+    case 'createdWeek':
+      return { key: mondayOf(issue.createdAt), label: null, color: null };
+    case 'closedWeek':
+      return { key: mondayOf(issue.closedAt ?? issue.createdAt), label: null, color: null };
+    default:
+      return { key: null, label: null, color: null };
+  }
+}
+
+/** `GET /api/v1/statistics`: the issues the user reads where they see statistics, as the server counts them. */
+function statisticsOf(state: FakeServerState, search: URLSearchParams): Response {
+  const asked = statisticsQuerySchema.safeParse(Object.fromEntries(search));
+  if (!asked.success) {
+    return apiError(400, 'VALIDATION_FAILED');
+  }
+  const { measure, groupBy, projectKey, state: wanted, days } = asked.data;
+  const readable = state.projects.filter((project) => {
+    const named = projectKey === undefined ? !project.archived : project.key === projectKey;
+    return named && can(projectPermissionsFor(state, project) ?? [], 'stats.read');
+  });
+  if (readable.length === 0) {
+    return apiError(403, 'FORBIDDEN');
+  }
+  const byClosing = measure === 'resolutionTime' || groupBy === 'closedWeek';
+  const weekly = groupBy === 'createdWeek' || groupBy === 'closedWeek';
+  const back = days ?? (weekly ? STATISTIC_WEEKS_DEFAULT * 7 : undefined);
+  const since = back === undefined ? undefined : Date.now() - back * 86_400_000;
+  const measured = (issue: FakeIssue) => {
+    const project = readable.find(({ key }) => key === issue.projectKey);
+    const moment = byClosing ? issue.closedAt : issue.createdAt;
+    return (
+      project !== undefined &&
+      canSeeIssue(
+        projectPermissionsFor(state, project) ?? [],
+        issue.reporterId === state.user?.id,
+      ) &&
+      moment !== null &&
+      (since === undefined || Date.parse(moment) >= since) &&
+      (wanted === 'all' || (wanted === 'closed') === (issue.closedAt !== null))
+    );
+  };
+  const counted = new Map<string | null, CountedGroup>();
+  for (const issue of state.issues.filter(measured)) {
+    const group = statisticGroupOf(state, issue, groupBy);
+    const sofar = counted.get(group.key) ?? { ...group, count: 0, seconds: 0 };
+    const closed = Date.parse(issue.closedAt ?? issue.createdAt);
+    counted.set(group.key, {
+      ...sofar,
+      count: sofar.count + 1,
+      seconds: sofar.seconds + (closed - Date.parse(issue.createdAt)) / 1000,
+    });
+  }
+  // Priorities from the most urgent; any other grouping is put in order as it is answered.
+  const level = (group: CountedGroup) =>
+    state.priorities.find(({ id }) => id === group.key)?.level ?? 0;
+  const weeks = { first: mondayOf(since ?? Date.now()), last: mondayOf(Date.now()) };
+  return json(
+    foldStatistic(
+      [...counted.values()].toSorted((left, right) => level(right) - level(left)),
+      {
+        measure,
+        grouped: groupBy !== undefined,
+        max: STATISTIC_GROUPS_MAX,
+        ordered: groupBy === 'priority',
+        ...(weekly ? { weeks } : {}),
+      },
+    ),
+  );
+}
+
 function listAssignedIssues(state: FakeServerState, search: URLSearchParams): Response {
   const page = Number(search.get('page') ?? '1');
   const visible = state.issues

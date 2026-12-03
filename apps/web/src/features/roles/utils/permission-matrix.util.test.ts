@@ -45,7 +45,14 @@ describe('the matrix', () => {
       {
         section: 'tickets',
         scope: 'project',
-        rows: ['issueVisibility', 'issue.create', 'issue.update', 'issue.assign', 'issue.delete'],
+        rows: [
+          'issueVisibility',
+          'issue.create',
+          'issue.update',
+          'issue.assign',
+          'issue.delete',
+          'stats.read',
+        ],
       },
       { section: 'conversation', scope: 'project', rows: ['comment.create', 'comment.moderate'] },
       {

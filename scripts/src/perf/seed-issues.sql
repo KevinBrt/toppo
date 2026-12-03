@@ -154,9 +154,13 @@ insert into issues (
   ) as drawn;
 
 -- The words a typo is corrected to, as the server's search.rebuildWords job keeps them.
-insert into issue_words (id, word)
-  select uuidv7(), word from ts_stat('select search_vector from issues')
-  where word ~ '^[[:alnum:]]{4,}$';
+insert into issue_words (id, project_id, word)
+  select uuidv7(), projects.id, words.word
+  from projects,
+    lateral ts_stat(
+      format('select search_vector from issues where project_id = %L', projects.id)
+    ) as words
+  where words.word ~ '^[[:alnum:]]{4,32}$';
 
 update projects
   set next_issue_number = counts.last + 1

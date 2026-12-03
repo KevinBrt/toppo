@@ -25,6 +25,7 @@ The matrix shows every role side by side (one at a time on a phone). Changes wai
 | _Edit issues_       | Change an issue's subject, description, status, priority, category, labels and properties; mark duplicates |
 | _Assign issues_     | Choose who an issue is assigned to, and fill the properties of the Person type                             |
 | _Delete issues_     | Delete issues for good                                                                                     |
+| _See statistics_    | Read [Statistics](./statistics): counts and averages of the issues they read                               |
 | _Comment_           | Write comments, and edit one's own                                                                         |
 | _Moderate comments_ | Delete anyone's comments                                                                                   |
 | _Project settings_  | Rename or archive a project, adapt its workflow and its properties                                         |

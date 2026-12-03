@@ -35,6 +35,7 @@ const TEAM_PERMISSIONS = [
   'issue.create',
   'issue.update',
   'issue.assign',
+  'stats.read',
   'comment.create',
 ];
 

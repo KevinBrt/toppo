@@ -37,25 +37,28 @@ Words are drawn as in real text: a hundred English and French words (accents inc
 
 Round trips through the server (session, project, permissions and JSON included: about 13 ms for nothing), best of five, on Docker Desktop for Windows, PostgreSQL 18:
 
-| Request                                                       | Time                 |
-| ------------------------------------------------------------- | -------------------- |
-| List of the large project: open, newest first (the default)   | 15 ms                |
-| Same, as a member                                             | 15 ms                |
-| All issues, page 300                                          | 44 ms                |
-| Sorted by last change / by title / by assignee                | 24–32 ms             |
-| Grouped by status, sorted by priority                         | 33 ms                |
-| One assignee / the caller's own                               | 15 ms                |
-| Searched: a common word / a rarer word / an error code        | 57 / 37 / 17 ms      |
-| Searched: inside words (`chargem`) / a key (`BIG-12345`)      | 23 / 12 ms           |
-| Searched with a typo (`paiment`)                              | 51 ms                |
-| A version / no version / a platform / a box ticked            | 20 / 23 / 20 / 21 ms |
-| Two property filters (a version and a platform)               | 20 ms                |
-| Due within a month / an estimate from 3 to 5                  | 38 / 44 ms           |
-| Palette: a common word / a rarer word / an error code / a key | 61 / 41 / 14 / 12 ms |
-| Palette: a key written loosely (`mid777`) / a number alone    | 12 / 13 ms           |
-| Palette: a typo (`facutre`)                                   | 40 ms                |
-| Palette as a member: a common word / two words / with a typo  | 51 / 44 / 44 ms      |
-| My issues                                                     | 16 ms                |
+| Request                                                                  | Time                 |
+| ------------------------------------------------------------------------ | -------------------- |
+| List of the large project: open, newest first (the default)              | 15 ms                |
+| Same, as a member                                                        | 15 ms                |
+| All issues, page 300                                                     | 44 ms                |
+| Sorted by last change / by title / by assignee                           | 24–32 ms             |
+| Grouped by status, sorted by priority                                    | 33 ms                |
+| One assignee / the caller's own                                          | 15 ms                |
+| Searched: a common word / a rarer word / an error code                   | 57 / 37 / 17 ms      |
+| Searched: inside words (`chargem`) / a key (`BIG-12345`)                 | 23 / 12 ms           |
+| Searched with a typo (`paiment`)                                         | 51 ms                |
+| A version / no version / a platform / a box ticked                       | 20 / 23 / 20 / 21 ms |
+| Two property filters (a version and a platform)                          | 20 ms                |
+| Due within a month / an estimate from 3 to 5                             | 38 / 44 ms           |
+| Palette: a common word / a rarer word / an error code / a key            | 61 / 41 / 14 / 12 ms |
+| Palette: a key written loosely (`mid777`) / a number alone               | 12 / 13 ms           |
+| Palette: a typo (`facutre`)                                              | 40 ms                |
+| Palette as a member: a common word / two words / with a typo             | 51 / 44 / 44 ms      |
+| My issues                                                                | 16 ms                |
+| Statistics of every project: open by status, by assignee, by project     | 98–104 ms            |
+| Statistics of every project: created or closed by week, 12 weeks         | 77–81 ms             |
+| Statistics: average time to close, 30 days / one large project by status | 39 / 19 ms           |
 
 ## What the plans taught
 

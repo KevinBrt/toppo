@@ -37,6 +37,8 @@ export const currentUserSchema = z.object({
   permissions: z.array(z.string()),
   /** Whether they manage the settings or the access of at least one project. */
   managesProjects: z.boolean(),
+  /** Whether they see statistics in at least one project. */
+  readsStatistics: z.boolean(),
 });
 
 export type CurrentUser = z.infer<typeof currentUserSchema>;
