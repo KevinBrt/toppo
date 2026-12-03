@@ -37,12 +37,22 @@ export function StatusesCard({
     >
       <div
         aria-hidden="true"
-        className="hidden items-center gap-2 border-b border-border py-2.5 pr-3 pl-[4.75rem] text-xs text-muted-foreground sm:flex"
+        className="flex items-center gap-2 border-b border-border py-2.5 pr-2 pl-[4.25rem] text-xs text-muted-foreground sm:pr-3 sm:pl-[4.75rem]"
       >
         <span className="flex-1">{t('workflow.status')}</span>
-        <span className="w-24 text-right">{t('workflow.issuesColumn')}</span>
-        <span className="w-28 text-center">{t('workflow.closes')}</span>
-        <span className="w-9" />
+        <span className="hidden w-24 text-right sm:block">{t('workflow.issuesColumn')}</span>
+        <span className="w-9 text-center pointer-coarse:w-11 sm:w-28 sm:pointer-coarse:w-28">
+          <span className="sm:hidden">{t('workflow.closesShort')}</span>
+          <span className="hidden sm:inline">{t('workflow.closes')}</span>
+        </span>
+        <span
+          title={t('workflow.notifiesHint')}
+          className="w-9 text-center pointer-coarse:w-11 sm:w-28 sm:pointer-coarse:w-28"
+        >
+          <span className="sm:hidden">{t('workflow.notifiesShort')}</span>
+          <span className="hidden sm:inline">{t('workflow.notifiesColumn')}</span>
+        </span>
+        <span className="w-9 pointer-coarse:w-11" />
       </div>
       {readOnly ? (
         <ul className="divide-y divide-border">

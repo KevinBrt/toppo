@@ -19,12 +19,13 @@ export function draftOf({
 }): WorkflowDraft {
   return {
     mode,
-    statuses: statuses.map(({ id, name, color, closes, issueCount, shared }) => ({
+    statuses: statuses.map(({ id, name, color, closes, notifies, issueCount, shared }) => ({
       key: id,
       id,
       name,
       color,
       closes,
+      notifies,
       issueCount,
       shared: shared ?? false,
     })),
@@ -44,11 +45,12 @@ export function requestOf({
 }: WorkflowDraft): WorkflowRequest {
   return {
     mode,
-    statuses: statuses.map(({ key, name, color, closes }) => ({
+    statuses: statuses.map(({ key, name, color, closes, notifies }) => ({
       ref: key,
       name,
       color,
       closes,
+      notifies,
       isInitial: key === initialKey,
     })),
     transitions: moves,
@@ -96,11 +98,11 @@ export function removeStatus(draft: WorkflowDraft, key: string, moveTo: string):
   };
 }
 
-/** Changes one status's name, color or closing. */
+/** Changes one status's name, color, closing or notifying. */
 export function updateStatus(
   draft: WorkflowDraft,
   key: string,
-  fields: Partial<Pick<StatusDraft, 'name' | 'color' | 'closes'>>,
+  fields: Partial<Pick<StatusDraft, 'name' | 'color' | 'closes' | 'notifies'>>,
 ): WorkflowDraft {
   return {
     ...draft,
@@ -120,7 +122,12 @@ export function countChanges(saved: WorkflowDraft, draft: WorkflowDraft): number
   const added = draft.statuses.length - kept.length;
   const edited = kept.filter((status) => {
     const was = before.get(status.key);
-    return was?.name !== status.name || was.color !== status.color || was.closes !== status.closes;
+    return (
+      was?.name !== status.name ||
+      was.color !== status.color ||
+      was.closes !== status.closes ||
+      was.notifies !== status.notifies
+    );
   }).length;
   const keptBefore = saved.statuses.filter(({ key }) => kept.some((status) => status.key === key));
   const reordered = keptBefore.some((status, index) => kept[index]?.key !== status.key) ? 1 : 0;

@@ -409,11 +409,12 @@ describe('a project with its own workflow', () => {
     const response = await call('GET', '/api/v1/projects/WEB/workflow', adminCookie);
     const { mode, statuses, transitions } = projectWorkflowResponseSchema.parse(response.json());
     const reversed = statuses
-      .map(({ id, name, color, closes, isInitial }) => ({
+      .map(({ id, name, color, closes, notifies, isInitial }) => ({
         ref: id,
         name,
         color,
         closes,
+        notifies,
         isInitial,
       }))
       .reverse();

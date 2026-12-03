@@ -30,7 +30,12 @@ export type NotifiedChange =
     }
   | { type: 'issue.commented'; actorId: string; mentioned: readonly string[] }
   | { type: 'issue.commentEdited'; actorId: string; mentioned: readonly string[] }
-  | { type: 'issue.statusChanged'; actorId: string }
+  | {
+      type: 'issue.statusChanged';
+      actorId: string;
+      /** Whether the status it moved to notifies: one that does not moves the issue silently. */
+      notifies: boolean;
+    }
   | { type: 'issue.duplicateChanged'; actorId: string }
   | { type: 'other'; actorId: string };
 
@@ -104,6 +109,10 @@ export function recipientsOf(
       }
       break;
     case 'issue.statusChanged':
+      if (change.notifies) {
+        tellFollowers(people);
+      }
+      break;
     case 'issue.duplicateChanged':
       tellFollowers(people);
       break;

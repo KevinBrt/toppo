@@ -161,6 +161,30 @@ describe('editing the workflow', () => {
     ]);
   });
 
+  it('lets a status move issues without notifying anyone, from its row or its window', async () => {
+    const fake = fakeServer({ user: ADA });
+    const { screen } = await renderApp({ path: '/settings/statuses' });
+    const notifies = (name: string) =>
+      screen.getByRole('checkbox', { name: `Notifies followers: ${name}` });
+
+    await expect.element(notifies('In progress')).toBeChecked();
+    await notifies('In progress').click();
+    await screen.getByRole('button', { name: 'Actions for Waiting' }).click();
+    await screen.getByRole('menuitem', { name: 'Edit' }).click();
+    const dialog = screen.getByRole('dialog', { name: 'Edit “Waiting”' });
+    await dialog.getByRole('checkbox', { name: /Notify the people following/ }).click();
+    await dialog.getByRole('button', { name: 'Apply' }).click();
+    await expect.element(notifies('Waiting')).not.toBeChecked();
+    await expect.element(screen.getByText('2 unsaved changes')).toBeVisible();
+    await save();
+
+    await expect.element(screen.getByText('Workflow saved.')).toBeVisible();
+    const saved = lastSave(fake);
+    expect(saved?.statuses.find(({ ref }) => ref === IN_PROGRESS)?.notifies).toBe(false);
+    expect(saved?.statuses.find(({ name }) => name === 'Waiting')?.notifies).toBe(false);
+    expect(saved?.statuses.find(({ ref }) => ref === RESOLVED)?.notifies).toBe(true);
+  });
+
   it('refuses a name another status has, and keeps the initial status where it is', async () => {
     fakeServer({ user: ADA });
     const { screen } = await renderApp({ path: '/settings/statuses' });

@@ -836,6 +836,13 @@ export const fr: Messages = {
     name: 'Nom',
     color: 'Couleur',
     closesHint: 'Un ticket qui y passe est clos ; il se rouvre quand il en sort.',
+    closesShort: 'Clôt',
+    notifies: 'Prévenir les personnes qui suivent le ticket',
+    notifiesColumn: 'Prévient les abonnés',
+    notifiesShort: 'Prévient',
+    notifiesLabel: 'Prévient les abonnés : {name}',
+    notifiesHint:
+      'Elles sont notifiées, dans Toppo et par e-mail, quand un ticket passe à ce statut.',
     initialCannotClose: 'Les nouveaux tickets commencent ici : il ne peut pas les clore.',
     blank: 'Donnez-lui un nom.',
     duplicate: 'Un autre statut porte ce nom.',

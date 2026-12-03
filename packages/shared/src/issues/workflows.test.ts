@@ -10,7 +10,16 @@ const status = (
   ref: string,
   name: string,
   fields: Partial<WorkflowRequest['statuses'][number]> = {},
-) => ({ ref, name, color: 'gray', closes: false, isInitial: false, ...fields }) as const;
+) =>
+  ({
+    ref,
+    name,
+    color: 'gray',
+    closes: false,
+    notifies: true,
+    isInitial: false,
+    ...fields,
+  }) as const;
 
 /** A workflow from New to Done, plus a status the request adds. */
 function workflow(changes: Partial<WorkflowRequest> = {}): WorkflowRequest {

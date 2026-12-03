@@ -30,6 +30,8 @@ export const workflowStatusDraftSchema = z.object({
   color: z.enum(PALETTE_COLORS),
   /** Issues on it are closed. */
   closes: z.boolean(),
+  /** An issue moving to it notifies those who follow it. */
+  notifies: z.boolean(),
   isInitial: z.boolean(),
 });
 
@@ -135,6 +137,7 @@ const workflowStatusSchema = z.object({
   name: z.string(),
   color: z.enum(PALETTE_COLORS),
   closes: z.boolean(),
+  notifies: z.boolean(),
   isInitial: z.boolean(),
   /** Issues on it that follow this workflow: they move when it is taken out. */
   issueCount: z.number().int(),
@@ -165,7 +168,7 @@ export const projectWorkflowResponseSchema = z.object({
   /** In their order. */
   statuses: z.array(
     workflowStatusSchema.extend({
-      /** The instance's: its name, color and closing are edited in the settings, not here. */
+      /** The instance's: its name, color, closing and notifying are edited in the settings. */
       shared: z.boolean(),
     }),
   ),

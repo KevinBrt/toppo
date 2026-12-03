@@ -27,6 +27,8 @@ export const statuses = pgTable(
     name: text('name').notNull(),
     /** Issues on it are closed (`closed_at` set). */
     closes: boolean('closes').notNull().default(false),
+    /** An issue moving to it notifies those who follow it; one that does not moves silently. */
+    notifies: boolean('notifies').notNull().default(true),
     color: text('color', { enum: PALETTE_COLORS }).notNull().default('gray'),
     /** Null for the instance's statuses. */
     projectId: uuid('project_id').references(() => projects.id, { onDelete: 'cascade' }),

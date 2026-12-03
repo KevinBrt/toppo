@@ -29,6 +29,7 @@ interface StoredStatus {
   name: string;
   color: PaletteColor;
   closes: boolean;
+  notifies: boolean;
   /** Null for the instance's statuses. */
   projectId: string | null;
 }
@@ -76,6 +77,7 @@ export async function applyWorkflow(
       name: statuses.name,
       color: statuses.color,
       closes: statuses.closes,
+      notifies: statuses.notifies,
       projectId: statuses.projectId,
     })
     .from(workflowStatuses)
@@ -89,8 +91,8 @@ export async function applyWorkflow(
     throw new HttpError(409, 'WORKFLOW_CHANGED', 'The workflow changed meanwhile');
   }
   const changed = changedStatuses(stored, plan);
-  // A project's copy shares the instance's statuses: their name, color and category are the
-  // instance's, edited in the settings.
+  // A project's copy shares the instance's statuses: their name, color, category and whether they
+  // notify are the instance's, edited in the settings.
   if (target.projectId && changed.some(({ id }) => isShared(stored, id))) {
     throw new HttpError(409, 'STATUS_SHARED', 'A status of the instance is edited in the settings');
   }
@@ -127,21 +129,29 @@ function idOf(ids: ReadonlyMap<string, string>, ref: string): string {
   return id;
 }
 
-/** The kept statuses whose name, color or closing the save changes. */
+/** The kept statuses whose name, color, closing or notifying the save changes. */
 function changedStatuses(
   stored: readonly StoredStatus[],
   { kept }: WorkflowPlan,
 ): WorkflowPlan['kept'] {
   return kept.filter((status) => {
     const was = stored.find(({ id }) => id === status.id);
-    return was?.name !== status.name || was.color !== status.color || was.closes !== status.closes;
+    return (
+      was?.name !== status.name ||
+      was.color !== status.color ||
+      was.closes !== status.closes ||
+      was.notifies !== status.notifies
+    );
   });
 }
 
 const isShared = (stored: readonly StoredStatus[], id: string) =>
   stored.find((status) => status.id === id)?.projectId === null;
 
-/** Renames, recolors and changes the closing of the statuses that change, adds the new ones; answers every id. */
+/**
+ * Renames, recolors and changes the closing and notifying of the statuses that change, adds the
+ * new ones; answers every id.
+ */
 async function saveStatuses(
   tx: Transaction,
   projectId: string | null,
@@ -161,12 +171,12 @@ async function saveStatuses(
           changed.map(({ id }) => id),
         ),
       );
-    for (const { id, name, color, closes } of changed) {
-      await tx.update(statuses).set({ name, color, closes }).where(eq(statuses.id, id));
+    for (const { id, name, color, closes, notifies } of changed) {
+      await tx.update(statuses).set({ name, color, closes, notifies }).where(eq(statuses.id, id));
     }
-    for (const { ref, name, color, closes } of added) {
+    for (const { ref, name, color, closes, notifies } of added) {
       const id = uuidv7();
-      await tx.insert(statuses).values({ id, name, color, closes, projectId });
+      await tx.insert(statuses).values({ id, name, color, closes, notifies, projectId });
       ids.set(ref, id);
     }
   } catch (error) {

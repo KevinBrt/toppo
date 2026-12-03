@@ -31,13 +31,16 @@ export const getProjectWorkflow = defineQuery({
       customized: copy !== undefined,
       mode: followed.mode,
       ...own,
-      organization: organization.statuses.map(({ id, name, color, closes, isInitial }) => ({
-        id,
-        name,
-        color,
-        closes,
-        isInitial,
-      })),
+      organization: organization.statuses.map(
+        ({ id, name, color, closes, notifies, isInitial }) => ({
+          id,
+          name,
+          color,
+          closes,
+          notifies,
+          isInitial,
+        }),
+      ),
     };
   },
 });

@@ -124,7 +124,9 @@ describe('recipientsOf', () => {
   });
 
   it('tells followers of a status change', () => {
-    expect(recipientsOf({ type: 'issue.statusChanged', actorId: 'alan' }, people)).toStrictEqual(
+    expect(
+      recipientsOf({ type: 'issue.statusChanged', actorId: 'alan', notifies: true }, people),
+    ).toStrictEqual(
       new Map([
         ['rita', 'participating'],
         ['grace', 'participating'],
@@ -133,8 +135,17 @@ describe('recipientsOf', () => {
     );
     expect(
       recipientsOf(
-        { type: 'issue.statusChanged', actorId: 'rita' },
+        { type: 'issue.statusChanged', actorId: 'rita', notifies: true },
         { ...people, assigneeId: null, commenterIds: [] },
+      ).size,
+    ).toBe(0);
+  });
+
+  it('tells nobody of a move to a status that does not notify, followers included', () => {
+    expect(
+      recipientsOf(
+        { type: 'issue.statusChanged', actorId: 'alan', notifies: false },
+        { ...people, followerIds: ['mary'] },
       ).size,
     ).toBe(0);
   });
