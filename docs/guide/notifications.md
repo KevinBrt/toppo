@@ -12,7 +12,7 @@ You follow an issue when you reported it, when it is assigned to you, when you c
 | An issue assigned              | The new assignee, and the issue's followers                   |
 | A comment                      | The issue's followers, and the people it mentions             |
 | A comment edited               | Only the people it mentions for the first time                |
-| A status changed               | The issue's followers                                         |
+| A status changed               | The issue's followers, unless the new status notifies nobody  |
 | An issue marked as a duplicate | The issue's followers                                         |
 
 You are never told of what you did yourself, nor of an issue you may not see.

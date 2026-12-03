@@ -80,11 +80,12 @@ async function asRequest(
   const { mode, statuses, transitions } = await workflow();
   return change({
     mode,
-    statuses: statuses.map(({ id, name, color, closes, isInitial }) => ({
+    statuses: statuses.map(({ id, name, color, closes, notifies, isInitial }) => ({
       ref: id,
       name,
       color,
       closes,
+      notifies,
       isInitial,
     })),
     transitions,
@@ -173,7 +174,14 @@ describe('saving the workflow', () => {
       await asRequest((request) => ({
         ...request,
         statuses: [
-          { ref: 'new-1', name: 'Triage', color: 'pink', closes: false, isInitial: true },
+          {
+            ref: 'new-1',
+            name: 'Triage',
+            color: 'pink',
+            closes: false,
+            notifies: true,
+            isInitial: true,
+          },
           ...request.statuses.map((status) =>
             status.ref === WAITING
               ? { ...status, name: 'Waiting for customer', isInitial: false }
@@ -246,6 +254,44 @@ describe('saving the workflow', () => {
     expect((await issue('WEB-1')).closedAt).toBeNull();
   });
 
+  it('keeps whether a status notifies, a new one as said', async () => {
+    const saved = await save(
+      await asRequest((request) => ({
+        ...request,
+        statuses: [
+          ...request.statuses.map((status) =>
+            status.ref === IN_PROGRESS ? { ...status, notifies: false } : status,
+          ),
+          {
+            ref: 'new-1',
+            name: 'Deploying',
+            color: 'cyan',
+            closes: false,
+            notifies: false,
+            isInitial: false,
+          },
+        ],
+      })),
+    );
+    expect(saved.statusCode).toBe(204);
+
+    const { statuses } = await workflow();
+    const deploying = statuses.find(({ name }) => name === 'Deploying');
+    expect(statuses.find(({ id }) => id === IN_PROGRESS)?.notifies).toBe(false);
+    expect(deploying?.notifies).toBe(false);
+    expect(statuses.find(({ id }) => id === RESOLVED)?.notifies).toBe(true);
+    const restored = await save(
+      await asRequest((request) => ({
+        ...request,
+        statuses: request.statuses
+          .filter(({ ref }) => ref !== deploying?.id)
+          .map((status) => (status.ref === IN_PROGRESS ? { ...status, notifies: true } : status)),
+        removed: [{ statusId: deploying?.id ?? '', moveTo: IN_PROGRESS }],
+      })),
+    );
+    expect(restored.statusCode).toBe(204);
+  });
+
   it('moves the issues of a status taken out to the one chosen, one activity each', async () => {
     const response = await save(
       await asRequest((request) => ({
@@ -301,7 +347,14 @@ describe('saving the workflow', () => {
       ...current,
       statuses: [
         ...current.statuses,
-        { ref: IN_PROGRESS, name: 'Back', color: 'gray', closes: false, isInitial: false },
+        {
+          ref: IN_PROGRESS,
+          name: 'Back',
+          color: 'gray',
+          closes: false,
+          notifies: true,
+          isInitial: false,
+        },
       ],
     });
     // Made before Waiting existed: it neither keeps nor takes it out.
@@ -314,7 +367,14 @@ describe('saving the workflow', () => {
       ...current,
       statuses: [
         ...current.statuses,
-        { ref: 'new-1', name: 'resolved', color: 'gray', closes: true, isInitial: false },
+        {
+          ref: 'new-1',
+          name: 'resolved',
+          color: 'gray',
+          closes: true,
+          notifies: true,
+          isInitial: false,
+        },
       ],
     });
     const initials = await save({

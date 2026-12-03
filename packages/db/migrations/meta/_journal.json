@@ -414,6 +414,13 @@
       "when": 1793371563006,
       "tag": "0058_plugin_person_records",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1796321614301,
+      "tag": "0059_status_notifies",
+      "breakpoints": true
     }
   ]
 }

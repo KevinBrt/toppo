@@ -10,6 +10,7 @@ const status = (ref: string, name: string, closes = false, isInitial = false) =>
   name,
   color: 'gray' as const,
   closes,
+  notifies: true,
   isInitial,
 });
 
@@ -22,8 +23,24 @@ describe('planWorkflow', () => {
 
     expect(plan).toStrictEqual({
       kept: [
-        { id: NEW, name: 'New', color: 'gray', closes: false, isInitial: true, position: 0 },
-        { id: DONE, name: 'Done', color: 'gray', closes: false, isInitial: false, position: 2 },
+        {
+          id: NEW,
+          name: 'New',
+          color: 'gray',
+          closes: false,
+          notifies: true,
+          isInitial: true,
+          position: 0,
+        },
+        {
+          id: DONE,
+          name: 'Done',
+          color: 'gray',
+          closes: false,
+          notifies: true,
+          isInitial: false,
+          position: 2,
+        },
       ],
       added: [
         {
@@ -31,6 +48,7 @@ describe('planWorkflow', () => {
           name: 'Review',
           color: 'gray',
           closes: false,
+          notifies: true,
           isInitial: false,
           position: 1,
         },
@@ -72,12 +90,21 @@ describe('closingChanges', () => {
       { id: DONE, closes: true },
     ] as const;
     const kept = [
-      { id: NEW, name: 'New', color: 'gray', closes: false, isInitial: true, position: 0 },
+      {
+        id: NEW,
+        name: 'New',
+        color: 'gray',
+        closes: false,
+        notifies: true,
+        isInitial: true,
+        position: 0,
+      },
       {
         id: WAITING,
         name: 'Waiting',
         color: 'gray',
         closes: true,
+        notifies: true,
         isInitial: false,
         position: 1,
       },
@@ -86,6 +113,7 @@ describe('closingChanges', () => {
         name: 'Done',
         color: 'gray',
         closes: false,
+        notifies: true,
         isInitial: false,
         position: 2,
       },

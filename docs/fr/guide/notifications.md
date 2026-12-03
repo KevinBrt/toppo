@@ -12,7 +12,7 @@ Vous suivez un ticket quand vous l’avez signalé, quand il vous est assigné, 
 | Un ticket assigné              | La nouvelle personne assignée, et ceux qui suivent le ticket                   |
 | Un commentaire                 | Ceux qui suivent le ticket, et les personnes qu’il mentionne                   |
 | Un commentaire modifié         | Seulement les personnes qu’il mentionne pour la première fois                  |
-| Un statut changé               | Ceux qui suivent le ticket                                                     |
+| Un statut changé               | Ceux qui suivent le ticket, sauf si le nouveau statut ne prévient personne     |
 | Un ticket marqué comme doublon | Ceux qui suivent le ticket                                                     |
 
 Vous n’êtes jamais prévenu de ce que vous avez fait vous-même, ni d’un ticket que vous ne pouvez pas voir.

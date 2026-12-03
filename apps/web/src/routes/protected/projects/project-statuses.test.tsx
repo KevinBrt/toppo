@@ -102,6 +102,7 @@ describe('a project’s statuses', () => {
       name: 'Review',
       color: 'pink',
       closes: false,
+      notifies: true,
       isInitial: false,
     });
     fake.state.projectWorkflows.set('WEB', copy);

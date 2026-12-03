@@ -12,11 +12,12 @@ import { type FormEvent, useId, useState } from 'react';
 import { useI18n } from '../../../../shared/i18n/i18n-provider.tsx';
 import type { StatusDraft } from '../../models/workflow-draft.model.ts';
 
-type Fields = Pick<StatusDraft, 'name' | 'color' | 'closes'>;
+type Fields = Pick<StatusDraft, 'name' | 'color' | 'closes' | 'notifies'>;
 
 /**
- * A status's name, color and whether it closes issues, for a new one (`status` null) or one of
- * the workflow. What is applied waits, with the rest, for the workflow to be saved.
+ * A status's name, color, whether it closes issues and whether an issue moving to it notifies
+ * those who follow it, for a new one (`status` null) or one of the workflow. What is applied
+ * waits, with the rest, for the workflow to be saved.
  */
 export function StatusDialog({
   status,
@@ -38,6 +39,7 @@ export function StatusDialog({
   const [name, setName] = useState(status?.name ?? '');
   const [color, setColor] = useState<PaletteColor>(status?.color ?? 'gray');
   const [closes, setCloses] = useState(status?.closes ?? false);
+  const [notifies, setNotifies] = useState(status?.notifies ?? true);
   const [error, setError] = useState<string | undefined>(undefined);
 
   function apply(event: FormEvent<HTMLFormElement>) {
@@ -52,7 +54,7 @@ export function StatusDialog({
     } else if (otherNames.some((other) => other.toLowerCase() === trimmed.toLowerCase())) {
       setError(t('workflow.duplicate'));
     } else {
-      onApply({ name: trimmed, color, closes });
+      onApply({ name: trimmed, color, closes, notifies });
     }
   }
 
@@ -102,6 +104,18 @@ export function StatusDialog({
               <span className="text-xs text-muted-foreground">
                 {initial ? t('workflow.initialCannotClose') : t('workflow.closesHint')}
               </span>
+            </span>
+          </label>
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border px-3 py-2.5 has-checked:border-primary has-checked:bg-primary-subtle has-focus-visible:outline-2 has-focus-visible:outline-ring">
+            <input
+              type="checkbox"
+              checked={notifies}
+              onChange={(event) => setNotifies(event.target.checked)}
+              className="mt-0.5 size-4 accent-primary"
+            />
+            <span className="flex flex-col">
+              <span className="text-sm font-medium text-foreground">{t('workflow.notifies')}</span>
+              <span className="text-xs text-muted-foreground">{t('workflow.notifiesHint')}</span>
             </span>
           </label>
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

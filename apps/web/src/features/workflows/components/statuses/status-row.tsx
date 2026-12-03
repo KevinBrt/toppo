@@ -18,7 +18,7 @@ import type { StatusDraft } from '../../models/workflow-draft.model.ts';
 export interface StatusActions {
   /** False for the initial status and the last one left. */
   removable: boolean;
-  onChange: (fields: Pick<StatusDraft, 'closes'>) => void;
+  onChange: (fields: Partial<Pick<StatusDraft, 'closes' | 'notifies'>>) => void;
   onEdit: () => void;
   onMakeInitial: () => void;
   onRemove: () => void;
@@ -26,7 +26,8 @@ export interface StatusActions {
 
 /**
  * One status of the workflow: its handle, color and name, the issues on it, whether it closes
- * them (never the initial one, where new issues start), and its actions. The instance's statuses
+ * them (never the initial one, where new issues start), whether moving to it notifies those who
+ * follow the issue, and its actions. The instance's statuses
  * in a project's copy keep their name, color and closing.
  */
 export function StatusRow({
@@ -77,6 +78,17 @@ export function StatusRow({
           disabled={!actions || initial || status.shared}
           {...(actions && (initial || status.shared) ? { title: lockedBecause } : {})}
           onChange={(event) => actions?.onChange({ closes: event.target.checked })}
+          className="size-4 cursor-pointer accent-primary disabled:cursor-not-allowed"
+        />
+      </label>
+      <label className="flex size-9 shrink-0 cursor-pointer items-center justify-center has-disabled:cursor-not-allowed sm:w-28 pointer-coarse:size-11 sm:pointer-coarse:w-28">
+        <input
+          type="checkbox"
+          aria-label={t('workflow.notifiesLabel', { name: status.name })}
+          checked={status.notifies}
+          disabled={!actions || status.shared}
+          {...(actions && status.shared ? { title: t('workflow.sharedHint') } : {})}
+          onChange={(event) => actions?.onChange({ notifies: event.target.checked })}
           className="size-4 cursor-pointer accent-primary disabled:cursor-not-allowed"
         />
       </label>

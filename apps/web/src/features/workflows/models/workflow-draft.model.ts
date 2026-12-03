@@ -10,9 +10,11 @@ export interface StatusDraft {
   color: PaletteColor;
   /** Issues on it are closed. */
   closes: boolean;
+  /** An issue moving to it notifies those who follow it. */
+  notifies: boolean;
   /** Issues on it that follow this workflow: they move when it is taken out. */
   issueCount: number;
-  /** One of the instance's, in a project's copy: its name, color and closing are not edited here. */
+  /** One of the instance's, in a project's copy: its name, color, closing and notifying stay. */
   shared: boolean;
 }
 

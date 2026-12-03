@@ -9,6 +9,7 @@ Un **workflow** est la liste des statuts par lesquels passe un ticket, et les pa
 - un **nom**, 40 caractères au plus ;
 - une **couleur**, parmi huit ;
 - **Clôt le ticket** : un ticket est fermé tant que son statut le clôt. Passer à un tel statut le ferme, revenir à un autre le rouvre.
+- **Prévient les abonnés**, une colonne de la liste et une case de sa fenêtre **Modifier** : activé par défaut. Désactivé, un ticket qui passe à ce statut ne prévient personne, ni dans Toppo ni par e-mail, pour une étape qui ne regarde que l’équipe (_Prêt à déployer_, par exemple). Le passage reste dans l’historique du ticket ; les webhooks et les plugins l’apprennent toujours.
 
 Un statut est le **statut initial**, où commence chaque nouveau ticket : il ne peut pas clore de tickets. **En faire le statut initial**, dans le menu d’un statut, le change. Faites glisser les statuts pour les ordonner : les menus et le tri par statut suivent cet ordre. Un workflow compte 20 statuts au plus.
 
@@ -42,7 +43,7 @@ Les changements attendent dans une barre en bas de la page jusqu’à ce que vou
 Dans l’onglet **Statuts** d’un projet, un projet suit d’abord le workflow de l’organisation, montré en lecture seule, et change avec lui. **Personnaliser pour ce projet** lui en donne une copie :
 
 - ajoutez-y ses propres statuts, réordonnez-les, retirez ceux qu’il n’utilise pas, choisissez son statut initial et ses propres passages ;
-- les statuts de l’organisation gardent leur nom, leur couleur et leur clôture : ils se changent dans **Paramètres › Statuts**, pour tous les projets à la fois.
+- les statuts de l’organisation gardent leur nom, leur couleur, leur clôture et leurs notifications : ils se changent dans **Paramètres › Statuts**, pour tous les projets à la fois.
 
 Un statut ajouté plus tard au workflow de l’organisation n’apparaît pas dans les projets qui ont personnalisé le leur : ajoutez-le là aussi s’ils en ont besoin.
 

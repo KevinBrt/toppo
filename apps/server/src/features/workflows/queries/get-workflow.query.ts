@@ -62,6 +62,7 @@ export async function readWorkflow(
         name: statuses.name,
         color: statuses.color,
         closes: statuses.closes,
+        notifies: statuses.notifies,
         projectId: statuses.projectId,
         isInitial: workflowStatuses.isInitial,
       })

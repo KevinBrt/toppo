@@ -373,6 +373,7 @@ export interface FakeWorkflow {
     name: string;
     color: PaletteColor;
     closes: boolean;
+    notifies: boolean;
     isInitial: boolean;
   }[];
   transitions: { from: string; to: string }[];
@@ -388,6 +389,7 @@ export function defaultWorkflow(): FakeWorkflow {
       name,
       color,
       closes,
+      notifies: true,
       isInitial: initial,
     })),
     transitions: DEFAULT_TRANSITIONS.map(({ from, to }) => ({ from: idOf(from), to: idOf(to) })),
@@ -1971,6 +1973,7 @@ function changeWorkflow(
         name: status.name,
         color: status.color,
         closes: status.closes,
+        notifies: status.notifies,
         isInitial: status.isInitial,
       })),
     transitions: request.data.transitions.map(({ from, to }) => ({

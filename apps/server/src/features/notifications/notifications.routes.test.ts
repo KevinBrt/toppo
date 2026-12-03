@@ -224,6 +224,41 @@ describe('notifications', () => {
     expect((await notificationsOf('alan')).rows[0]?.issue.title).toBe('Renamed');
   });
 
+  it('tell nobody of a move to a status that does not notify, and tell them again once it does', async () => {
+    const key = await report('rita');
+    await assign(key, 'alan');
+    await deliver();
+    const notifying = (notifies: boolean) =>
+      context.database.db
+        .update(schema.statuses)
+        .set({ notifies })
+        .where(eq(schema.statuses.id, IN_PROGRESS));
+    const move = async (statusId: string) => {
+      const moved = await call('PUT', `/api/v1/issues/${key}/status`, 'grace', { statusId });
+      expect(moved.statusCode).toBe(204);
+      await deliver();
+    };
+
+    await notifying(false);
+    try {
+      await move(IN_PROGRESS);
+      // The history keeps the move; nobody is told of it.
+      expect(await toldAbout('rita', key)).toStrictEqual([
+        { event: 'assigneeChanged', by: 'Ada Lovelace', status: null },
+      ]);
+      expect((await toldAbout('alan', key)).map(({ event }) => event)).toStrictEqual(['assigned']);
+    } finally {
+      await notifying(true);
+    }
+    await move(RESOLVED);
+
+    expect((await toldAbout('rita', key)).at(-1)).toStrictEqual({
+      event: 'statusChanged',
+      by: 'Grace Hopper',
+      status: 'Resolved',
+    });
+  });
+
   it('tell the people a comment names, once each, even when it is edited', async () => {
     const key = await report('ada');
     const named = await call('POST', `/api/v1/issues/${key}/comments`, 'grace', {

@@ -9,6 +9,7 @@ A **workflow** is the list of statuses an issue goes through, and the moves allo
 - a **name**, 40 characters at most;
 - a **color**, among eight;
 - **Closes the issue**: an issue is closed while its status closes it. Moving to such a status closes it, moving back to another reopens it.
+- **Notifies followers**, a column of the list and a box of its **Edit** window: on by default. Turned off, an issue moving to this status tells nobody, in Toppo or by email, for a step only the team cares about (_Ready to deploy_, say). The move stays in the issue's history; webhooks and plugins still hear of it.
 
 One status is the **initial status**, where every new issue starts: it cannot close issues. **Make it the initial status**, in a status's menu, changes it. Drag the statuses to order them: menus and the sort by status follow that order. A workflow holds 20 statuses at most.
 
@@ -42,7 +43,7 @@ Changes wait in a bar at the bottom of the page until you **Save** them, all tog
 In a project's **Statuses** tab, a project first follows the organization's workflow, shown read-only, and changes with it. **Customize for this project** gives it a copy:
 
 - add statuses of its own, reorder them, remove the ones it does not use, choose its initial status, and set its own moves;
-- the organization's statuses keep their name, color and closing: these change in **Settings › Statuses**, for every project at once.
+- the organization's statuses keep their name, color, closing and notifying: these change in **Settings › Statuses**, for every project at once.
 
 A status added later to the organization's workflow does not appear in projects that customized theirs: add it there too if they need it.
 

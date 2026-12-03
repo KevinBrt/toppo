@@ -81,11 +81,12 @@ async function asRequest(
   const { mode, statuses, transitions } = await workflowOf(projectKey);
   return change({
     mode,
-    statuses: statuses.map(({ id, name, color, closes, isInitial }) => ({
+    statuses: statuses.map(({ id, name, color, closes, notifies, isInitial }) => ({
       ref: id,
       name,
       color,
       closes,
+      notifies,
       isInitial,
     })),
     transitions,
@@ -217,6 +218,7 @@ describe('customizing a project’s workflow', () => {
             name: 'Review',
             color: 'pink',
             closes: false,
+            notifies: true,
             isInitial: false,
           },
         ],
@@ -251,17 +253,29 @@ describe('customizing a project’s workflow', () => {
     );
     expect(renamed.statusCode).toBe(409);
     expect(errorCode(renamed)).toBe('STATUS_SHARED');
+    const silenced = await save(
+      'WEB',
+      await asRequest('WEB', (request) => ({
+        ...request,
+        statuses: request.statuses.map((status) =>
+          status.ref === TO_DO ? { ...status, notifies: false } : status,
+        ),
+      })),
+    );
+    expect(silenced.statusCode).toBe(409);
+    expect(errorCode(silenced)).toBe('STATUS_SHARED');
 
     const instance = workflowResponseSchema.parse(
       (await call('GET', '/api/v1/workflow', adminCookie)).json(),
     );
     const settings = await call('PUT', '/api/v1/workflow', adminCookie, {
       mode: instance.mode,
-      statuses: instance.statuses.map(({ id, name, color, closes, isInitial }) => ({
+      statuses: instance.statuses.map(({ id, name, color, closes, notifies, isInitial }) => ({
         ref: id,
         name: id === TO_DO ? 'Ready' : name,
         color,
         closes,
+        notifies,
         isInitial,
       })),
       transitions: instance.transitions,

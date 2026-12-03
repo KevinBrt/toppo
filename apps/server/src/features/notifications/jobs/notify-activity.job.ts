@@ -4,11 +4,12 @@ import { ISSUE_ACTIVITY_PAYLOADS } from '@toppo-tracker/shared';
 import { and, eq, lte } from 'drizzle-orm';
 import { ACTIVITY_RECORDED } from '../../../platform/activities/record-activity.ts';
 import { whoSeesIssue } from '../../../platform/auth/project-access.ts';
+import type { Transaction } from '../../../platform/cqrs/cqrs.ts';
 import { defineJob } from '../../../platform/jobs/jobs.ts';
 import { newIssueSubscribers } from '../utils/notification-rows.util.ts';
 import { emailNotifications } from './email-notification.job.ts';
 
-const { activities, comments, issueFollowers, issues, notifications } = schema;
+const { activities, comments, issueFollowers, issues, notifications, statuses } = schema;
 
 /** The changes told to those who follow an issue. */
 const FOLLOWED: readonly NotifiedChange['type'][] = [
@@ -52,7 +53,7 @@ export const notifyActivityJob = defineJob({
             assigneeId: ISSUE_ACTIVITY_PAYLOADS['issue.created'].parse(activity.payload).assigneeId,
             subscriberIds: await newIssueSubscribers(tx, activity.projectId),
           }
-        : changeOf(activity.type, activity.actorId, activity.payload);
+        : await changeOf(tx, activity.type, activity.actorId, activity.payload);
     // Those who follow it are told of comments, status changes, assignments and duplicate
     // marks; those who
     // commented later, by the time this runs, were not there yet.
@@ -100,8 +101,16 @@ export const notifyActivityJob = defineJob({
   },
 });
 
-/** A stored activity as `recipientsOf` reads it. */
-function changeOf(type: string, actorId: string, payload: unknown): NotifiedChange {
+/**
+ * A stored activity as `recipientsOf` reads it: a status change with whether the status it moved
+ * to notifies, as it is set now (one taken out since tells nobody).
+ */
+async function changeOf(
+  tx: Transaction,
+  type: string,
+  actorId: string,
+  payload: unknown,
+): Promise<NotifiedChange> {
   switch (type) {
     case 'issue.assigneeChanged': {
       const { from, to } = ISSUE_ACTIVITY_PAYLOADS['issue.assigneeChanged'].parse(payload);
@@ -114,7 +123,14 @@ function changeOf(type: string, actorId: string, payload: unknown): NotifiedChan
         actorId,
         mentioned: ISSUE_ACTIVITY_PAYLOADS[type].parse(payload).mentioned,
       };
-    case 'issue.statusChanged':
+    case 'issue.statusChanged': {
+      const { to } = ISSUE_ACTIVITY_PAYLOADS[type].parse(payload);
+      const [status] = await tx
+        .select({ notifies: statuses.notifies })
+        .from(statuses)
+        .where(eq(statuses.id, to.id));
+      return { type, actorId, notifies: status?.notifies ?? false };
+    }
     case 'issue.duplicateChanged':
       return { type, actorId };
     default:
