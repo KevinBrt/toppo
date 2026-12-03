@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/KevinBrt/toppo/compare/v1.2.0...v1.3.0) (2026-12-03)
+
+
+### Features
+
+* **workflows:** choose which statuses notify followers ([#74](https://github.com/KevinBrt/toppo/issues/74)) ([df71c81](https://github.com/KevinBrt/toppo/commit/df71c8142f3775cfc049f44f580c5d6bc4412b16))
+
 ## [1.2.0](https://github.com/KevinBrt/toppo/compare/v1.1.0...v1.2.0) (2026-10-30)
 
 
