@@ -6,6 +6,8 @@ import {
   createRoleResponseSchema,
   meResponseSchema,
   type StatisticsResponse,
+  statisticDashboardResponseSchema,
+  statisticFieldsResponseSchema,
   statisticsResponseSchema,
 } from '@toppo-tracker/shared';
 import { eq, sql } from 'drizzle-orm';
@@ -109,6 +111,7 @@ beforeAll(async () => {
     expect(signedIn.statusCode).toBe(200);
     cookies[who] = cookieHeader(signedIn);
   }
+  ids.ada = meResponseSchema.parse((await call('GET', '/api/v1/me', 'ada')).json()).user?.id ?? '';
   for (const [key, name] of [
     ['WEB', 'Website'],
     ['OPS', 'Operations'],
@@ -267,5 +270,266 @@ describe('statistics', () => {
       await reads('otto'),
       await reads('rita'),
     ]).toStrictEqual([true, true, true, false]);
+  });
+});
+
+describe('statistics on properties', () => {
+  const property = { version: '', platforms: '', owner: '', blocking: '', estimate: '', notes: '' };
+  const option: Record<string, string> = {};
+
+  async function createProperty(type: string, name: string, options: string[] = []) {
+    const created = await call('POST', '/api/v1/properties', 'ada', {
+      type,
+      name,
+      shownInList: false,
+      askedAtCreation: false,
+      required: false,
+      options: options.map((label) => ({ name: label, color: 'blue' })),
+    });
+    expect(created.statusCode, created.body).toBe(201);
+    return (created.json() as { id: string }).id;
+  }
+
+  async function give(key: string, propertyId: string, value: unknown): Promise<void> {
+    const given = await call('PUT', `/api/v1/issues/${key}/properties/${propertyId}`, 'ada', {
+      value,
+    });
+    expect(given.statusCode, `${given.body} for ${JSON.stringify(value)}`).toBe(204);
+  }
+
+  beforeAll(async () => {
+    const app = await call('POST', '/api/v1/projects', 'ada', { key: 'APP', name: 'App' });
+    expect(app.statusCode).toBe(201);
+    property.version = await createProperty('list', 'Version', ['1.2', '1.3']);
+    property.platforms = await createProperty('multiSelect', 'Platforms', ['iOS', 'Android']);
+    property.owner = await createProperty('user', 'Owner');
+    property.blocking = await createProperty('checkbox', 'Blocking');
+    property.estimate = await createProperty('number', 'Estimate');
+    property.notes = await createProperty('text', 'Notes');
+    const options = await context.database.db
+      .select({ id: schema.propertyOptions.id, name: schema.propertyOptions.name })
+      .from(schema.propertyOptions);
+    for (const { id, name } of options) {
+      option[name] = id;
+    }
+    // Three issues: both platforms and 1.3, three days; iOS and 1.3, five days, blocking; none.
+    const [first, second] = [await report('ada', 'APP'), await report('ada', 'APP')];
+    await report('ada', 'APP');
+    await give(first, property.version, option['1.3']);
+    await give(first, property.platforms, [option['iOS'], option['Android']]);
+    await give(first, property.estimate, 3);
+    await give(first, property.owner, ids.ada);
+    await give(second, property.version, option['1.3']);
+    await give(second, property.platforms, [option['iOS']]);
+    await give(second, property.estimate, 5);
+    await give(second, property.blocking, true);
+  });
+
+  const grouped = async (name: keyof typeof property) => {
+    const by = `groupBy=property&groupProperty=${property[name]}`;
+    const { groups } = await statisticOf('ada', `projectKey=APP&${by}`);
+    return groups.map(({ label, key, count }) => [label ?? key, count]);
+  };
+
+  it('group by a list, a multiple choice, a person or a box, issues without a value counted too', async () => {
+    expect(await grouped('version')).toStrictEqual([
+      ['1.3', 2],
+      [null, 1],
+    ]);
+    // An issue with two platforms counts in both.
+    expect(await grouped('platforms')).toStrictEqual([
+      ['iOS', 2],
+      ['Android', 1],
+      [null, 1],
+    ]);
+    expect(await grouped('owner')).toStrictEqual([
+      [null, 2],
+      ['Ada Lovelace', 1],
+    ]);
+    expect(await grouped('blocking')).toStrictEqual([
+      [null, 2],
+      ['true', 1],
+    ]);
+  });
+
+  it('add up or average a number property, issues without it left out', async () => {
+    const measured = (measure: string, more = '') =>
+      statisticOf('ada', `projectKey=APP&measure=${measure}&property=${property.estimate}${more}`);
+
+    expect(await measured('sum')).toMatchObject({ count: 2, value: 8 });
+    expect(await measured('average')).toMatchObject({ count: 2, value: 4 });
+    const byPlatform = await measured(
+      'sum',
+      `&groupBy=property&groupProperty=${property.platforms}`,
+    );
+    expect(byPlatform.groups.map(({ label, value }) => [label, value])).toStrictEqual([
+      ['iOS', 8],
+      ['Android', 3],
+    ]);
+    // Across projects too, the property being the instance's.
+    expect(await statisticOf('ada', `measure=sum&property=${property.estimate}`)).toMatchObject({
+      value: 8,
+    });
+  });
+
+  it('filter by priority and assignee', async () => {
+    const urgent = await statisticOf('ada', `projectKey=WEB&priority=${URGENT}`);
+    const mine = await statisticOf('grace', 'projectKey=WEB&assignee=me');
+    const unassigned = await statisticOf('ada', 'projectKey=WEB&assignee=none');
+    const hers = await statisticOf('ada', `projectKey=WEB&assignee=${ids.grace}`);
+
+    expect([urgent.count, mine.count, unassigned.count, hers.count]).toStrictEqual([1, 1, 3, 1]);
+  });
+
+  it('refuse a property that cannot be counted, or one the question does not fit', async () => {
+    const refused = async (query: string) => {
+      const response = await call('GET', `/api/v1/statistics?projectKey=APP&${query}`, 'ada');
+      return response.statusCode === 400
+        ? apiErrorSchema.parse(response.json()).error.code
+        : response.statusCode;
+    };
+
+    // A text groups nothing; a list adds up to nothing; a number groups nothing.
+    for (const query of [
+      `groupBy=property&groupProperty=${property.notes}`,
+      `measure=sum&property=${property.version}`,
+      `groupBy=property&groupProperty=${property.estimate}`,
+    ]) {
+      expect(await refused(query), query).toBe('PROPERTY_NOT_FOUND');
+    }
+    for (const query of [
+      'measure=sum',
+      `measure=count&property=${property.estimate}`,
+      'groupBy=property',
+      `groupBy=status&groupProperty=${property.version}`,
+    ]) {
+      expect(await refused(query), query).toBe('VALIDATION_FAILED');
+    }
+  });
+
+  it('take a project’s own property in that project only', async () => {
+    const created = await call('POST', '/api/v1/projects/APP/properties', 'ada', {
+      type: 'list',
+      name: 'Store',
+      shownInList: false,
+      askedAtCreation: false,
+      required: false,
+      options: [{ name: 'Play', color: 'green' }],
+    });
+    expect(created.statusCode, created.body).toBe(201);
+    const by = `groupBy=property&groupProperty=${(created.json() as { id: string }).id}`;
+    const asked = async (scope: string) =>
+      (await call('GET', `/api/v1/statistics?${scope}${by}`, 'ada')).statusCode;
+    const fields = async (query: string) =>
+      statisticFieldsResponseSchema
+        .parse((await call('GET', `/api/v1/statistics/fields${query}`, 'ada')).json())
+        .properties.map(({ name }) => name);
+
+    expect([
+      await asked('projectKey=APP&'),
+      await asked(''),
+      await asked('projectKey=WEB&'),
+    ]).toStrictEqual([200, 400, 400]);
+    expect(await fields('?projectKey=APP')).toStrictEqual([
+      'Version',
+      'Platforms',
+      'Owner',
+      'Blocking',
+      'Estimate',
+      'Store',
+    ]);
+    expect(await fields('')).not.toContain('Store');
+    expect(await fields('')).not.toContain('Notes');
+  });
+});
+
+describe('the charts of one’s statistics', () => {
+  const bars = (title: string, projectKey: string | null = null) => ({
+    title,
+    projectKey,
+    shape: 'bars',
+    question: { measure: 'count', groupBy: 'status', state: 'open' },
+  });
+  const save = (who: Person, widgets: object[]) =>
+    call('PUT', '/api/v1/statistics/dashboard', who, { widgets });
+  const dashboardOf = async (who: Person) =>
+    statisticDashboardResponseSchema.parse(
+      (await call('GET', '/api/v1/statistics/dashboard', who)).json(),
+    ).widgets;
+
+  it('are none at first, then one’s own, whole and in order', async () => {
+    expect(await dashboardOf('grace')).toStrictEqual([]);
+
+    const saved = await save('grace', [
+      bars('By status'),
+      { title: ' Open ', projectKey: 'WEB', shape: 'number', question: { state: 'open' } },
+    ]);
+
+    expect(saved.statusCode, saved.body).toBe(204);
+    expect(await dashboardOf('grace')).toMatchObject([
+      { title: 'By status', project: null, lost: false, shape: 'bars' },
+      {
+        title: 'Open',
+        project: { key: 'WEB', name: 'Website' },
+        lost: false,
+        shape: 'number',
+        question: { measure: 'count', state: 'open' },
+      },
+    ]);
+    // Each their own.
+    expect(await dashboardOf('ada')).toStrictEqual([]);
+    expect((await save('grace', [bars('Only one')])).statusCode).toBe(204);
+    expect((await dashboardOf('grace')).map(({ title }) => title)).toStrictEqual(['Only one']);
+    expect((await save('grace', [])).statusCode).toBe(204);
+    expect(await dashboardOf('grace')).toStrictEqual([]);
+  });
+
+  it('refuse a chart that could not be asked', async () => {
+    const question = { measure: 'count', state: 'all' };
+    const refusals: [object, number][] = [
+      // Out of reach, or made of what its scope does not have.
+      [bars('Elsewhere', 'OPS'), 404],
+      [bars('Unknown', 'NOPE'), 404],
+      [{ ...bars('A figure grouped'), shape: 'number' }, 400],
+      [{ title: 'Bars of nothing', projectKey: null, shape: 'bars', question }, 400],
+      [{ ...bars('By week'), shape: 'weeks' }, 400],
+      [bars('  '), 400],
+      [bars('x'.repeat(81)), 400],
+      [
+        {
+          title: 'Unknown property',
+          projectKey: null,
+          shape: 'number',
+          question: { measure: 'sum', property: '01a1569b-9900-7000-8000-00000000dead' },
+        },
+        400,
+      ],
+    ];
+    for (const [widget, status] of refusals) {
+      expect((await save('grace', [widget])).statusCode, JSON.stringify(widget)).toBe(status);
+    }
+    const many = Array.from({ length: 31 }, (_, at) => bars(`Chart ${at}`));
+    expect((await save('grace', many)).statusCode).toBe(400);
+    expect((await save('grace', many.slice(0, 30))).statusCode).toBe(204);
+    expect(await dashboardOf('grace')).toHaveLength(30);
+    expect((await save('grace', [])).statusCode).toBe(204);
+  });
+
+  it('are kept from those who see statistics nowhere', async () => {
+    expect((await save('rita', [bars('By status')])).statusCode).toBe(403);
+    expect((await call('GET', '/api/v1/statistics/fields', 'rita')).statusCode).toBe(403);
+    const anonymous = await app.inject({ method: 'GET', url: '/api/v1/statistics/dashboard' });
+    expect(anonymous.statusCode).toBe(401);
+  });
+
+  it('say when their project went out of reach, without naming it', async () => {
+    expect((await save('grace', [bars('Website by status', 'WEB')])).statusCode).toBe(204);
+    await context.database.db
+      .delete(schema.projectMembers)
+      .where(eq(schema.projectMembers.userId, ids.grace));
+
+    expect(await dashboardOf('grace')).toMatchObject([
+      { title: 'Website by status', project: null, lost: true },
+    ]);
   });
 });

@@ -8,16 +8,17 @@ export interface WeekColumn {
   label: string;
   /** How it reads under the chart, short: `30 Nov`. */
   tick: string;
-  values: readonly [number, number];
+  /** One figure for each series, in their order. */
+  values: readonly number[];
 }
 
-/** The two series, in their fixed order: a pair told apart by any color vision. */
+/** The series, in their fixed order: a pair told apart by any color vision. */
 const SERIES_CLASSES = ['bg-status-blue', 'bg-status-pink'] as const;
 
 /**
- * Two counts by week, side by side from one baseline, on one scale. The series are named in a
- * legend with their totals; pointing at a week reads its two figures in words; a table tells
- * every figure to screen readers, the drawing itself staying silent.
+ * One or two figures by week, side by side from one baseline, on one scale. Two series are named
+ * in a legend with their totals (one is named by the chart's title); pointing at a week reads
+ * its figures in words; a table tells every figure to screen readers, the drawing staying silent.
  */
 export function WeeksChart({
   title,
@@ -28,16 +29,16 @@ export function WeeksChart({
 }: {
   /** The table's caption. */
   title: string;
-  /** The names of the two series. */
-  series: readonly [string, string];
+  /** The names of the series: one or two. */
+  series: readonly string[];
   weeks: readonly WeekColumn[];
   /** The heading of the table's first column. */
   weekHeading: string;
   format: (value: number) => string;
 }) {
   const [pointed, setPointed] = useState<string | null>(null);
-  const top = Math.max(1, ...weeks.flatMap(({ values }) => values));
-  const totals = [0, 1].map((at) => weeks.reduce((sum, { values }) => sum + (values[at] ?? 0), 0));
+  const top = Math.max(0, ...weeks.flatMap(({ values }) => values)) || 1;
+  const totalOf = (at: number) => weeks.reduce((sum, { values }) => sum + (values[at] ?? 0), 0);
   const shown = weeks.find(({ key }) => key === pointed);
   // A few dates under the chart, from its left to its right: every week named would run into
   // its neighbors.
@@ -46,6 +47,7 @@ export function WeeksChart({
       [weeks[0], weeks[Math.floor(weeks.length / 2)], weeks.at(-1)].map((week) => week?.tick),
     ),
   ].filter((tick) => tick !== undefined);
+  const several = series.length > 1;
 
   return (
     <figure className="m-0 flex flex-col gap-3">
@@ -65,21 +67,24 @@ export function WeeksChart({
           {weeks.map(({ key, label, values }) => (
             <tr key={key}>
               <th scope="row">{label}</th>
-              <td>{format(values[0])}</td>
-              <td>{format(values[1])}</td>
+              {series.map((name, at) => (
+                <td key={name}>{format(values[at] ?? 0)}</td>
+              ))}
             </tr>
           ))}
         </tbody>
       </table>
-      <ul aria-hidden="true" className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm">
-        {series.map((name, at) => (
-          <li key={name} className="flex items-center gap-2 text-muted-foreground">
-            <span className={cn('size-2.5 rounded-[2px]', SERIES_CLASSES[at])} />
-            <span className="text-foreground">{name}</span>
-            <span className="tabular-nums">{format(totals[at] ?? 0)}</span>
-          </li>
-        ))}
-      </ul>
+      {several ? (
+        <ul aria-hidden="true" className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm">
+          {series.map((name, at) => (
+            <li key={name} className="flex items-center gap-2 text-muted-foreground">
+              <span className={cn('size-2.5 rounded-[2px]', SERIES_CLASSES[at])} />
+              <span className="text-foreground">{name}</span>
+              <span className="tabular-nums">{format(totalOf(at))}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <div aria-hidden="true">
         <div className="flex items-start gap-2">
           <span className="w-6 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
@@ -98,15 +103,17 @@ export function WeeksChart({
                   pointed === key && 'bg-surface-hover',
                 )}
               >
-                {values.map((value, at) => (
-                  <div
-                    // The two bars of a week, in the order of the series.
-                    key={SERIES_CLASSES[at]}
-                    className={cn('w-full max-w-3 rounded-t-[4px]', SERIES_CLASSES[at])}
-                    // The data itself: how high the bar reaches; a count of one still shows.
-                    style={{ height: value > 0 ? `max(2px, ${(value / top) * 100}%)` : 0 }}
-                  />
-                ))}
+                {series.map((name, at) => {
+                  const value = values[at] ?? 0;
+                  return (
+                    <div
+                      key={name}
+                      className={cn('w-full max-w-3 rounded-t-[4px]', SERIES_CLASSES[at])}
+                      // The data itself: how high the bar reaches; the smallest still shows.
+                      style={{ height: value > 0 ? `max(2px, ${(value / top) * 100}%)` : 0 }}
+                    />
+                  );
+                })}
               </div>
             ))}
           </div>
@@ -118,7 +125,13 @@ export function WeeksChart({
         </div>
         <p className="mt-2 min-h-5 text-sm text-muted-foreground">
           {shown
-            ? `${shown.label} · ${series[0]} ${format(shown.values[0])} · ${series[1]} ${format(shown.values[1])}`
+            ? [
+                shown.label,
+                ...series.map((name, at) => {
+                  const value = format(shown.values[at] ?? 0);
+                  return several ? `${name} ${value}` : value;
+                }),
+              ].join(' · ')
             : ''}
         </p>
       </div>

@@ -78,6 +78,10 @@ const OPEN_API_ROUTES = [
   'GET /api/v1/projects',
   // Counts only the issues the caller reads, where they see statistics: filtered in the query.
   'GET /api/v1/statistics',
+  // One's own charts, and what they may be made of where one sees statistics.
+  'GET /api/v1/statistics/dashboard',
+  'PUT /api/v1/statistics/dashboard',
+  'GET /api/v1/statistics/fields',
   'GET /api/v1/setup',
   'POST /api/v1/setup',
 ];

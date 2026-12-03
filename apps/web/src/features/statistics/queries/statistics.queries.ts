@@ -6,7 +6,16 @@ export const StatisticsQueries = {
   all: ['statistics'] as const,
   get: (query: StatisticQuery) =>
     queryOptions({
-      queryKey: ['statistics', query],
+      queryKey: ['statistics', 'figures', query],
       queryFn: () => Statistics.get(query),
     }),
+  fields: (projectKey: string | undefined) =>
+    queryOptions({
+      queryKey: ['statistics', 'fields', projectKey ?? null],
+      queryFn: () => Statistics.fields(projectKey),
+    }),
+  dashboard: queryOptions({
+    queryKey: ['statistics', 'dashboard'],
+    queryFn: () => Statistics.dashboard(),
+  }),
 };

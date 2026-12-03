@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { type CountedGroup, foldStatistic } from './statistics.ts';
 
-const group = (key: string | null, count: number, seconds = 0): CountedGroup => ({
+const group = (key: string | null, count: number, sum = 0): CountedGroup => ({
   key,
   label: key,
   color: null,
   count,
-  seconds,
+  sum,
 });
 
 describe('foldStatistic', () => {
@@ -33,7 +33,7 @@ describe('foldStatistic', () => {
 
   it('puts the largest groups first, those of one size by name, and counts the rest together', () => {
     const folded = foldStatistic(
-      [group('Waiting', 2), group('New', 5), group('Done', 2), group('To do', 1), group('Gone', 0)],
+      [group(null, 2), group('Waiting', 2), group('New', 5), group('Done', 2), group('Gone', 0)],
       { measure: 'count', grouped: true, max: 3 },
     );
 
@@ -42,8 +42,9 @@ describe('foldStatistic', () => {
       ['Done', 2],
       ['Waiting', 2],
     ]);
-    expect(folded.others).toStrictEqual({ groups: 1, count: 1, value: 1 });
-    expect(folded.count).toBe(10);
+    // The group of no value comes after those of its size that have a name.
+    expect(folded.others).toStrictEqual({ groups: 1, count: 2, value: 2 });
+    expect(folded.count).toBe(11);
   });
 
   it('averages each group by its own issues, the rest by theirs', () => {
@@ -57,6 +58,27 @@ describe('foldStatistic', () => {
     ]);
     expect(folded.others).toStrictEqual({ groups: 2, count: 5, value: 2040 });
     expect(folded.value).toBe(3200);
+  });
+
+  it('adds up or averages a property’s values', () => {
+    const counted = [group('ada', 2, 90), group('grace', 1, 60)];
+
+    expect(
+      foldStatistic(counted, { measure: 'sum', grouped: true, max: 50 }).groups.map(
+        ({ key, value }) => [key, value],
+      ),
+    ).toStrictEqual([
+      ['ada', 90],
+      ['grace', 60],
+    ]);
+    expect(foldStatistic(counted, { measure: 'average', grouped: true, max: 50 })).toMatchObject({
+      value: 50,
+      groups: [
+        { key: 'grace', value: 60 },
+        { key: 'ada', value: 45 },
+      ],
+    });
+    expect(foldStatistic([], { measure: 'sum', grouped: false, max: 50 }).value).toBeNull();
   });
 
   it('keeps an order of its own when told, priorities by urgency', () => {

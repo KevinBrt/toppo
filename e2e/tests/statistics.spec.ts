@@ -40,3 +40,55 @@ test('an administrator reads the statistics of a project, among all of theirs', 
   ).toBeAttached();
   await expectAccessible(page);
 });
+
+// The dashboard is the administrator's, whom every test signs in as: changed alone, once the
+// others are done, so that none reads charts another is replacing.
+test('an administrator adds a chart of their own, pinned to a project, then goes back @instance', async ({
+  page,
+  baseURL,
+}) => {
+  const key = `S${randomInt(36 ** 5)
+    .toString(36)
+    .toUpperCase()}`;
+  const headers = { origin: baseURL ?? '' };
+  const created = await page.request.post('/api/v1/projects', {
+    headers,
+    data: { key, name: `Charts ${key}` },
+  });
+  expect(created.status()).toBe(201);
+  for (const title of ['Check the invoices', 'Empty CSV export', 'Slow search']) {
+    const issue = await page.request.post(`/api/v1/projects/${key}/issues`, {
+      headers,
+      data: { title },
+    });
+    expect(issue.status()).toBe(201);
+  }
+
+  await page.goto('/statistics');
+  await page.getByRole('button', { name: 'Add a chart' }).click();
+  const dialog = page.getByRole('dialog', { name: 'New chart' });
+  await dialog.getByLabel('Title').fill(`Statuses ${key}`);
+  await dialog.getByLabel('Project', { exact: true }).selectOption({ label: `Charts ${key}` });
+  await expectAccessible(page);
+  await dialog.getByRole('button', { name: 'Apply' }).click();
+
+  const chart = page.getByRole('region', { name: `Statuses ${key}` });
+  await expect(chart.getByText(`Charts ${key}`)).toBeVisible();
+  await expect(chart.getByRole('listitem')).toHaveText('New3');
+  // Kept by the server: still there once the page is loaded again.
+  await page.reload();
+  await expect(chart.getByRole('listitem')).toHaveText('New3');
+  await expectAccessible(page);
+
+  await page.getByRole('button', { name: `Actions for Statuses ${key}` }).click();
+  await page.getByRole('menuitem', { name: 'Remove' }).click();
+  await expect(chart).toBeHidden();
+
+  // The session is shared by the tests: the default charts are brought back for the others.
+  await page.getByRole('button', { name: 'Back to the default charts' }).click();
+  await page
+    .getByRole('dialog', { name: 'Go back to the default charts?' })
+    .getByRole('button', { name: 'Back to the default charts' })
+    .click();
+  await expect(page.getByRole('button', { name: 'Back to the default charts' })).toBeHidden();
+});

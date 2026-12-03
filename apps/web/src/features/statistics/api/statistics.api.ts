@@ -1,8 +1,14 @@
 import {
+  type StatisticDashboardRequest,
+  type StatisticDashboardResponse,
+  type StatisticFieldsResponse,
   type StatisticsQuery,
   type StatisticsResponse,
+  statisticDashboardResponseSchema,
+  statisticFieldsResponseSchema,
   statisticsResponseSchema,
 } from '@toppo-tracker/shared';
+import { z } from 'zod';
 import { apiRequest } from '../../../shared/api/http.client.ts';
 
 /** What the screen asks: every field optional, the server's defaults for the rest. */
@@ -10,17 +16,45 @@ export type StatisticQuery = Partial<Omit<StatisticsQuery, 'projectKey'>> & {
   projectKey?: string;
 };
 
+const searchOf = (query: object) => {
+  const params = new URLSearchParams();
+  for (const [name, value] of Object.entries(query)) {
+    if (value !== undefined) {
+      params.set(name, String(value));
+    }
+  }
+  return params.size > 0 ? `?${params}` : '';
+};
+
 /** Server calls about statistics: counts and averages of the issues the caller reads. */
 export const Statistics = {
   /** One measure, in a project or in every project the caller sees statistics in. */
   async get(query: StatisticQuery): Promise<StatisticsResponse> {
-    const params = new URLSearchParams();
-    for (const [name, value] of Object.entries(query)) {
-      if (value !== undefined) {
-        params.set(name, String(value));
-      }
-    }
-    const search = params.size > 0 ? `?${params}` : '';
-    return await apiRequest(`/api/v1/statistics${search}`, { schema: statisticsResponseSchema });
+    return await apiRequest(`/api/v1/statistics${searchOf(query)}`, {
+      schema: statisticsResponseSchema,
+    });
+  },
+
+  /** What a chart may be made of, in a project or in all. */
+  async fields(projectKey: string | undefined): Promise<StatisticFieldsResponse> {
+    return await apiRequest(`/api/v1/statistics/fields${searchOf({ projectKey })}`, {
+      schema: statisticFieldsResponseSchema,
+    });
+  },
+
+  /** The caller's own charts: none while they keep the default ones. */
+  async dashboard(): Promise<StatisticDashboardResponse> {
+    return await apiRequest('/api/v1/statistics/dashboard', {
+      schema: statisticDashboardResponseSchema,
+    });
+  },
+
+  /** Saves the caller's charts whole, in order; none brings the default ones back. */
+  async saveDashboard(request: StatisticDashboardRequest): Promise<null> {
+    return await apiRequest('/api/v1/statistics/dashboard', {
+      method: 'PUT',
+      body: request,
+      schema: z.null(),
+    });
   },
 };

@@ -1,4 +1,4 @@
-import { foldStatistic, issueVisibilityOf } from '@toppo-tracker/core';
+import { foldStatistic } from '@toppo-tracker/core';
 import { type Db, schema } from '@toppo-tracker/db';
 import {
   STATISTIC_GROUPS_MAX,
@@ -9,14 +9,15 @@ import {
   type StatisticsResponse,
   statisticsQuerySchema,
 } from '@toppo-tracker/shared';
-import { and, count, eq, isNotNull, isNull, or, type SQL, sql } from 'drizzle-orm';
-import type { PgColumn } from 'drizzle-orm/pg-core';
-import type { Actor } from '../../../platform/auth/actor.ts';
-import { grantedIn, resolveProject } from '../../../platform/auth/project-access.ts';
+import { and, count, eq, isNotNull, isNull, type SQL, sql } from 'drizzle-orm';
+import { alias, type PgColumn } from 'drizzle-orm/pg-core';
 import { defineQuery } from '../../../platform/cqrs/cqrs.ts';
-import { HttpError } from '../../../platform/http/http-error.ts';
+import { statisticPropertyOf } from '../utils/statistic-properties.util.ts';
+import { statisticScopeOf } from '../utils/statistic-scope.util.ts';
 
-const { issueCategories, issues, priorities, projects, statuses, users } = schema;
+const { issueCategories, issues, priorities, projects, propertyOptions, statuses, users } = schema;
+/** Whoever a person property names, as issues are grouped by it. */
+const named = alias(users, 'named');
 
 /** A Monday as groups are keyed, `2026-11-30`: weeks are counted in UTC, as dates are stored. */
 const mondayOf = (moment: SQL | PgColumn) =>
@@ -35,6 +36,9 @@ interface Grouping {
 }
 
 const NOTHING = sql`null`;
+
+/** The value of the property issues are grouped by, one row for each choice of an issue. */
+const CHOICE = sql`choice.value`;
 
 const GROUPINGS: Record<StatisticGroup, Grouping> = {
   // By name: a project's own statuses are other rows than the instance's.
@@ -67,46 +71,36 @@ const GROUPINGS: Record<StatisticGroup, Grouping> = {
   },
   createdWeek: { key: mondayOf(issues.createdAt), label: NOTHING, color: NOTHING },
   closedWeek: { key: mondayOf(issues.closedAt), label: NOTHING, color: NOTHING },
+  // An option by its name, a person by theirs; a box has none: the screen says ticked or not.
+  property: {
+    key: CHOICE,
+    label: sql`coalesce(${propertyOptions.name}, case when ${named.deletedAt} is null then ${named.name} end)`,
+    color: sql`${propertyOptions.color}`,
+  },
 };
 
 const isWeekGroup = (groupBy: StatisticGroup | undefined) =>
   groupBy !== undefined && (STATISTIC_WEEK_GROUPS as readonly string[]).includes(groupBy);
 
 /**
- * The issues the caller reads where they see statistics: in one project, as they reach it, or in
- * every project that is not archived. Counted in the query itself: a total never tells of an
- * issue its reader may not open.
+ * Each choice an issue has of the property it is grouped by, as text: one row for a list, a
+ * person or a box, one for each choice of a multiple choice, and one of no value for none (an
+ * empty multiple choice too), so that issues without it are counted. One row of nothing when no
+ * property groups.
  */
-async function readableIssues(db: Db, actor: Actor, projectKey: string | undefined): Promise<SQL> {
-  if (projectKey !== undefined) {
-    const project = await resolveProject(db, actor, projectKey, 'stats.read');
-    const visibility = issueVisibilityOf(project.permissions);
-    return (
-      and(
-        eq(issues.projectId, project.id),
-        visibility === 'own' ? eq(issues.reporterId, actor.id) : undefined,
-        visibility === 'none' ? sql`false` : undefined,
-      ) ?? sql`false`
-    );
+function choicesOf(propertyId: string | undefined): SQL {
+  if (propertyId === undefined) {
+    return sql`(select null::text as value) as choice`;
   }
-  const [somewhere] = await db
-    .select({ id: projects.id })
-    .from(projects)
-    .where(grantedIn(actor.id, ['stats.read']))
-    .limit(1);
-  if (!somewhere) {
-    throw new HttpError(403, 'FORBIDDEN', 'You do not have permission to do this');
-  }
-  return (
-    and(
-      isNull(projects.archivedAt),
-      grantedIn(actor.id, ['stats.read']),
-      or(
-        grantedIn(actor.id, ['issue.read']),
-        and(eq(issues.reporterId, actor.id), grantedIn(actor.id, ['issue.read.own'])),
-      ),
-    ) ?? sql`false`
-  );
+  const value = sql`${issues.properties} -> ${propertyId}::text`;
+  const several = sql`jsonb_typeof(${value}) = 'array'`;
+  return sql`lateral (
+    select chosen.value from jsonb_array_elements_text(
+      case when ${several} then ${value} else jsonb_build_array(${value}) end
+    ) as chosen(value)
+    union all
+    select null where ${several} and jsonb_array_length(${value}) = 0
+  ) as choice`;
 }
 
 /**
@@ -120,8 +114,18 @@ function startOf(days: number, wholeWeeks: boolean): SQL {
     : then;
 }
 
-/** What the query asks of the issues themselves: their state, and how far back it reads. */
-function filtersOf({ measure, groupBy, state, days }: StatisticsQuery): (SQL | undefined)[] {
+function assigneeIs(assignee: StatisticsQuery['assignee'], callerId: string): SQL | undefined {
+  if (assignee === undefined) {
+    return undefined;
+  }
+  return assignee === 'none'
+    ? isNull(issues.assigneeId)
+    : eq(issues.assigneeId, assignee === 'me' ? callerId : assignee);
+}
+
+/** What the query asks of the issues themselves: their state, how far back, whose and which. */
+function filtersOf(query: StatisticsQuery, callerId: string): (SQL | undefined)[] {
+  const { measure, groupBy, state, days, priority, category, assignee } = query;
   // What is about closing reads issues by when they closed, the rest by when they were created.
   const byClosing = measure === 'resolutionTime' || groupBy === 'closedWeek';
   const moment = byClosing ? issues.closedAt : issues.createdAt;
@@ -131,7 +135,22 @@ function filtersOf({ measure, groupBy, state, days }: StatisticsQuery): (SQL | u
     state === 'open' ? isNull(issues.closedAt) : undefined,
     state === 'closed' ? isNotNull(issues.closedAt) : undefined,
     back === undefined ? undefined : sql`${moment} >= ${startOf(back, isWeekGroup(groupBy))}`,
+    priority === undefined ? undefined : eq(issues.priorityId, priority),
+    category === undefined ? undefined : eq(issues.categoryId, category),
+    assigneeIs(assignee, callerId),
   ];
+}
+
+/**
+ * What is added up over the issues of a group, and which issues have it: the seconds they took
+ * to close, or their value of a number property, those without one left out of its average.
+ */
+function addedUp(propertyId: string | undefined): { sum: SQL; having?: SQL } {
+  if (propertyId === undefined) {
+    return { sum: sql`extract(epoch from ${issues.closedAt} - ${issues.createdAt})` };
+  }
+  const value = sql`${issues.properties} -> ${propertyId}::text`;
+  return { sum: sql`(${value})::numeric`, having: sql`jsonb_typeof(${value}) = 'number'` };
 }
 
 /** The first and last Mondays a statistic by week answers. */
@@ -149,18 +168,26 @@ async function weeksOf(db: Db, days: number | undefined): Promise<{ first: strin
 
 /**
  * One measure of the issues the caller reads, where they see statistics (`stats.read`): how many
- * there are, or how long they took to close on average, in one project or in all of theirs,
- * grouped by a field, by project or by week when asked. Aggregated by PostgreSQL in one query,
- * within bounds: the first groups apart and the rest together, two years back at most.
+ * there are, how long they took to close on average, or the sum or average of a number property
+ * of theirs; in one project or in all of theirs; grouped by a field, a property, the project or
+ * the week when asked. Aggregated by PostgreSQL in one query, within bounds: the first groups
+ * apart and the rest together, two years back at most.
  */
 export const getStatistics = defineQuery({
   name: 'statistics.get',
   access: 'authenticated',
   input: statisticsQuerySchema,
   async handler({ db, actor }, query): Promise<StatisticsResponse> {
-    const { measure, groupBy, projectKey, days } = query;
-    const readable = await readableIssues(db, actor, projectKey);
+    const { measure, groupBy, projectKey, days, property, groupProperty } = query;
+    const scope = await statisticScopeOf(db, actor, projectKey);
+    if (property !== undefined) {
+      await statisticPropertyOf(db, scope.projectId, property, 'measure');
+    }
+    if (groupProperty !== undefined) {
+      await statisticPropertyOf(db, scope.projectId, groupProperty, 'group');
+    }
     const grouping = groupBy === undefined ? undefined : GROUPINGS[groupBy];
+    const { sum, having } = addedUp(property);
     const counted = await db
       .select({
         key: sql<string | null>`${grouping?.key ?? NOTHING}`.as('key'),
@@ -169,7 +196,7 @@ export const getStatistics = defineQuery({
           StatisticsResponse['groups'][number]['color']
         >`min(${grouping?.color ?? NOTHING})`,
         count: count(),
-        seconds: sql<number>`coalesce(sum(extract(epoch from ${issues.closedAt} - ${issues.createdAt})), 0)::float8`,
+        sum: sql<number>`coalesce(sum(${sum}), 0)::float8`,
       })
       .from(issues)
       .innerJoin(projects, eq(projects.id, issues.projectId))
@@ -177,7 +204,10 @@ export const getStatistics = defineQuery({
       .innerJoin(priorities, eq(priorities.id, issues.priorityId))
       .innerJoin(issueCategories, eq(issueCategories.id, issues.categoryId))
       .leftJoin(users, eq(users.id, issues.assigneeId))
-      .where(and(readable, ...filtersOf(query)))
+      .innerJoin(choicesOf(groupProperty), sql`true`)
+      .leftJoin(propertyOptions, sql`${propertyOptions.id}::text = ${CHOICE}`)
+      .leftJoin(named, sql`${named.id}::text = ${CHOICE}`)
+      .where(and(scope.issues, having, ...filtersOf(query, actor.id)))
       // By the key, first of the columns: written twice, its parameters would make it two.
       .groupBy(sql`1`)
       .orderBy(grouping?.order ?? sql`1`);

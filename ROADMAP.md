@@ -69,7 +69,7 @@ Steps 1 to 5 (roles and permissions, projects and issues, views, collaboration, 
 - [ ] Kanban board, in the core.
 - [ ] Statistics:
   - [x] the **Statistics** page, for all one's projects or one: open issues, time to close, by status, priority, assignee and project, created and closed by week, behind `stats.read`;
-  - [ ] charts of one's own: a measure, a grouping (properties included) and filters;
+  - [x] charts of one's own: a measure, a grouping (properties included) and filters, following the page's project or pinned to one;
   - [ ] a dashboard of one's own: widgets moved and resized.
 - [x] Statuses that notify nobody: a step only the team cares about tells neither the requester nor the followers ([#68](https://github.com/KevinBrt/toppo/issues/68)).
 
