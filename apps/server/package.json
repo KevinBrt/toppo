@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@fastify/helmet": "13.2.0",
-    "@fastify/static": "10.1.12",
+    "@fastify/static": "11.0.0",
     "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
     "@toppo-tracker/core": "0.0.0",
     "@toppo-tracker/db": "0.0.0",
