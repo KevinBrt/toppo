@@ -12,8 +12,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.66.0",
     "@toppo-tracker/testing": "0.0.0",
-    "@types/node": "24.19.4"
+    "@types/node": "24.19.5"
   }
 }
