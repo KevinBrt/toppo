@@ -27,13 +27,15 @@ test('an administrator reads the statistics of a project, among all of theirs', 
   await page.goto('/statistics');
   await expect(page.getByRole('heading', { level: 1, name: 'Statistics' })).toBeVisible();
   const byProject = page.getByRole('region', { name: 'Open issues by project' });
-  await expect(byProject.getByText(`Statistics ${key}`)).toBeVisible();
+  // The drawing is silent: the table beside it names each bar.
+  await expect(byProject.getByRole('rowheader', { name: `Statistics ${key}` })).toBeAttached();
   await expectAccessible(page);
 
   await page.getByLabel('Project', { exact: true }).selectOption({ label: `Statistics ${key}` });
   await expect(page).toHaveURL(new RegExp(`project=${key}`));
   const byStatus = page.getByRole('region', { name: 'Open issues by status' });
-  await expect(byStatus.getByRole('listitem')).toHaveText('New2');
+  // Drawn as columns: its figures are told by the table screen readers hear.
+  await expect(byStatus.getByRole('row', { name: 'New 2' })).toBeAttached();
   await expect(byProject).toBeHidden();
   await expect(
     page.getByRole('table', { name: 'Created and closed, last 12 weeks' }),
@@ -65,19 +67,30 @@ test('an administrator adds a chart of their own, pinned to a project, then goes
   }
 
   await page.goto('/statistics');
+  // Charts are only read until one chooses to arrange them.
+  await page.getByRole('button', { name: 'Customize' }).click();
   await page.getByRole('button', { name: 'Add a chart' }).click();
   const dialog = page.getByRole('dialog', { name: 'New chart' });
   await dialog.getByLabel('Title').fill(`Statuses ${key}`);
-  await dialog.getByLabel('Project', { exact: true }).selectOption({ label: `Charts ${key}` });
+  await dialog.getByRole('combobox', { name: 'Project' }).selectOption({ label: `Charts ${key}` });
+  // A ring: the share of each status, named beside it.
+  await dialog
+    .getByRole('group', { name: 'How to show it?' })
+    .getByText('Ring', { exact: true })
+    .click();
+  await expect(dialog.getByRole('radio', { name: 'Ring' })).toBeChecked();
+  // The chart shows as it will be, from the issues just created.
+  await expect(dialog.getByRole('listitem')).toHaveText('New3100%');
   await expectAccessible(page);
-  await dialog.getByRole('button', { name: 'Apply' }).click();
+  await dialog.getByRole('button', { name: 'Add the chart' }).click();
 
   const chart = page.getByRole('region', { name: `Statuses ${key}` });
   await expect(chart.getByText(`Charts ${key}`)).toBeVisible();
-  await expect(chart.getByRole('listitem')).toHaveText('New3');
+  await expect(chart.getByRole('listitem')).toHaveText('New3100%');
   // Kept by the server: still there once the page is loaded again.
   await page.reload();
-  await expect(chart.getByRole('listitem')).toHaveText('New3');
+  await page.getByRole('button', { name: 'Customize' }).click();
+  await expect(chart.getByRole('listitem')).toHaveText('New3100%');
   await expectAccessible(page);
 
   // Added last: moved up with the keyboard, over the chart above, and made a column wider, both kept.
@@ -101,11 +114,23 @@ test('an administrator adds a chart of their own, pinned to a project, then goes
   await expect(titles.last()).not.toHaveText(`Statuses ${key}`);
   await page.getByRole('button', { name: `Resize Statuses ${key}` }).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByText(`Statuses ${key}: width 3 of 4, height 2 of 4.`)).toBeAttached();
+  await expect(page.getByText(`Statuses ${key}: width 7 of 12, height 4 of 12.`)).toBeAttached();
   await page.reload();
+  await page.getByRole('button', { name: 'Customize' }).click();
   await expect(chart).toBeVisible();
   await expect(titles.last()).not.toHaveText(`Statuses ${key}`);
   await expectAccessible(page);
+
+  // Dragged by its header with the mouse, onto the last chart, whose place it takes.
+  const kept = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/api/v1/statistics/dashboard') &&
+      response.request().method() === 'PUT',
+  );
+  await chart.getByRole('heading').dragTo(titles.last(), { steps: 12 });
+  await expect(titles).toHaveCount(8);
+  await expect(titles.last()).toHaveText(`Statuses ${key}`);
+  expect((await kept).status()).toBe(204);
 
   await page.getByRole('button', { name: `Actions for Statuses ${key}` }).click();
   await page.getByRole('menuitem', { name: 'Remove' }).click();
@@ -118,4 +143,6 @@ test('an administrator adds a chart of their own, pinned to a project, then goes
     .getByRole('button', { name: 'Back to the default charts' })
     .click();
   await expect(page.getByRole('button', { name: 'Back to the default charts' })).toBeHidden();
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(page.getByRole('button', { name: 'Add a chart' })).toBeHidden();
 });

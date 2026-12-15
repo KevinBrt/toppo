@@ -1,13 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
 import type { StatisticFieldsResponse, StatisticsResponse } from '@toppo-tracker/shared';
-import type { ReactNode } from 'react';
+import { lazy, type ReactNode, Suspense } from 'react';
 import { useI18n } from '../../../shared/i18n/i18n-provider.tsx';
 import type { StatisticQuery } from '../api/statistics.api.ts';
+import type { ChartPoint } from '../models/chart.model.ts';
 import type { Widget } from '../models/widget.model.ts';
 import { StatisticsQueries } from '../queries/statistics.queries.ts';
+import { foldedTo, SLICES_MAX } from '../utils/chart-points.util.ts';
 import { formatDuration } from '../utils/duration.util.ts';
-import { BarList, type BarRow } from './charts/bar-list.tsx';
-import { WeeksChart } from './charts/weeks-chart.tsx';
+
+/** What draws comes when there is a chart to draw: no other page carries it. */
+const DrawnChart = lazy(async () => {
+  const { DrawnChart: chart } = await import('./charts/drawn-chart.tsx');
+  return { default: chart };
+});
 
 type Property = StatisticFieldsResponse['properties'][number];
 
@@ -94,25 +100,27 @@ export function WidgetContent({
     }
     return question.groupBy === 'assignee' ? t('statistics.unassigned') : t('statistics.noValue');
   };
-  const rowsOf = ({ groups, others }: StatisticsResponse): BarRow[] => [
+  const restLabel = (count: number) => t('statistics.others', { count });
+  const groupsOf = ({ groups, others }: StatisticsResponse): ChartPoint[] => [
     ...groups.map(({ key, label, color, value }) => ({
       key: key ?? 'none',
       label: label ?? nameless(key),
-      value,
-      swatch: color,
+      values: [value],
+      color,
     })),
     ...(others
       ? [
           {
             key: 'others',
-            label: t('statistics.others', { count: others.groups }),
-            value: others.value,
+            label: restLabel(others.groups),
+            values: [others.value],
+            rest: others.groups,
           },
         ]
       : []),
   ];
   const day = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const weeksOf = (statistics: StatisticsResponse[], read: 'count' | 'value') =>
+  const weeksOf = (statistics: StatisticsResponse[], read: 'count' | 'value'): ChartPoint[] =>
     (statistics[0]?.groups ?? []).map(({ key }, at) => {
       const monday = day.format(new Date(`${key}T00:00:00Z`));
       return {
@@ -122,6 +130,16 @@ export function WidgetContent({
         values: statistics.map(({ groups }) => groups[at]?.[read] ?? 0),
       };
     });
+  const byWeek = question.groupBy === 'createdWeek' || question.groupBy === 'closedWeek';
+  /** What the points are, for those who hear the chart. */
+  const heading = () => {
+    if (flow || byWeek || question.groupBy === undefined) {
+      return t('statistics.week');
+    }
+    return question.groupBy === 'property'
+      ? (propertyOf(question.groupProperty)?.name ?? t('statistics.groups.property'))
+      : t(`statistics.groups.${question.groupBy}`);
+  };
 
   if (widget.lost) {
     return <p className="text-sm text-muted-foreground">{t('statistics.lost')}</p>;
@@ -133,36 +151,42 @@ export function WidgetContent({
         if (!statistic) {
           return null;
         }
-        switch (shape) {
-          case 'number':
-            return (
-              <p className="text-3xl font-semibold text-foreground tabular-nums">
-                {format(statistic.value ?? 0)}
-              </p>
-            );
-          case 'bars':
-            return <BarList rows={rowsOf(statistic)} format={format} />;
-          case 'weeks':
-            return (
-              <WeeksChart
-                title={title}
-                series={[title]}
-                weekHeading={t('statistics.week')}
-                format={format}
-                weeks={weeksOf(statistics, 'value')}
-              />
-            );
-          case 'flow':
-            return (
-              <WeeksChart
-                title={title}
-                series={[t('statistics.created'), t('statistics.closed')]}
-                weekHeading={t('statistics.week')}
-                format={number}
-                weeks={weeksOf(statistics, 'count')}
-              />
-            );
+        if (shape === 'number') {
+          return (
+            <p className="m-0 text-4xl font-semibold tracking-tight text-foreground tabular-nums">
+              {format(statistic.value ?? 0)}
+            </p>
+          );
         }
+        const grouped = byWeek ? weeksOf(statistics, 'value') : groupsOf(statistic);
+        return (
+          <Suspense
+            fallback={<p className="text-sm text-muted-foreground">{t('statistics.loading')}</p>}
+          >
+            {flow ? (
+              <DrawnChart
+                shape="flow"
+                title={title}
+                heading={heading()}
+                series={[t('statistics.created'), t('statistics.closed')]}
+                points={weeksOf(statistics, 'count')}
+                format={number}
+                whole
+              />
+            ) : (
+              <DrawnChart
+                shape={shape}
+                title={title}
+                heading={heading()}
+                series={[title]}
+                // A ring tells a few slices apart: the smallest are counted together.
+                points={shape === 'donut' ? foldedTo(grouped, SLICES_MAX, restLabel) : grouped}
+                format={format}
+                whole={(question.measure ?? 'count') === 'count'}
+              />
+            )}
+          </Suspense>
+        );
       }}
     </Answered>
   );

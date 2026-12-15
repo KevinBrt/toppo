@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { STATISTIC_SIZE_MAX, STATISTIC_WIDGETS_MAX } from '@toppo-tracker/shared';
 import { Button, cn, Dialog, DialogClose, DialogContent, SortableGrid } from '@toppo-tracker/ui';
-import { PlusIcon } from 'lucide-react';
+import { CheckIcon, PlusIcon, SlidersHorizontalIcon } from 'lucide-react';
 import { useId, useState } from 'react';
 import { sortableMessages } from '../../../shared/forms/sortable-messages.util.ts';
 import { useI18n } from '../../../shared/i18n/i18n-provider.tsx';
@@ -29,27 +29,42 @@ import { WidgetResizer } from './widget-resizer.tsx';
 let added = 0;
 
 /**
- * The columns a chart takes: one on a phone, two at most on a tablet, its own width on a desktop.
+ * The columns a chart takes: one on a phone, six at most on a tablet, its own width on a desktop.
  * Whole class names, which the stylesheet is built from.
  */
 const COLUMNS: Record<number, string> = {
-  1: 'lg:col-span-1',
   2: 'sm:col-span-2',
-  3: 'sm:col-span-2 lg:col-span-3',
-  4: 'sm:col-span-2 lg:col-span-4',
+  3: 'sm:col-span-3',
+  4: 'sm:col-span-4',
+  5: 'sm:col-span-5',
+  6: 'sm:col-span-6',
+  7: 'sm:col-span-6 lg:col-span-7',
+  8: 'sm:col-span-6 lg:col-span-8',
+  9: 'sm:col-span-6 lg:col-span-9',
+  10: 'sm:col-span-6 lg:col-span-10',
+  11: 'sm:col-span-6 lg:col-span-11',
+  12: 'sm:col-span-6 lg:col-span-12',
 };
 const ROWS: Record<number, string> = {
-  1: 'row-span-1',
   2: 'row-span-2',
   3: 'row-span-3',
   4: 'row-span-4',
+  5: 'row-span-5',
+  6: 'row-span-6',
+  7: 'row-span-7',
+  8: 'row-span-8',
+  9: 'row-span-9',
+  10: 'row-span-10',
+  11: 'row-span-11',
+  12: 'row-span-12',
 };
 
 /**
- * One's statistics: the default charts until one changes them, then one's own, each added,
- * changed and removed here, moved by its handle and resized by its corner on a grid, and saved
- * at once. The project chosen at the top is the one every chart reads, but those pinned to a
- * project of their own. Counted by the server among the issues the person may read.
+ * One's statistics: the default charts until one changes them, then one's own. Read as they
+ * are, until one chooses to customize: charts are then added, changed and removed, dragged by
+ * their headers and resized by their edges on a grid, each change saved at once; nothing moves
+ * by accident meanwhile. The project chosen at the top is the one every chart reads, but those
+ * pinned to a project of their own. Counted by the server among the issues the person may read.
  */
 export function StatisticsDashboard({
   projectKey,
@@ -65,7 +80,9 @@ export function StatisticsDashboard({
   /** The chart being edited, `null` for a new one, `undefined` for none. */
   const [editing, setEditing] = useState<Widget | null | undefined>(undefined);
   const [resetting, setResetting] = useState(false);
-  /** The size a chart is being dragged to. */
+  /** Whether the charts are being arranged, or only read. */
+  const [customizing, setCustomizing] = useState(false);
+  /** The chart being resized by an edge or its corner, and the size it is dragged to. */
   const [preview, setPreview] = useState<({ key: string } & WidgetSize) | null>(null);
   /** What screen readers are told of the last change of size. */
   const [announced, setAnnounced] = useState('');
@@ -77,13 +94,25 @@ export function StatisticsDashboard({
    * focus, a move begun goes on) though the server gave it an id since.
    */
   const [savedKeys, setSavedKeys] = useState<readonly string[]>([]);
+  /**
+   * The charts as last changed, until the server's own are read again. Kept here and not read
+   * from the saving, which only tells a moment later that it began: the charts would show as
+   * they were meanwhile, and jump back before they settle.
+   */
+  const [changed, setChanged] = useState<readonly Widget[] | null>(null);
   const save = useMutation({
     mutationFn: (next: readonly Widget[]) => Statistics.saveDashboard(dashboardRequestOf(next)),
-    onMutate: (next) => setSavedKeys(next.filter(({ lost }) => !lost).map(({ key }) => key)),
-    // Awaited: the charts being saved show until the server's own are read again.
-    onSettled: () =>
-      queryClient.invalidateQueries({ queryKey: StatisticsQueries.dashboard.queryKey }),
+    onSettled: async (_saved, _error, next) => {
+      await queryClient.invalidateQueries({ queryKey: StatisticsQueries.dashboard.queryKey });
+      // Unless they were changed again since: that change is still being saved.
+      setChanged((current) => (current === next ? null : current));
+    },
   });
+  function keep(next: readonly Widget[]) {
+    setChanged(next);
+    setSavedKeys(next.filter(({ lost }) => !lost).map(({ key }) => key));
+    save.mutate(next);
+  }
   const kept =
     own.length > 0
       ? keyedAs(own.map(widgetOf), savedKeys)
@@ -96,9 +125,9 @@ export function StatisticsDashboard({
           byProject: t('statistics.byProject'),
           flow: t('statistics.flow', { weeks: FLOW_WEEKS }),
         });
-  // What is being saved shows at once, and gives way to what the server kept.
-  const widgets = save.isPending ? save.variables : kept;
-  const customized = save.isPending ? widgets.length > 0 : own.length > 0;
+  // What was changed shows at once, and gives way to what the server kept.
+  const widgets = changed ?? kept;
+  const customized = changed ? changed.length > 0 : own.length > 0;
   const shown = widgets.filter((widget) => showsIn(widget, projectKey));
   const sizeOf = (widget: Widget): WidgetSize => (preview?.key === widget.key ? preview : widget);
 
@@ -106,7 +135,7 @@ export function StatisticsDashboard({
     const next = resized(widgets, widget.key, size);
     const after = next.find(({ key }) => key === widget.key) ?? widget;
     if (after.width !== widget.width || after.height !== widget.height) {
-      save.mutate(next);
+      keep(next);
     }
     setAnnounced(
       t('statistics.resized', {
@@ -129,21 +158,42 @@ export function StatisticsDashboard({
             onChange={(project) => onProjectChange(project?.key)}
           />
         </div>
-        <div className="flex flex-wrap gap-2">
-          {customized ? (
-            <Button variant="secondary" onClick={() => setResetting(true)}>
-              {t('statistics.reset')}
+        {customizing ? (
+          <div className="flex flex-wrap gap-2">
+            {customized ? (
+              <Button variant="secondary" onClick={() => setResetting(true)}>
+                {t('statistics.reset')}
+              </Button>
+            ) : null}
+            <Button
+              variant="secondary"
+              disabled={widgets.length >= STATISTIC_WIDGETS_MAX}
+              onClick={() => setEditing(null)}
+            >
+              <PlusIcon aria-hidden="true" />
+              {t('statistics.add')}
             </Button>
-          ) : null}
+            <Button onClick={() => setCustomizing(false)}>
+              <CheckIcon aria-hidden="true" />
+              {t('statistics.done')}
+            </Button>
+          </div>
+        ) : (
           <Button
-            disabled={widgets.length >= STATISTIC_WIDGETS_MAX || dashboard.isPending}
-            onClick={() => setEditing(null)}
+            variant="secondary"
+            disabled={dashboard.isPending}
+            onClick={() => setCustomizing(true)}
           >
-            <PlusIcon aria-hidden="true" />
-            {t('statistics.add')}
+            <SlidersHorizontalIcon aria-hidden="true" />
+            {t('statistics.customize')}
           </Button>
-        </div>
+        )}
       </div>
+      {customizing ? (
+        <p className="rounded-md bg-primary-subtle px-3 py-2 text-sm text-primary-subtle-foreground">
+          {t('statistics.customizing')}
+        </p>
+      ) : null}
       {save.isError ? (
         <p role="alert" className="text-sm text-danger">
           {t('statistics.notSaved')}
@@ -158,34 +208,43 @@ export function StatisticsDashboard({
 
       <SortableGrid
         items={shown}
+        disabled={!customizing}
+        liftedKey={preview?.key ?? null}
         nameOf={({ title }) => title}
         messages={sortableMessages(t)}
-        onReorder={(next) => save.mutate(reordered(widgets, next))}
-        // Rows of one height, which a chart takes one to four of; holes are filled by what follows.
-        className="grid grid-flow-row-dense auto-rows-[10rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        onReorder={(next) => keep(reordered(widgets, next))}
+        // Rows of one height, which a chart takes two to twelve of; holes are filled by what follows.
+        className="grid grid-flow-row-dense auto-rows-[4.5rem] grid-cols-1 gap-4 sm:grid-cols-6 lg:grid-cols-12"
         itemClassName={(widget) => cn(COLUMNS[sizeOf(widget).width], ROWS[sizeOf(widget).height])}
-        renderItem={(widget, handle) => {
+        renderItem={(widget, grip) => {
           const at = widgets.indexOf(widget);
           return (
             <WidgetCard
               widget={widget}
               pageProjectKey={projectKey}
-              handle={handle}
+              grip={grip}
+              resizing={preview?.key === widget.key}
               resizer={
-                <WidgetResizer
-                  label={t('statistics.resize', { title: widget.title })}
-                  hintId={hintId}
-                  size={widget}
-                  onPreview={(size) => setPreview(size ? { key: widget.key, ...size } : null)}
-                  onResize={(size) => resize(widget, size)}
-                />
+                customizing ? (
+                  <WidgetResizer
+                    label={t('statistics.resize', { title: widget.title })}
+                    hintId={hintId}
+                    size={widget}
+                    onPreview={(size) => setPreview(size ? { key: widget.key, ...size } : null)}
+                    onResize={(size) => resize(widget, size)}
+                  />
+                ) : null
               }
-              actions={{
-                movable: { up: at > 0, down: at < widgets.length - 1 },
-                onEdit: () => setEditing(widget),
-                onMove: (by) => save.mutate(moved(widgets, widget.key, by)),
-                onRemove: () => save.mutate(widgets.filter(({ key }) => key !== widget.key)),
-              }}
+              actions={
+                customizing
+                  ? {
+                      movable: { up: at > 0, down: at < widgets.length - 1 },
+                      onEdit: () => setEditing(widget),
+                      onMove: (by) => keep(moved(widgets, widget.key, by)),
+                      onRemove: () => keep(widgets.filter(({ key }) => key !== widget.key)),
+                    }
+                  : null
+              }
             />
           );
         }}
@@ -194,9 +253,10 @@ export function StatisticsDashboard({
       {editing !== undefined ? (
         <WidgetDialog
           widget={editing}
+          pageProjectKey={projectKey}
           onApply={(fields) => {
             added += 1;
-            save.mutate(
+            keep(
               editing
                 ? widgets.map((widget) =>
                     widget.key === editing.key ? { ...widget, ...fields } : widget,
@@ -219,7 +279,7 @@ export function StatisticsDashboard({
               <Button
                 variant="danger"
                 onClick={() => {
-                  save.mutate([]);
+                  keep([]);
                   setResetting(false);
                 }}
               >

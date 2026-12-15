@@ -1,6 +1,7 @@
 import {
   STATISTIC_DEFAULT_SIZES,
   STATISTIC_SIZE_MAX,
+  STATISTIC_SIZE_MIN,
   type StatisticDashboardRequest,
   type StatisticWidget,
 } from '@toppo-tracker/shared';
@@ -21,7 +22,11 @@ export interface DefaultTitles {
   flow: string;
 }
 
-/** The charts everyone starts with, until they make the dashboard their own. */
+/**
+ * The charts everyone starts with, until they make the dashboard their own: two figures, then
+ * each grouping in the shape that reads it best (a few statuses as columns, the share of each
+ * priority as a ring, names of any length as bars), then what was created and closed.
+ */
 export function defaultWidgets(titles: DefaultTitles): Widget[] {
   const chart = (key: keyof DefaultTitles, rest: Pick<Widget, 'shape' | 'question'>): Widget => ({
     key: `default-${key}`,
@@ -38,8 +43,8 @@ export function defaultWidgets(titles: DefaultTitles): Widget[] {
       shape: 'number',
       question: { measure: 'resolutionTime', days: RESOLUTION_DAYS },
     }),
-    chart('byStatus', { shape: 'bars', question: { state: 'open', groupBy: 'status' } }),
-    chart('byPriority', { shape: 'bars', question: { state: 'open', groupBy: 'priority' } }),
+    chart('byStatus', { shape: 'columns', question: { state: 'open', groupBy: 'status' } }),
+    chart('byPriority', { shape: 'donut', question: { state: 'open', groupBy: 'priority' } }),
     chart('byAssignee', { shape: 'bars', question: { state: 'open', groupBy: 'assignee' } }),
     chart('byProject', { shape: 'bars', question: { state: 'open', groupBy: 'project' } }),
     chart('flow', { shape: 'flow', question: { days: FLOW_WEEKS * 7 } }),
@@ -116,9 +121,12 @@ export function reordered(widgets: readonly Widget[], shown: readonly Widget[]):
   return widgets.map((widget) => (keys.has(widget.key) ? (next.shift() ?? widget) : widget));
 }
 
+/** A count of columns or rows kept to what a chart may take. */
+const within = (cells: number) =>
+  Math.min(STATISTIC_SIZE_MAX, Math.max(STATISTIC_SIZE_MIN, Math.round(cells)));
+
 /** The charts with one given another size, kept within the grid. */
 export function resized(widgets: readonly Widget[], key: string, size: WidgetSize): Widget[] {
-  const within = (cells: number) => Math.min(STATISTIC_SIZE_MAX, Math.max(1, Math.round(cells)));
   return widgets.map((widget) =>
     widget.key === key
       ? { ...widget, width: within(size.width), height: within(size.height) }
@@ -126,16 +134,32 @@ export function resized(widgets: readonly Widget[], key: string, size: WidgetSiz
   );
 }
 
+/** A side of a chart on the grid: what it measures while it spans `span` cells, `gap` apart. */
+export interface GridSide {
+  length: number;
+  span: number;
+  gap: number;
+}
+
+/** How many cells a side spans once dragged by `delta` pixels. */
+export function cellsAfterDrag({ length, span, gap }: GridSide, delta: number): number {
+  const cell = (length + gap) / span;
+  return within((length + delta + gap) / cell);
+}
+
 /**
- * How many cells a side spans once dragged by `delta` pixels: `length` is what it measures while
- * it spans `span` cells, `gap` what parts two cells.
+ * What a side measures while it is dragged by `delta` pixels, following the pointer between the
+ * cells: no less and no more than the cells a chart may take, nor more than `most` (the grid,
+ * where it shows fewer columns).
  */
-export function cellsAfterDrag(
-  { length, span, gap }: { length: number; span: number; gap: number },
+export function lengthAfterDrag(
+  { length, span, gap }: GridSide,
   delta: number,
+  most = Number.POSITIVE_INFINITY,
 ): number {
   const cell = (length + gap) / span;
-  return Math.min(STATISTIC_SIZE_MAX, Math.max(1, Math.round((length + delta + gap) / cell)));
+  const longest = Math.min(most, cell * STATISTIC_SIZE_MAX - gap);
+  return Math.min(longest, Math.max(cell * STATISTIC_SIZE_MIN - gap, length + delta));
 }
 
 /**

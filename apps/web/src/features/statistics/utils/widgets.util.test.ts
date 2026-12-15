@@ -5,6 +5,7 @@ import {
   dashboardRequestOf,
   defaultWidgets,
   keyedAs,
+  lengthAfterDrag,
   moved,
   newWidget,
   reordered,
@@ -20,8 +21,8 @@ const widget = (key: string, rest: Partial<Widget> = {}): Widget => ({
   projectName: null,
   lost: false,
   shape: 'bars',
-  width: 2,
-  height: 2,
+  width: 6,
+  height: 4,
   question: { measure: 'count', state: 'all', groupBy: 'status' },
   ...rest,
 });
@@ -50,16 +51,25 @@ describe('defaultWidgets', () => {
       'Flow',
     ]);
     expect(new Set(keys(widgets)).size).toBe(7);
+    expect(widgets.map(({ shape }) => shape)).toEqual([
+      'number',
+      'number',
+      'columns',
+      'donut',
+      'bars',
+      'bars',
+      'flow',
+    ]);
     expect(widgets.every(({ projectKey }) => projectKey === null)).toBe(true);
     // Each of the size of its shape: figures low, charts of time across the grid.
     expect(widgets.map(({ width, height }) => `${width}x${height}`)).toEqual([
-      '2x1',
-      '2x1',
-      '2x2',
-      '2x2',
-      '2x2',
-      '2x2',
-      '4x2',
+      '6x2',
+      '6x2',
+      '6x4',
+      '6x4',
+      '6x4',
+      '6x4',
+      '12x4',
     ]);
   });
 });
@@ -114,7 +124,7 @@ describe('newWidget', () => {
       question: {},
     });
 
-    expect(made).toMatchObject({ key: 'new-1', lost: false, width: 4, height: 2 });
+    expect(made).toMatchObject({ key: 'new-1', lost: false, width: 12, height: 4 });
     expect(dashboardRequestOf([made]).widgets[0]).not.toHaveProperty('id');
   });
 });
@@ -142,31 +152,52 @@ describe('resized', () => {
   it('gives one chart another size, within the grid', () => {
     const widgets = [widget('a'), widget('b')];
 
-    expect(resized(widgets, 'b', { width: 3, height: 1 })).toMatchObject([
-      { key: 'a', width: 2, height: 2 },
-      { key: 'b', width: 3, height: 1 },
+    expect(resized(widgets, 'b', { width: 3, height: 7 })).toMatchObject([
+      { key: 'a', width: 6, height: 4 },
+      { key: 'b', width: 3, height: 7 },
     ]);
-    expect(resized(widgets, 'a', { width: 9, height: 0 })[0]).toMatchObject({
-      width: 4,
-      height: 1,
+    expect(resized(widgets, 'a', { width: 13, height: 1 })[0]).toMatchObject({
+      width: 12,
+      height: 2,
     });
   });
 });
 
 describe('cellsAfterDrag', () => {
-  // Two cells of 100 px, 16 px apart.
-  const side = { length: 216, span: 2, gap: 16 };
+  // Four cells of 100 px, 16 px apart.
+  const side = { length: 448, span: 4, gap: 16 };
 
   it('snaps to the nearest cell', () => {
-    expect(cellsAfterDrag(side, 0)).toBe(2);
-    expect(cellsAfterDrag(side, 40)).toBe(2);
-    expect(cellsAfterDrag(side, 70)).toBe(3);
-    expect(cellsAfterDrag(side, -70)).toBe(1);
+    expect(cellsAfterDrag(side, 0)).toBe(4);
+    expect(cellsAfterDrag(side, 40)).toBe(4);
+    expect(cellsAfterDrag(side, 70)).toBe(5);
+    expect(cellsAfterDrag(side, -70)).toBe(3);
   });
 
-  it('stays within the grid', () => {
-    expect(cellsAfterDrag(side, -1000)).toBe(1);
-    expect(cellsAfterDrag(side, 1000)).toBe(4);
+  it('stays within what a chart may take', () => {
+    expect(cellsAfterDrag(side, -1000)).toBe(2);
+    expect(cellsAfterDrag(side, 5000)).toBe(12);
+  });
+});
+
+describe('lengthAfterDrag', () => {
+  // Four cells of 100 px, 16 px apart.
+  const side = { length: 448, span: 4, gap: 16 };
+
+  it('follows the pointer between the cells', () => {
+    expect(lengthAfterDrag(side, 30)).toBe(478);
+    expect(lengthAfterDrag(side, -30)).toBe(418);
+  });
+
+  it('stays between the two cells and the twelve a chart may take', () => {
+    expect(lengthAfterDrag(side, -1000)).toBe(216);
+    expect(lengthAfterDrag(side, 5000)).toBe(1376);
+  });
+
+  it('stays within a grid that shows fewer columns', () => {
+    expect(lengthAfterDrag(side, 5000, 680)).toBe(680);
+    // A single column, narrower than two cells of it: the grid has the last word.
+    expect(lengthAfterDrag({ length: 300, span: 1, gap: 16 }, -50, 300)).toBe(300);
   });
 });
 

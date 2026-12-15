@@ -154,8 +154,11 @@ export const statisticsResponseSchema = z.object({
 
 export type StatisticsResponse = z.infer<typeof statisticsResponseSchema>;
 
-/** How a chart of one's own draws: a figure, bars, a column a week, or issues created and closed. */
-export const STATISTIC_SHAPES = ['number', 'bars', 'weeks', 'flow'] as const;
+/**
+ * How a chart of one's own draws: a figure, bars lying down, columns standing, the parts of a
+ * ring, a line through time, or issues created and closed.
+ */
+export const STATISTIC_SHAPES = ['number', 'bars', 'columns', 'donut', 'line', 'flow'] as const;
 
 export type StatisticShape = (typeof STATISTIC_SHAPES)[number];
 
@@ -164,26 +167,40 @@ export const STATISTIC_WIDGETS_MAX = 30;
 export const STATISTIC_TITLE_MAX_LENGTH = 80;
 
 /**
- * A chart takes one to this many columns of the dashboard, and as many rows: the dashboard is a
- * grid of that many columns, fewer on narrow screens, where a chart keeps what fits.
+ * A chart takes up to this many columns of the dashboard, and as many rows: the dashboard is a
+ * grid of that many columns, fewer on narrow screens, where a chart keeps what fits. Twelve
+ * divide into halves, thirds, quarters and sixths.
  */
-export const STATISTIC_SIZE_MAX = 4;
+export const STATISTIC_SIZE_MAX = 12;
+
+/** The fewest columns and rows a chart takes: under that, nothing of it reads. */
+export const STATISTIC_SIZE_MIN = 2;
 
 /** The size a chart has until its owner gives it another, by how it draws. */
 export const STATISTIC_DEFAULT_SIZES = {
-  number: { width: 2, height: 1 },
-  bars: { width: 2, height: 2 },
-  weeks: { width: 4, height: 2 },
-  flow: { width: 4, height: 2 },
+  number: { width: 6, height: 2 },
+  bars: { width: 6, height: 4 },
+  columns: { width: 6, height: 4 },
+  donut: { width: 6, height: 4 },
+  line: { width: 12, height: 4 },
+  flow: { width: 12, height: 4 },
 } as const satisfies Record<StatisticShape, { width: number; height: number }>;
 
-const statisticSizeSchema = z.number().int().min(1).max(STATISTIC_SIZE_MAX);
+const statisticSizeSchema = z.number().int().min(STATISTIC_SIZE_MIN).max(STATISTIC_SIZE_MAX);
 
 /** Why a chart cannot be kept, beyond its question. */
 export const STATISTIC_WIDGET_PROBLEMS = {
-  /** A figure groups nothing, bars group by something that is no week, columns by a week. */
+  /** A figure groups nothing, a ring groups by something that is no week, a line by a week. */
   shapeGroup: 'SHAPE_GROUP',
+  /** A ring shows the parts of a whole: a count or a sum, never an average. */
+  shapeMeasure: 'SHAPE_MEASURE',
 } as const;
+
+/** The measures that add up, group after group: the only ones a ring may show. */
+export const STATISTIC_ADDITIVE_MEASURES = [
+  'count',
+  'sum',
+] as const satisfies readonly StatisticMeasure[];
 
 const isWeek = (groupBy: string | undefined) =>
   groupBy !== undefined && (STATISTIC_WEEK_GROUPS as readonly string[]).includes(groupBy);
@@ -205,11 +222,14 @@ export const statisticWidgetDraftSchema = z
     shape: z.enum(STATISTIC_SHAPES),
     question: z.object(statisticQuestionShape).superRefine(checkQuestion),
   })
-  .superRefine(({ shape, question: { groupBy } }, context) => {
+  .superRefine(({ shape, question: { groupBy, measure } }, context) => {
     const fits = {
       number: groupBy === undefined,
-      bars: groupBy !== undefined && !isWeek(groupBy),
-      weeks: isWeek(groupBy),
+      bars: groupBy !== undefined,
+      columns: groupBy !== undefined,
+      donut: groupBy !== undefined && !isWeek(groupBy),
+      // A line joins what follows in time: weeks, never statuses or people.
+      line: isWeek(groupBy),
       // Created and closed are counted by the screen, week by week: the question says how far back.
       flow: groupBy === undefined,
     }[shape];
@@ -218,6 +238,14 @@ export const statisticWidgetDraftSchema = z
         code: 'custom',
         path: ['question', 'groupBy'],
         message: STATISTIC_WIDGET_PROBLEMS.shapeGroup,
+      });
+    }
+    const adds = (STATISTIC_ADDITIVE_MEASURES as readonly string[]).includes(measure);
+    if (shape === 'donut' && !adds) {
+      context.addIssue({
+        code: 'custom',
+        path: ['question', 'measure'],
+        message: STATISTIC_WIDGET_PROBLEMS.shapeMeasure,
       });
     }
   })

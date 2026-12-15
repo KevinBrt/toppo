@@ -565,17 +565,31 @@ describe('the charts of one’s statistics', () => {
       bars('By status'),
       { title: 'Open', projectKey: null, shape: 'number', question: {} },
       { title: 'Flow', projectKey: null, shape: 'flow', question: {} },
-      { ...bars('Wide and tall'), width: 4, height: 3 },
+      { ...bars('Wide and tall'), width: 12, height: 7 },
+      { ...bars('Standing'), shape: 'columns' },
+      { ...bars('A ring'), shape: 'donut' },
+      { title: 'A line', projectKey: null, shape: 'line', question: { groupBy: 'closedWeek' } },
     ]);
 
     expect(saved.statusCode, saved.body).toBe(204);
-    expect((await dashboardOf('grace')).map(({ width, height }) => [width, height])).toStrictEqual([
-      [2, 2],
-      [2, 1],
-      [4, 2],
-      [4, 3],
+    expect(
+      (await dashboardOf('grace')).map(({ shape, width, height }) => [shape, width, height]),
+    ).toStrictEqual([
+      ['bars', 6, 4],
+      ['number', 6, 2],
+      ['flow', 12, 4],
+      ['bars', 12, 7],
+      ['columns', 6, 4],
+      ['donut', 6, 4],
+      ['line', 12, 4],
     ]);
-    for (const size of [{ width: 0 }, { width: 5 }, { height: 0 }, { height: 5 }, { width: 1.5 }]) {
+    for (const size of [
+      { width: 1 },
+      { width: 13 },
+      { height: 1 },
+      { height: 13 },
+      { width: 2.5 },
+    ]) {
       const refused = await save('grace', [{ ...bars('Out of the grid'), ...size }]);
       expect(refused.statusCode, JSON.stringify(size)).toBe(400);
     }
@@ -601,10 +615,10 @@ describe('the charts of one’s statistics', () => {
     const after = await dashboardOf('grace');
     expect(after.map(({ title, width }) => [title, width])).toStrictEqual([
       ['Second', 3],
-      ['Third', 2],
-      ['First', 2],
-      ['First again', 2],
-      ['Not mine', 2],
+      ['Third', 6],
+      ['First', 6],
+      ['First again', 6],
+      ['Not mine', 6],
     ]);
     expect([after[0]?.id, after[2]?.id]).toStrictEqual([second?.id, first?.id]);
     expect(new Set(after.map(({ id }) => id)).size).toBe(5);
@@ -622,7 +636,16 @@ describe('the charts of one’s statistics', () => {
       [bars('Unknown', 'NOPE'), 404],
       [{ ...bars('A figure grouped'), shape: 'number' }, 400],
       [{ title: 'Bars of nothing', projectKey: null, shape: 'bars', question }, 400],
-      [{ ...bars('By week'), shape: 'weeks' }, 400],
+      [{ ...bars('A shape of before'), shape: 'weeks' }, 400],
+      [{ ...bars('A line of statuses'), shape: 'line' }, 400],
+      [
+        {
+          ...bars('A ring of times'),
+          shape: 'donut',
+          question: { measure: 'resolutionTime', groupBy: 'status' },
+        },
+        400,
+      ],
       [bars('  '), 400],
       [bars('x'.repeat(81)), 400],
       [

@@ -89,8 +89,8 @@ describe('statisticWidgetDraftSchema', () => {
       shape: 'bars',
       question: { measure: 'count', state: 'all', groupBy: 'status' },
       // The size of its shape, none being given.
-      width: 2,
-      height: 2,
+      width: 6,
+      height: 4,
     });
   });
 
@@ -98,7 +98,13 @@ describe('statisticWidgetDraftSchema', () => {
     ['number', {}],
     ['bars', { groupBy: 'assignee' }],
     ['bars', { groupBy: 'property', groupProperty: PROPERTY }],
-    ['weeks', { groupBy: 'closedWeek' }],
+    ['bars', { groupBy: 'createdWeek' }],
+    ['columns', { groupBy: 'status' }],
+    ['columns', { groupBy: 'closedWeek' }],
+    ['donut', { groupBy: 'priority' }],
+    ['donut', { groupBy: 'status', measure: 'sum', property: PROPERTY }],
+    ['line', { groupBy: 'closedWeek' }],
+    ['line', { groupBy: 'createdWeek', measure: 'resolutionTime' }],
     ['flow', { days: 84 }],
   ])('takes %s with the grouping it draws', (shape, question) => {
     expect(statisticWidgetDraftSchema.safeParse(draft(shape, question)).success).toBe(true);
@@ -107,9 +113,11 @@ describe('statisticWidgetDraftSchema', () => {
   it.each([
     ['number', { groupBy: 'status' }],
     ['bars', {}],
-    ['bars', { groupBy: 'createdWeek' }],
-    ['weeks', { groupBy: 'status' }],
-    ['weeks', {}],
+    ['columns', {}],
+    ['donut', {}],
+    ['donut', { groupBy: 'createdWeek' }],
+    ['line', { groupBy: 'status' }],
+    ['line', {}],
     ['flow', { groupBy: 'createdWeek' }],
   ])('refuses %s with a grouping it cannot draw', (shape, question) => {
     expect(problemsOf(statisticWidgetDraftSchema.safeParse(draft(shape, question)))).toEqual([
@@ -117,24 +125,39 @@ describe('statisticWidgetDraftSchema', () => {
     ]);
   });
 
+  it.each([
+    { groupBy: 'status', measure: 'resolutionTime' },
+    { groupBy: 'status', measure: 'average', property: PROPERTY },
+  ])('refuses a ring of what does not add up: %o', (question) => {
+    expect(problemsOf(statisticWidgetDraftSchema.safeParse(draft('donut', question)))).toEqual([
+      STATISTIC_WIDGET_PROBLEMS.shapeMeasure,
+    ]);
+  });
+
+  it('refuses a shape it no longer knows', () => {
+    const parsed = statisticWidgetDraftSchema.safeParse(draft('weeks', { groupBy: 'closedWeek' }));
+
+    expect(parsed.success).toBe(false);
+  });
+
   it('takes the size given, within the grid, and keeps the id of the chart it is', () => {
-    const sized = { ...draft('number'), id: PROPERTY, width: 4, height: 3 };
+    const sized = { ...draft('number'), id: PROPERTY, width: 12, height: 2 };
 
     expect(statisticWidgetDraftSchema.parse(sized)).toMatchObject({
       id: PROPERTY,
-      width: 4,
-      height: 3,
-    });
-    expect(statisticWidgetDraftSchema.parse(draft('flow', {}))).toMatchObject({
-      width: 4,
+      width: 12,
       height: 2,
     });
+    expect(statisticWidgetDraftSchema.parse(draft('flow', {}))).toMatchObject({
+      width: 12,
+      height: 4,
+    });
     for (const size of [
-      { width: 0 },
-      { width: 5 },
-      { height: 0 },
-      { height: 5 },
-      { height: 1.5 },
+      { width: 1 },
+      { width: 13 },
+      { height: 1 },
+      { height: 13 },
+      { height: 2.5 },
     ]) {
       expect(statisticWidgetDraftSchema.safeParse({ ...sized, ...size }).success).toBe(false);
     }
