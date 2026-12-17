@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.0](https://github.com/KevinBrt/toppo/compare/v1.2.0...v1.3.0) (2026-12-17)
+
+
+### Features
+
+* **issues:** write comments as they read, in Markdown ([#86](https://github.com/KevinBrt/toppo/issues/86)) ([a88f2de](https://github.com/KevinBrt/toppo/commit/a88f2de84b979420e7612b55a6992668576fabd5))
+* **statistics:** add a Statistics page and dashboards ([#83](https://github.com/KevinBrt/toppo/issues/83)) ([453669e](https://github.com/KevinBrt/toppo/commit/453669e8408f4274b6e00e1951c79e5a8dc1b54a))
+* **workflows:** choose which statuses notify followers ([#74](https://github.com/KevinBrt/toppo/issues/74)) ([df71c81](https://github.com/KevinBrt/toppo/commit/df71c8142f3775cfc049f44f580c5d6bc4412b16))
+
 ## [1.2.0](https://github.com/KevinBrt/toppo/compare/v1.1.0...v1.2.0) (2026-10-30)
 
 
