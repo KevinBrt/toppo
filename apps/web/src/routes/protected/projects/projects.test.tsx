@@ -50,6 +50,7 @@ const KATHERINE = memberOf(
     emailedEvents: [...NOTIFICATION_EVENTS],
     permissions: [],
     managesProjects: false,
+    readsStatistics: false,
   },
   ROLE_BADGES.team,
 );

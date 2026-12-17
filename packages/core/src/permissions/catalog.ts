@@ -26,6 +26,8 @@ export const PERMISSIONS = {
   'issue.update': { scope: 'project', section: 'tickets' },
   'issue.assign': { scope: 'project', section: 'tickets' },
   'issue.delete': { scope: 'project', section: 'tickets' },
+  // Counts and averages of the issues one reads there: never of those one may not read.
+  'stats.read': { scope: 'project', section: 'tickets' },
   'comment.create': { scope: 'project', section: 'conversation' },
   'comment.moderate': { scope: 'project', section: 'conversation' },
   'project.settings.manage': { scope: 'project', section: 'project' },

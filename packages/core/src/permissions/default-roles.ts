@@ -67,6 +67,7 @@ export const DEFAULT_ROLES: readonly RoleDefinition[] = [
       'issue.create',
       'issue.update',
       'issue.assign',
+      'stats.read',
       'comment.create',
     ],
     notifyNewIssues: true,

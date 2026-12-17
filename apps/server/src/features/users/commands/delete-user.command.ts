@@ -6,7 +6,7 @@ import { lockInstanceAccounts } from '../../../platform/auth/administrators.ts';
 import { defineCommand } from '../../../platform/cqrs/cqrs.ts';
 import { HttpError } from '../../../platform/http/http-error.ts';
 
-const { accounts, pluginRecords, projectMembers, sessions, users } = schema;
+const { accounts, pluginRecords, projectMembers, sessions, statisticWidgets, users } = schema;
 
 /** Reserved for documentation and tests (RFC 2606): an erased address can never reach anyone. */
 const ERASED_EMAIL_DOMAIN = 'deleted.invalid';
@@ -55,8 +55,9 @@ export const deleteUser = defineCommand({
     await tx.delete(accounts).where(eq(accounts.userId, userId));
     await tx.delete(sessions).where(eq(sessions.userId, userId));
     await tx.delete(projectMembers).where(eq(projectMembers.userId, userId));
-    // The row staying, nothing cascades: the records on them go here.
+    // The row staying, nothing cascades: the records on them and their charts go here.
     await tx.delete(pluginRecords).where(eq(pluginRecords.personId, userId));
+    await tx.delete(statisticWidgets).where(eq(statisticWidgets.userId, userId));
     log.info({ userId, by: actor.id }, 'User deleted');
   },
 });

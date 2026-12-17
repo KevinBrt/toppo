@@ -43,6 +43,7 @@ import { registerProjectRoutes } from './features/projects/projects.routes.ts';
 import { registerPropertyRoutes } from './features/properties/properties.routes.ts';
 import { registerRoleRoutes } from './features/roles/roles.routes.ts';
 import { registerSetupRoutes } from './features/setup/setup.routes.ts';
+import { registerStatisticsRoutes } from './features/statistics/statistics.routes.ts';
 import { checkForUpdatesJob } from './features/updates/jobs/check-for-updates.job.ts';
 import { registerUpdateRoutes } from './features/updates/updates.routes.ts';
 import { registerUserRoutes } from './features/users/users.routes.ts';
@@ -350,6 +351,7 @@ export async function buildApp({
   registerPropertyRoutes(app);
   registerMailRoutes(app);
   registerNotificationRoutes(app);
+  registerStatisticsRoutes(app);
   registerWorkflowRoutes(app);
   registerUpdateRoutes(app);
   registerPluginRoutes(app);

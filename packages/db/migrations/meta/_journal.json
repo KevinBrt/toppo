@@ -421,6 +421,41 @@
       "when": 1796321614301,
       "tag": "0059_status_notifies",
       "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1796326986688,
+      "tag": "0060_stats_read_permission",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1796330890794,
+      "tag": "0061_statistic_widgets",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1796332995283,
+      "tag": "0062_statistic_widget_sizes",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1797100465743,
+      "tag": "0063_statistic_widget_grid",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1797358068949,
+      "tag": "0064_statistic_widget_shapes",
+      "breakpoints": true
     }
   ]
 }

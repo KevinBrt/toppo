@@ -14,7 +14,13 @@ export function visibleSections(
     .filter((section) => section.items.length > 0);
 }
 
-function isVisibleTo(item: NavItem, { permissions, managesProjects }: NavAudience): boolean {
+function isVisibleTo(
+  item: NavItem,
+  { permissions, managesProjects, readsStatistics }: NavAudience,
+): boolean {
+  if (item.toStatisticsReaders) {
+    return readsStatistics === true;
+  }
   if (!item.requiresAnyOf || canAny(permissions, item.requiresAnyOf)) {
     return true;
   }
