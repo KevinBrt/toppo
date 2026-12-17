@@ -198,6 +198,26 @@ export async function fillInstance(api: Api, setupCode: string): Promise<void> {
   );
   await ada.post(`/api/v1/webhooks/${teamChat.id}/disable`);
 
+  // A status that tells nobody: those who follow an issue hear of the others only.
+  const workflow = await ada.get<{
+    mode: string;
+    statuses: (Named & { color: string; closes: boolean; isInitial: boolean })[];
+    transitions: { from: string; to: string }[];
+  }>('/api/v1/workflow');
+  await ada.put('/api/v1/workflow', {
+    mode: workflow.mode,
+    statuses: workflow.statuses.map(({ id, name, color, closes, isInitial }) => ({
+      ref: id,
+      name,
+      color,
+      closes,
+      notifies: name !== 'In progress',
+      isInitial,
+    })),
+    transitions: workflow.transitions,
+    removed: [],
+  });
+
   // Issues, changed in every way their page allows.
   const fields = await ada.get<{ statuses: Named[]; categories: Named[]; priorities: Named[] }>(
     '/api/v1/projects/WEB/issue-fields',
@@ -332,6 +352,51 @@ export async function fillInstance(api: Api, setupCode: string): Promise<void> {
   await logTime(ada, crash, { minutes: 90, spentOn: '2026-10-28', note: 'Found the PDF library' });
   await logTime(graceAs, crash, { minutes: 45, spentOn: '2026-10-29' });
   await logTime(graceAs, request, { minutes: 30, spentOn: '2026-10-29' });
+
+  // Charts of one's own: one of each shape, pinned to a project or following the page's choice,
+  // on properties too; Grace keeps one of hers.
+  await ada.put('/api/v1/statistics/dashboard', {
+    widgets: [
+      { title: 'Open issues', projectKey: null, shape: 'number', question: { state: 'open' } },
+      {
+        title: 'Website by status',
+        projectKey: 'WEB',
+        shape: 'bars',
+        width: 4,
+        height: 6,
+        question: { groupBy: 'status', state: 'open' },
+      },
+      {
+        title: 'Created each week',
+        projectKey: null,
+        shape: 'columns',
+        question: { groupBy: 'createdWeek', days: 84 },
+      },
+      {
+        title: 'By browser',
+        projectKey: null,
+        shape: 'donut',
+        question: { groupBy: 'property', groupProperty: browser },
+      },
+      {
+        title: 'Days estimated each week',
+        projectKey: 'WEB',
+        shape: 'line',
+        question: { measure: 'sum', property: estimate, groupBy: 'createdWeek' },
+      },
+      { title: 'Created and closed', projectKey: null, shape: 'flow', question: { days: 84 } },
+    ],
+  });
+  await graceAs.put('/api/v1/statistics/dashboard', {
+    widgets: [
+      {
+        title: 'Mine, time to close',
+        projectKey: 'API',
+        shape: 'number',
+        question: { measure: 'resolutionTime', assignee: 'me', state: 'closed', days: 30 },
+      },
+    ],
+  });
 
   // What happened since: read by some, Otto's account closed, the old project archived.
   await graceAs.post('/api/v1/notifications/read', { all: true });

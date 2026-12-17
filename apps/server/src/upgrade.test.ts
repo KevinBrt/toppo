@@ -97,6 +97,8 @@ describe.each(snapshots)('a database of $name, upgraded', (snapshot) => {
       '/api/v1/roles',
       '/api/v1/workflow',
       '/api/v1/members',
+      '/api/v1/statistics?groupBy=status',
+      '/api/v1/statistics/dashboard',
     ]) {
       await read(admin, url);
     }
@@ -113,5 +115,6 @@ describe.each(snapshots)('a database of $name, upgraded', (snapshot) => {
     const member = await signIn(ACCOUNTS.team);
     await read(member, '/api/v1/notifications');
     await read(member, '/api/v1/issues/assigned');
+    await read(member, '/api/v1/statistics/dashboard');
   });
 });
