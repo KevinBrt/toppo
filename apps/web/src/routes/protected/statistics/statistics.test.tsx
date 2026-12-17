@@ -1,6 +1,6 @@
 import { DEFAULT_PRIORITIES, DEFAULT_STATUSES } from '@toppo-tracker/core';
 import type { StatisticWidget } from '@toppo-tracker/shared';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import {
   ADA,
@@ -12,6 +12,13 @@ import {
   GRACE,
   renderApp,
 } from '../../../test-helpers.tsx';
+
+// What draws a chart comes when the first chart is drawn, and takes its time on a machine that
+// runs slow: more than the second a test waits for a card to say its figures. Loaded here once,
+// whichever test draws first.
+beforeAll(async () => {
+  await import('../../../features/statistics/components/charts/drawn-chart.tsx');
+});
 
 beforeEach(async () => {
   await page.viewport(1280, 900);
