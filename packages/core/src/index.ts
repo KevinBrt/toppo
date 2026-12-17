@@ -153,4 +153,5 @@ export {
   propertyValueOf,
   withPropertyValue,
 } from './properties/property-values.ts';
+export { type CountedGroup, foldStatistic } from './statistics/statistics.ts';
 export { isNewerVersion } from './version.ts';

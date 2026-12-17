@@ -298,6 +298,7 @@ describe('a project’s settings', () => {
         'issue.create',
         'issue.update',
         'issue.assign',
+        'stats.read',
         'comment.create',
       ],
     });

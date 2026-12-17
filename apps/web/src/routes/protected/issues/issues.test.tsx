@@ -34,6 +34,7 @@ const RITA: CurrentUser = {
   emailedEvents: [...NOTIFICATION_EVENTS],
   permissions: [],
   managesProjects: false,
+  readsStatistics: false,
 };
 
 const URGENT = defaultField(DEFAULT_PRIORITIES, 'urgent');

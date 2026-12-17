@@ -1,6 +1,7 @@
 import type { LinkProps } from '@tanstack/react-router';
 import type { Permission } from '@toppo-tracker/core';
 import {
+  ChartColumnIcon,
   CircleDotIcon,
   FolderKanbanIcon,
   InboxIcon,
@@ -24,6 +25,8 @@ export interface NavItem {
   requiresAnyOf?: readonly Permission[];
   /** Also shown to those who manage a project, whatever their permissions in the instance. */
   orToProjectManagers?: true;
+  /** Shown only to those who see statistics in a project at least. */
+  toStatisticsReaders?: true;
   /** Active on this very path only, not on the pages below it. */
   exact?: true;
 }
@@ -32,6 +35,7 @@ export interface NavItem {
 export interface NavAudience {
   permissions: readonly string[];
   managesProjects?: boolean;
+  readsStatistics?: boolean;
 }
 
 export interface NavSection {
@@ -71,6 +75,12 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     items: [
       { to: '/issues', labelKey: 'nav.issues', icon: InboxIcon },
       { to: '/my-issues', labelKey: 'nav.myIssues', icon: UserIcon },
+      {
+        to: '/statistics',
+        labelKey: 'nav.statistics',
+        icon: ChartColumnIcon,
+        toStatisticsReaders: true,
+      },
     ],
   },
   {

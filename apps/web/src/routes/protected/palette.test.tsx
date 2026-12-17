@@ -92,7 +92,7 @@ describe('the search palette', () => {
       .getByRole('option')
       .elements()
       .map((element) => element.textContent);
-    expect(names).toStrictEqual(['New issue', 'Issues', 'My issues']);
+    expect(names).toStrictEqual(['New issue', 'Issues', 'My issues', 'Statistics']);
   });
 
   it('finds issues in every project as one types, and opens the one chosen', async () => {

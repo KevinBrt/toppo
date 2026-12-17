@@ -27,6 +27,10 @@ export const PERMISSION_MESSAGES: Readonly<Record<SwitchPermission, PermissionMe
     label: 'roles.permissions.issueDelete.label',
     description: 'roles.permissions.issueDelete.description',
   },
+  'stats.read': {
+    label: 'roles.permissions.statsRead.label',
+    description: 'roles.permissions.statsRead.description',
+  },
   'comment.create': {
     label: 'roles.permissions.commentCreate.label',
     description: 'roles.permissions.commentCreate.description',

@@ -10,7 +10,7 @@ import type { FastifyInstance } from 'fastify';
 import type { ZodTypeProvider } from '../http/zod.ts';
 import { resolveActor } from './actor.ts';
 import type { Auth } from './auth.ts';
-import { managedBy } from './project-access.ts';
+import { grantedIn, managedBy } from './project-access.ts';
 
 const { projects, users } = schema;
 
@@ -39,6 +39,9 @@ export function registerMeRoute(app: FastifyInstance, { auth, db }: { auth: Auth
           managesProjects: sql<boolean>`exists (
             select 1 from ${projects} where ${managedBy(actor.id)}
           )`,
+          readsStatistics: sql<boolean>`exists (
+            select 1 from ${projects} where ${grantedIn(actor.id, ['stats.read'])}
+          )`,
         })
         .from(users)
         .where(eq(users.id, actor.id));
@@ -53,6 +56,7 @@ export function registerMeRoute(app: FastifyInstance, { auth, db }: { auth: Auth
           ),
           permissions: [...actor.permissions],
           managesProjects: me?.managesProjects ?? false,
+          readsStatistics: me?.readsStatistics ?? false,
         },
       };
     },

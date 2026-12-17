@@ -4,6 +4,7 @@ import {
   type AttachmentPlace,
   actionsFor,
   attachmentActionsOf,
+  type CountedGroup,
   can,
   canActOnProjectMember,
   canAttachTo,
@@ -22,6 +23,7 @@ import {
   DEFAULT_TRANSITIONS,
   effectiveProperties,
   FILE_HEAD_LENGTH,
+  foldStatistic,
   followersOf,
   type InstancePermission,
   instancePermissionsOf,
@@ -119,7 +121,17 @@ import {
   resetPasswordRequestSchema,
   rolePermissionsRequestSchema,
   type SortOrder,
+  STATISTIC_GROUPS_MAX,
+  STATISTIC_PROJECTS_MAX,
+  STATISTIC_WEEKS_DEFAULT,
+  type StatisticFieldsResponse,
+  type StatisticGroup,
+  type StatisticsQuery,
+  type StatisticWidget,
   savePluginSettingsRequestSchema,
+  statisticDashboardRequestSchema,
+  statisticProjectsQuerySchema,
+  statisticsQuerySchema,
   TOPPO_VERSION,
   type UserSummary,
   updatePropertyRequestSchema,
@@ -151,6 +163,7 @@ export const ADA: CurrentUser = {
   permissions: instancePermissionsOfRole(DEFAULT_ROLE_IDS.administrator),
   // The fake server works it out from its projects.
   managesProjects: false,
+  readsStatistics: false,
 };
 
 /** A team member, who manages nothing in the instance. */
@@ -162,6 +175,7 @@ export const GRACE: CurrentUser = {
   emailedEvents: [...NOTIFICATION_EVENTS],
   permissions: instancePermissionsOfRole(DEFAULT_ROLE_IDS.team),
   managesProjects: false,
+  readsStatistics: false,
 };
 export const ADA_PASSWORD = 'correct horse battery staple';
 export const GOOD_SETUP_CODE = 'ABCD-EFGH-JKLM';
@@ -266,6 +280,10 @@ export interface FakeServerState {
   properties: FakeProperty[];
   /** How projects adapt the instance's properties: none unless a test adds some. */
   propertyAdaptations: FakeAdaptation[];
+  /** The signed-in user's own charts, in order: none, so the default ones, unless set. */
+  statisticWidgets: StatisticWidget[];
+  /** How many charts the fake server made, to give each an id of its own. */
+  statisticWidgetsMade: number;
 }
 
 /** A property as the fake server keeps it, with its options in their order. */
@@ -635,6 +653,8 @@ export function fakeServer(initial: Partial<FakeServerState> = {}): FakeServer {
       resetTokens: [],
       properties: [],
       propertyAdaptations: [],
+      statisticWidgets: [],
+      statisticWidgetsMade: 0,
       ...initial,
     },
     requests: [],
@@ -653,6 +673,9 @@ export function fakeServer(initial: Partial<FakeServerState> = {}): FakeServer {
         user: state.user && {
           ...state.user,
           managesProjects: state.projects.some((project) => managesProject(state, project)),
+          readsStatistics: state.projects.some((project) =>
+            can(projectPermissionsFor(state, project) ?? [], 'stats.read'),
+          ),
         },
       }),
     'PATCH /api/v1/me': (body) => {
@@ -853,6 +876,15 @@ export function fakeServer(initial: Partial<FakeServerState> = {}): FakeServer {
     'GET /api/v1/projects': (_body, search) => asSignedIn(state) ?? listProjects(state, search),
     'GET /api/v1/plugin-screens': () => asSignedIn(state) ?? json(state.pluginScreens),
     'GET /api/v1/people': (_body, search) => asSignedIn(state) ?? peopleNamed(state, search),
+    'GET /api/v1/statistics': (_body, search) => asSignedIn(state) ?? statisticsOf(state, search),
+    'GET /api/v1/statistics/fields': (_body, search) =>
+      asSignedIn(state) ?? statisticFieldsOf(state, search),
+    'GET /api/v1/statistics/projects': (_body, search) =>
+      asSignedIn(state) ?? statisticProjectsOf(state, search),
+    'GET /api/v1/statistics/dashboard': () =>
+      asSignedIn(state) ?? json({ widgets: state.statisticWidgets }),
+    'PUT /api/v1/statistics/dashboard': (body) =>
+      asSignedIn(state) ?? saveStatisticDashboard(state, body),
     'GET /api/v1/issues/assigned': (_body, search) =>
       asSignedIn(state) ?? listAssignedIssues(state, search),
     'GET /api/v1/issues/search': (_body, search) =>
@@ -2333,6 +2365,298 @@ function issueGroupings(
  * `GET /api/v1/issues/assigned`: the signed-in user's issues they may still read, out of archived
  * projects, the most urgent first, then the newest.
  */
+/** The Monday of the week of a moment, in UTC: `2026-11-30`. */
+function mondayOf(moment: string | number): string {
+  const day = new Date(moment);
+  day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
+  return day.toISOString().slice(0, 10);
+}
+
+/** The group an issue counts in, as the server names it: its key, how it reads, its color. */
+function statisticGroupOf(
+  state: FakeServerState,
+  issue: FakeIssue,
+  groupBy: StatisticGroup | undefined,
+): Omit<CountedGroup, 'count' | 'sum'> {
+  const project = state.projects.find(({ key }) => key === issue.projectKey);
+  const status = workflowOf(state, issue.projectKey).statuses.find(
+    ({ id }) => id === issue.statusId,
+  );
+  const category = state.categories.find(({ id }) => id === issue.categoryId);
+  switch (groupBy) {
+    case 'status':
+      return {
+        key: status?.name ?? null,
+        label: status?.name ?? null,
+        color: status?.color ?? null,
+      };
+    case 'priority':
+      return {
+        key: issue.priorityId,
+        label: state.priorities.find(({ id }) => id === issue.priorityId)?.name ?? null,
+        color: null,
+      };
+    case 'category':
+      return {
+        key: issue.categoryId,
+        label: category?.name ?? null,
+        color: category?.color ?? null,
+      };
+    case 'assignee':
+      return {
+        key: issue.assigneeId,
+        label: state.users.find(({ id }) => id === issue.assigneeId)?.name ?? null,
+        color: null,
+      };
+    case 'project':
+      return {
+        key: issue.projectKey,
+        label: project?.name ?? null,
+        color: project?.color ?? null,
+      };
+    case 'createdWeek':
+      return { key: mondayOf(issue.createdAt), label: null, color: null };
+    case 'closedWeek':
+      return { key: mondayOf(issue.closedAt ?? issue.createdAt), label: null, color: null };
+    default:
+      return { key: null, label: null, color: null };
+  }
+}
+
+type StatisticProperty = StatisticFieldsResponse['properties'][number];
+
+/** The properties statistics group by or measure: a project's when one is named, the instance's otherwise. */
+function statisticPropertiesOf(
+  state: FakeServerState,
+  projectKey: string | undefined,
+): StatisticProperty[] {
+  const properties =
+    projectKey === undefined
+      ? state.properties.filter((property) => property.projectKey === undefined)
+      : effectiveOf(state, projectKey);
+  return properties.flatMap(({ id, name, type, display }) =>
+    type === 'list' ||
+    type === 'multiSelect' ||
+    type === 'user' ||
+    type === 'checkbox' ||
+    type === 'number'
+      ? [{ id, name, type, display }]
+      : [],
+  );
+}
+
+/** `GET /api/v1/statistics/fields`: what a chart may be made of. */
+function statisticFieldsOf(state: FakeServerState, search: URLSearchParams): Response {
+  return json({
+    properties: statisticPropertiesOf(state, search.get('projectKey') ?? undefined),
+    priorities: state.priorities
+      .toSorted((left, right) => right.level - left.level)
+      .map(({ id, name }) => ({ id, name })),
+    categories: state.categories.map(({ id, name }) => ({ id, name })),
+  });
+}
+
+/** An id for a chart the fake server makes: none it gave before. */
+function fakeWidgetId(state: FakeServerState): string {
+  state.statisticWidgetsMade += 1;
+  return `01a1569b-9900-7000-8000-0000000007${String(state.statisticWidgetsMade).padStart(2, '0')}`;
+}
+
+/** `GET /api/v1/statistics/projects`: the projects one sees statistics in, searched and bounded. */
+function statisticProjectsOf(state: FakeServerState, search: URLSearchParams): Response {
+  const asked = statisticProjectsQuerySchema.safeParse(Object.fromEntries(search));
+  if (!asked.success) {
+    return apiError(400, 'VALIDATION_FAILED');
+  }
+  const reached = state.projects.filter((project) =>
+    can(projectPermissionsFor(state, project) ?? [], 'stats.read'),
+  );
+  if (reached.length === 0) {
+    return apiError(403, 'FORBIDDEN');
+  }
+  const wanted = asked.data.search?.toLowerCase() ?? '';
+  const found = reached
+    .filter(
+      ({ key, name, archived }) =>
+        !archived && (key.toLowerCase().includes(wanted) || name.toLowerCase().includes(wanted)),
+    )
+    .toSorted((left, right) => left.name.localeCompare(right.name));
+  const listed = found.slice(0, STATISTIC_PROJECTS_MAX);
+  const included = reached.filter(
+    ({ key }) => key === asked.data.include && !listed.some((project) => project.key === key),
+  );
+  return json({
+    projects: [...listed, ...included].map(({ key, name }) => ({ key, name })),
+    more: found.length > STATISTIC_PROJECTS_MAX,
+  });
+}
+
+/** `PUT /api/v1/statistics/dashboard`: the user's charts, whole; pinned only where they see statistics. */
+function saveStatisticDashboard(state: FakeServerState, body: Record<string, unknown>): Response {
+  const asked = statisticDashboardRequestSchema.safeParse(body);
+  if (!asked.success) {
+    return apiError(400, 'VALIDATION_FAILED');
+  }
+  const widgets: StatisticWidget[] = [];
+  const known = new Set(state.statisticWidgets.map(({ id }) => id));
+  for (const { projectKey, id, ...widget } of asked.data.widgets) {
+    const project = state.projects.find(({ key }) => key === projectKey);
+    const reads = project && can(projectPermissionsFor(state, project) ?? [], 'stats.read');
+    if (projectKey !== null && !reads) {
+      return apiError(404, 'NOT_FOUND');
+    }
+    widgets.push({
+      ...widget,
+      // A chart saved with its id stays the same chart; any other is a new one.
+      id: id !== undefined && known.delete(id) ? id : fakeWidgetId(state),
+      project: project ? { key: project.key, name: project.name } : null,
+      lost: false,
+    });
+  }
+  state.statisticWidgets = widgets;
+  return NO_CONTENT();
+}
+
+/** The groups an issue counts in: one, or one for each choice it has of the property it is grouped by. */
+function statisticGroupsOf(
+  state: FakeServerState,
+  issue: FakeIssue,
+  { groupBy, groupProperty }: StatisticsQuery,
+): Omit<CountedGroup, 'count' | 'sum'>[] {
+  if (groupBy !== 'property' || groupProperty === undefined) {
+    return [statisticGroupOf(state, issue, groupBy)];
+  }
+  const value = issue.properties[groupProperty] ?? null;
+  const chosen = Array.isArray(value) ? value : [value];
+  const options = [
+    ...state.properties.flatMap((property) => property.options),
+    ...state.propertyAdaptations.flatMap((adaptation) => adaptation.options ?? []),
+  ];
+  return (chosen.length > 0 ? chosen : [null]).map((choice) => {
+    const key = choice === null ? null : String(choice);
+    const option = options.find(({ id }) => id === key);
+    return {
+      key,
+      label: option?.name ?? state.users.find(({ id }) => id === key)?.name ?? null,
+      color: option?.color ?? null,
+    };
+  });
+}
+
+/** What an issue adds to its groups: the seconds it took to close, or its number; `null` without one. */
+function statisticAmountOf(issue: FakeIssue, property: string | undefined): number | null {
+  if (property === undefined) {
+    const closed = Date.parse(issue.closedAt ?? issue.createdAt);
+    return (closed - Date.parse(issue.createdAt)) / 1000;
+  }
+  const value = issue.properties[property];
+  return typeof value === 'number' ? value : null;
+}
+
+/** Whether an issue is of the state, priority, category and assignee a statistic asks for. */
+function statisticFilterOf(
+  state: FakeServerState,
+  { state: wanted, priority, category, assignee }: StatisticsQuery,
+): (issue: FakeIssue) => boolean {
+  const whose = assignee === 'me' ? state.user?.id : assignee;
+  const assigned = (issue: FakeIssue) =>
+    assignee === 'none' ? issue.assigneeId === null : issue.assigneeId === whose;
+  return (issue) =>
+    (wanted === 'all' || (wanted === 'closed') === (issue.closedAt !== null)) &&
+    (priority === undefined || issue.priorityId === priority) &&
+    (category === undefined || issue.categoryId === category) &&
+    (assignee === undefined || assigned(issue));
+}
+
+/** Whether a statistic names a property its scope does not have, or one of the wrong kind. */
+function namesUnknownProperty(
+  state: FakeServerState,
+  { projectKey, property, groupProperty }: StatisticsQuery,
+): boolean {
+  const known = statisticPropertiesOf(state, projectKey);
+  const unknown = (id: string | undefined, measured: boolean) =>
+    id !== undefined && !known.some((one) => one.id === id && (one.type === 'number') === measured);
+  return unknown(property, true) || unknown(groupProperty, false);
+}
+
+/** The issues counted and added up, group by group. */
+function statisticCountOf(
+  state: FakeServerState,
+  issues: readonly FakeIssue[],
+  query: StatisticsQuery,
+): Map<string | null, CountedGroup> {
+  const counted = new Map<string | null, CountedGroup>();
+  for (const issue of issues) {
+    const amount = statisticAmountOf(issue, query.property);
+    // An issue without the number measured is left out, as the server does.
+    const groups = amount === null ? [] : statisticGroupsOf(state, issue, query);
+    for (const group of groups) {
+      const sofar = counted.get(group.key) ?? { ...group, count: 0, sum: 0 };
+      counted.set(group.key, {
+        ...sofar,
+        count: sofar.count + 1,
+        sum: sofar.sum + (amount ?? 0),
+      });
+    }
+  }
+  return counted;
+}
+
+/** `GET /api/v1/statistics`: the issues the user reads where they see statistics, as the server counts them. */
+function statisticsOf(state: FakeServerState, search: URLSearchParams): Response {
+  const asked = statisticsQuerySchema.safeParse(Object.fromEntries(search));
+  if (!asked.success) {
+    return apiError(400, 'VALIDATION_FAILED');
+  }
+  const { measure, groupBy, projectKey, days } = asked.data;
+  const readable = state.projects.filter((project) => {
+    const named = projectKey === undefined ? !project.archived : project.key === projectKey;
+    return named && can(projectPermissionsFor(state, project) ?? [], 'stats.read');
+  });
+  if (readable.length === 0) {
+    return apiError(403, 'FORBIDDEN');
+  }
+  if (namesUnknownProperty(state, asked.data)) {
+    return apiError(400, 'PROPERTY_NOT_FOUND');
+  }
+  const kept = statisticFilterOf(state, asked.data);
+  const byClosing = measure === 'resolutionTime' || groupBy === 'closedWeek';
+  const weekly = groupBy === 'createdWeek' || groupBy === 'closedWeek';
+  const back = days ?? (weekly ? STATISTIC_WEEKS_DEFAULT * 7 : undefined);
+  const since = back === undefined ? undefined : Date.now() - back * 86_400_000;
+  const measured = (issue: FakeIssue) => {
+    const project = readable.find(({ key }) => key === issue.projectKey);
+    const moment = byClosing ? issue.closedAt : issue.createdAt;
+    return (
+      project !== undefined &&
+      canSeeIssue(
+        projectPermissionsFor(state, project) ?? [],
+        issue.reporterId === state.user?.id,
+      ) &&
+      moment !== null &&
+      (since === undefined || Date.parse(moment) >= since) &&
+      kept(issue)
+    );
+  };
+  const counted = statisticCountOf(state, state.issues.filter(measured), asked.data);
+  // Priorities from the most urgent; any other grouping is put in order as it is answered.
+  const level = (group: CountedGroup) =>
+    state.priorities.find(({ id }) => id === group.key)?.level ?? 0;
+  const weeks = { first: mondayOf(since ?? Date.now()), last: mondayOf(Date.now()) };
+  return json(
+    foldStatistic(
+      [...counted.values()].toSorted((left, right) => level(right) - level(left)),
+      {
+        measure,
+        grouped: groupBy !== undefined,
+        max: STATISTIC_GROUPS_MAX,
+        ordered: groupBy === 'priority',
+        ...(weekly ? { weeks } : {}),
+      },
+    ),
+  );
+}
+
 function listAssignedIssues(state: FakeServerState, search: URLSearchParams): Response {
   const page = Number(search.get('page') ?? '1');
   const visible = state.issues

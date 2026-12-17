@@ -93,6 +93,7 @@ describe('default roles', () => {
     'issue.update': [true, true, false],
     'issue.assign': [true, true, false],
     'issue.delete': [true, false, false],
+    'stats.read': [true, true, false],
     'comment.create': [true, true, true],
     'comment.moderate': [true, false, false],
     'project.settings.manage': [true, false, false],
