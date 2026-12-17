@@ -18,7 +18,7 @@ const ACCESS = { project: 'issueKey', permission: 'comment.create' } as const;
 const createdSchema = z.object({ id: z.uuid() });
 
 /**
- * Comments on an issue the caller sees, in plain text: the comment, the issue's last change and
+ * Comments on an issue the caller sees, in Markdown: the comment, the issue's last change and
  * the activity that tells it, together, with the people it names (`namedPeople`) to tell them.
  * Answers the comment's id. A plugin may give a key (`once`) that makes its comment single: an
  * event it handles twice comments once.

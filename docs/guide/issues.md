@@ -33,7 +33,7 @@ Links start with `https://`, `http://` or `mailto:`. HTML is not interpreted, an
 
 ## Comments
 
-Write in the box above the activity, then **Send**. It takes the permission _Comment_. A comment is plain text, line breaks kept, 20,000 characters at most, with files if you like.
+Write in the box above the activity, then **Send**. It takes the permission _Comment_. A comment is written as [the description](#the-description) is, in Markdown shown as it will read, with the same toolbar and shortcuts: 20,000 characters at most, with files if you like. Comments were plain text once: those read as Markdown too, their line breaks kept.
 
 - **@name** mentions someone: the list offers the people who can see the issue. A mentioned person is notified, whether or not they follow the issue. A comment mentions 20 people at most.
 - The **…** menu of a comment edits it (its author) or deletes it (its author, or whoever holds _Moderate comments_). A deleted comment leaves no trace.

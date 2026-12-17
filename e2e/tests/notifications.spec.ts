@@ -50,11 +50,11 @@ test('a comment names a teammate with @, and the bell leads to every notificatio
   await expect(people.getByRole('option', { name: `${teammate} Team` })).toBeVisible();
   await expectAccessible(page);
   await box.press('Enter');
-  await expect(box).toHaveValue(`Could you look, @${teammate} `);
+  await expect(box).toHaveText(`Could you look, @${teammate}`);
   await activity.getByRole('button', { name: 'Send' }).click();
   const sent = activity.getByRole('listitem').filter({ hasText: 'Could you look' });
   await expect(sent.getByText(`@${teammate}`, { exact: true })).toBeVisible();
-  await expect(box).toHaveValue('');
+  await expect(box).toHaveText('');
 
   // The bell, then the page of every notification, checked by axe: an open menu hides the page
   // behind it from assistive technologies, which axe reports about the buttons it hides.

@@ -50,8 +50,8 @@ export interface Context<
      */
     find(key: string): Promise<IssueOf<Pr> | null>;
     /**
-     * Comments on an issue, as the plugin's own user. `once` makes it single: an event handled
-     * twice comments once. Needs `comment.create`.
+     * Comments on an issue, as the plugin's own user, in Markdown as people's comments are.
+     * `once` makes it single: an event handled twice comments once. Needs `comment.create`.
      */
     comment(
       issueId: string,

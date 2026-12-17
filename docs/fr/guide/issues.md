@@ -33,7 +33,7 @@ Les liens commencent par `https://`, `http://` ou `mailto:`. Le HTML n’est pas
 
 ## Les commentaires
 
-Écrivez dans la zone au-dessus de l’activité, puis **Envoyer**. Il faut la permission _Commenter_. Un commentaire est du texte brut, retours à la ligne gardés, 20 000 caractères au plus, avec des fichiers si vous voulez.
+Écrivez dans la zone au-dessus de l’activité, puis **Envoyer**. Il faut la permission _Commenter_. Un commentaire s’écrit comme [la description](#la-description), en Markdown affiché tel qu’il se lira, avec la même barre d’outils et les mêmes raccourcis : 20 000 caractères au plus, avec des fichiers si vous voulez. Les commentaires ont d’abord été du texte brut : ceux-là se lisent eux aussi en Markdown, leurs retours à la ligne gardés.
 
 - **@nom** mentionne quelqu’un : la liste propose les personnes qui voient le ticket. Une personne mentionnée est notifiée, qu’elle suive le ticket ou non. Un commentaire mentionne 20 personnes au plus.
 - Le menu **…** d’un commentaire le modifie (son auteur) ou le supprime (son auteur, ou qui a _Modérer les commentaires_). Un commentaire supprimé ne laisse aucune trace.
