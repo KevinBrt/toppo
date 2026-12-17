@@ -69,6 +69,9 @@ const paced = defineJob({
 /** Lets the calls waiting on a service outside Toppo answer. */
 let answer: () => void = () => undefined;
 
+/** The calls that wait for it, by name: `answer` reaches those only. */
+let waiting: string[] = [];
+
 /** Waits on a service outside Toppo until the test lets it answer. */
 const call = defineJob({
   type: 'test.call',
@@ -81,6 +84,7 @@ const call = defineJob({
         before();
         answered();
       };
+      waiting.push(name);
     });
     done.push(`called ${name}`);
   },
@@ -112,6 +116,7 @@ async function timePasses(): Promise<void> {
 
 beforeEach(async () => {
   done = [];
+  waiting = [];
   await context.database.db.delete(jobs);
 });
 
@@ -312,7 +317,15 @@ describe('startJobWorkers', () => {
       await enqueue(context.database.db, call, { name: 'another' });
       await enqueue(context.database.db, greet, { name: 'Grace' });
 
-      await vi.waitFor(() => expect(done).toStrictEqual(['hello Grace']), { timeout: 5000 });
+      // The greeting is done while both calls wait. Both, before they are answered: a call that
+      // began to wait after the answer would wait for good.
+      await vi.waitFor(
+        () => {
+          expect(waiting).toHaveLength(2);
+          expect(done).toStrictEqual(['hello Grace']);
+        },
+        { timeout: 5000 },
+      );
       answer();
       await vi.waitFor(() => expect(done).toHaveLength(3), { timeout: 5000 });
       expect(done).toContain('called a slow receiver');
