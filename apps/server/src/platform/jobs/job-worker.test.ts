@@ -320,5 +320,7 @@ describe('startJobWorkers', () => {
       answer();
       await running.stop();
     }
-  });
+    // Two waits of five seconds at most, on workers that look at the queue now and then: more
+    // than a test is given by default, on a machine that runs slow.
+  }, 15_000);
 });
