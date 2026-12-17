@@ -38,6 +38,8 @@ Un gestionnaire par événement ; les événements qu’il traite font partie de
 | `issue.attachmentAdded`                           | `{ attachment: { id, fileName, mediaType, size } }`           |
 | `issue.attachmentRemoved`                         | `{ attachmentId }`                                            |
 
+Une description et le `body` d’un commentaire sont du Markdown, tels que leur auteur les a écrits : `**gras**`, jamais du HTML à afficher tel quel.
+
 Un plugin n’est prévenu que des tickets de ses projets, et jamais de ce qu’a fait un plugin, lui compris : deux plugins ne se répondent jamais sans fin. Les événements lui arrivent un instant après le changement, dix à la fois, l’un après l’autre, chacun avec **60 secondes**.
 
 ### Traité deux fois

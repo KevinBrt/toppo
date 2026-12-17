@@ -19,18 +19,6 @@ export function mentionQueryAt(text: string, caret: number): MentionQuery | null
   return { start: caret - search.length - 1, search };
 }
 
-/** `text` with the mention being typed replaced by `@name` and a space, and the caret after it. */
-export function insertMention(
-  text: string,
-  query: MentionQuery,
-  name: string,
-): { text: string; caret: number } {
-  const before = text.slice(0, query.start);
-  const after = text.slice(query.start + 1 + query.search.length).replace(/^ /u, '');
-  const mention = `@${name} `;
-  return { text: `${before}${mention}${after}`, caret: before.length + mention.length };
-}
-
 /** A piece of a comment's text: as written, or the `@name` of someone it names. */
 export interface TextPart {
   /** Where it starts in the text. */
@@ -70,7 +58,10 @@ export function mentionParts(text: string, names: readonly string[]): TextPart[]
   return parts;
 }
 
-/** The people picked whose `@name` is still in the text, by id, once each. */
+/**
+ * The people picked whose `@name` is still in the text, by id, once each. The text as it reads:
+ * Markdown would write a name with its marks (`@Jean\_Paul`).
+ */
 export function mentionsIn(
   text: string,
   picked: readonly Pick<Mentionable, 'id' | 'name'>[],

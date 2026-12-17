@@ -38,6 +38,8 @@ One handler per event; the events it handles are part of what an administrator a
 | `issue.attachmentAdded`                           | `{ attachment: { id, fileName, mediaType, size } }`      |
 | `issue.attachmentRemoved`                         | `{ attachmentId }`                                       |
 
+A description and a comment's `body` are Markdown, as their author wrote them: `**bold**`, never HTML to show as it is.
+
 A plugin hears only of the issues of its projects, and never of what a plugin did, itself included: two plugins never answer each other forever. Events reach it a moment after the change, ten at a time, one after the other, each with **60 seconds**.
 
 ### Handled twice

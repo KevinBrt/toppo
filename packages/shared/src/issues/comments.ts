@@ -7,7 +7,7 @@ import { issueKeyParamsSchema } from './issues.ts';
 /** Mirrors the `comments_body_length` check of the database. */
 export const COMMENT_BODY_MAX_LENGTH = 20_000;
 
-/** A comment's words: plain text, its line breaks kept, trimmed, never blank. */
+/** A comment's words: Markdown, as a description is, trimmed, never blank. */
 export const commentBodySchema = z.string().trim().min(1).max(COMMENT_BODY_MAX_LENGTH);
 
 /** People a comment may name at once (`@`). */
@@ -48,7 +48,7 @@ export type CommentAction = (typeof COMMENT_ACTIONS)[number];
 /** A comment as the history shows it: as it is now, its files with it, with what the reader may do on it. */
 export const issueCommentSchema = z.object({
   id: z.uuid(),
-  /** Plain text, as written. */
+  /** Markdown; plain text, its line breaks meant, if written before comments were Markdown. */
   body: z.string(),
   /** UTC ISO 8601 date its author last changed it, or `null`. */
   editedAt: z.iso.datetime().nullable(),

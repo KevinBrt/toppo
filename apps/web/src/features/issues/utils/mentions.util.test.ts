@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { insertMention, mentionParts, mentionQueryAt, mentionsIn } from './mentions.util.ts';
+import { mentionParts, mentionQueryAt, mentionsIn } from './mentions.util.ts';
 
 describe('the mention being typed', () => {
   it('starts with an @ at the start of a word, and runs to the caret', () => {
@@ -21,18 +21,8 @@ describe('the mention being typed', () => {
   });
 });
 
-describe('a picked mention', () => {
-  it('replaces what was typed with the name and a space, the caret after them', () => {
-    expect(insertMention('Thanks @gra', { start: 7, search: 'gra' }, 'Grace Hopper')).toStrictEqual(
-      { text: 'Thanks @Grace Hopper ', caret: 21 },
-    );
-    expect(insertMention('@gr see', { start: 0, search: 'gr' }, 'Grace Hopper')).toStrictEqual({
-      text: '@Grace Hopper see',
-      caret: 14,
-    });
-  });
-
-  it('names the people whose name is still in the text, once each', () => {
+describe('the people picked', () => {
+  it('are named while their name is still in the text, once each', () => {
     const grace = { id: 'g', name: 'Grace Hopper' };
     const alan = { id: 'a', name: 'Alan Turing' };
 

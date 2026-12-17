@@ -1,6 +1,7 @@
-import { memo } from 'react';
-import Markdown, { type Components } from 'react-markdown';
+import { memo, useMemo } from 'react';
+import Markdown, { type Components, type Options } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { mentionParts } from '../../utils/mentions.util.ts';
 
 /** What a remark plugin reaches of the parser: the syntax extensions micromark reads. */
 interface ParserData {
@@ -22,6 +23,38 @@ function remarkWithoutFootnotes(this: ParserData): undefined {
 }
 
 const REMARK_PLUGINS = [remarkGfm, remarkWithoutFootnotes];
+
+/** What the tree of a parsed text is made of, as far as naming people goes. */
+interface TextNode {
+  type: string;
+  value?: string;
+  children?: TextNode[];
+  data?: { hName: string };
+}
+
+/** The text of `node` cut where it names people, each name in an element of its own. */
+function setApart(node: TextNode, names: readonly string[]): void {
+  if (!node.children) {
+    return;
+  }
+  node.children = node.children.flatMap((child): TextNode[] => {
+    if (child.type !== 'text' || child.value === undefined) {
+      setApart(child, names);
+      return [child];
+    }
+    return mentionParts(child.value, names).map(({ text, mention }) =>
+      mention
+        ? { type: 'mention', data: { hName: 'mark' }, children: [{ type: 'text', value: text }] }
+        : { type: 'text', value: text },
+    );
+  });
+}
+
+/**
+ * Sets apart the people a text names (`@Ada Lovelace`), where it is text: never in code, which is
+ * shown as written. Each piece of text is read once for each name, twenty at most.
+ */
+const remarkMentions = (names: readonly string[]) => (tree: TextNode) => setApart(tree, names);
 
 /**
  * How each element looks. Links open apart and tell search engines nothing; images are shown as
@@ -77,17 +110,54 @@ const COMPONENTS: Components = {
     <th className="border border-border px-2 py-1 font-semibold" {...props} />
   ),
   td: ({ node: _node, ...props }) => <td className="border border-border px-2 py-1" {...props} />,
+  // Someone the text names: only `remarkMentions` writes it, raw HTML being no element here.
+  mark: ({ node: _node, ...props }) => (
+    <span
+      className="rounded bg-primary-subtle px-1 py-px font-medium text-primary-subtle-foreground"
+      {...props}
+    />
+  ),
+};
+
+/** The same, a line break typed in a paragraph being one that shows. */
+const TYPED_COMPONENTS: Components = {
+  ...COMPONENTS,
+  p: ({ node: _node, ...props }) => (
+    <p className="mb-3 leading-relaxed whitespace-pre-line last:mb-0" {...props} />
+  ),
 };
 
 /**
  * Markdown written by people, as React elements: never an HTML string. Raw HTML in it is
  * dropped, and links with unsafe protocols lose their target (`react-markdown` defaults). Parsed
  * again only when the text changes, not each time the page around it renders.
+ *
+ * `typed` is for a text that may have been typed as plain text, a comment written before
+ * comments were Markdown: its line breaks show, and its HTML is shown as typed, still never read
+ * as HTML, where a description drops it.
  */
-export const MarkdownText = memo(function MarkdownText({ children }: { children: string }) {
+export const MarkdownText = memo(function MarkdownText({
+  children,
+  typed = false,
+  named,
+}: {
+  children: string;
+  typed?: boolean;
+  /** The people the text names with an `@`, set apart in it. */
+  named?: readonly { name: string | null }[];
+}) {
+  const plugins = useMemo((): NonNullable<Options['remarkPlugins']> => {
+    const names = (named ?? []).flatMap(({ name }) => (name ? [name] : []));
+    return names.length > 0 ? [...REMARK_PLUGINS, [remarkMentions, names]] : REMARK_PLUGINS;
+  }, [named]);
+
   return (
     <div className="min-w-0 text-sm break-words text-foreground">
-      <Markdown remarkPlugins={REMARK_PLUGINS} components={COMPONENTS} skipHtml>
+      <Markdown
+        remarkPlugins={plugins}
+        components={typed ? TYPED_COMPONENTS : COMPONENTS}
+        skipHtml={!typed}
+      >
         {children}
       </Markdown>
     </div>

@@ -1,5 +1,9 @@
 import { useMutation } from '@tanstack/react-query';
-import { COMMENT_BODY_MAX_LENGTH, type IssueActivity } from '@toppo-tracker/shared';
+import {
+  COMMENT_BODY_MAX_LENGTH,
+  commentBodySchema,
+  type IssueActivity,
+} from '@toppo-tracker/shared';
 import {
   Alert,
   Button,
@@ -7,25 +11,25 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  Textarea,
 } from '@toppo-tracker/ui';
 import { EllipsisIcon, MessageSquareTextIcon, PencilIcon, Trash2Icon } from 'lucide-react';
-import { Fragment, useId, useState } from 'react';
+import { useId, useState } from 'react';
 import { requestErrorMessage } from '../../../../shared/forms/form-errors.util.ts';
 import { formatDateTime } from '../../../../shared/i18n/dates.util.ts';
 import { useI18n } from '../../../../shared/i18n/i18n-provider.tsx';
 import { Comments } from '../../api/comments.api.ts';
 import { COMMENT_ERRORS } from '../../constants/comments.constants.ts';
-import { mentionParts } from '../../utils/mentions.util.ts';
 import { AttachmentList } from '../attachments/attachment-list.tsx';
+import { MarkdownEditor } from '../markdown/markdown-editor.tsx';
+import { MarkdownText } from '../markdown/markdown-text.tsx';
 import { DeleteCommentDialog } from './delete-comment-dialog.tsx';
-import { useMentions } from './mention-list.tsx';
+import { MentionList, useMentions } from './mention-list.tsx';
 
 type CommentActivity = Extract<IssueActivity, { type: 'issue.commented' }>;
 
 /**
- * A comment on the timeline: who wrote it and when, its words as written, its files, and what the
- * reader may do on it, its author editing it in place.
+ * A comment on the timeline: who wrote it and when, its words as they read (Markdown), its files,
+ * and what the reader may do on it, its author editing it in place.
  */
 export function CommentItem({
   issueKey,
@@ -100,25 +104,10 @@ export function CommentItem({
         </div>
         <div className="mt-1 rounded-xl border border-border bg-surface px-4 py-3 shadow-xs">
           {draft === null ? (
-            // Plain text, as written: its line breaks kept, nothing interpreted but the people
-            // it names, set apart.
-            <p className="text-sm leading-relaxed break-words whitespace-pre-wrap text-foreground">
-              {mentionParts(
-                comment.body,
-                comment.mentions.flatMap(({ name }) => (name ? [name] : [])),
-              ).map((part) =>
-                part.mention ? (
-                  <span
-                    key={part.at}
-                    className="rounded bg-primary-subtle px-1 py-px font-medium text-primary-subtle-foreground"
-                  >
-                    {part.text}
-                  </span>
-                ) : (
-                  <Fragment key={part.at}>{part.text}</Fragment>
-                ),
-              )}
-            </p>
+            // Typed: comments were plain text once, and those still read as they were written.
+            <MarkdownText typed named={comment.mentions}>
+              {comment.body}
+            </MarkdownText>
           ) : (
             <EditComment
               issueKey={issueKey}
@@ -172,9 +161,13 @@ function EditComment({
 }) {
   const { t } = useI18n();
   const fieldId = useId();
-  const mentions = useMentions({ issueKey, value: draft, onChange: onDraft });
+  // The words as they read, to tell whom they still name.
+  const [text, setText] = useState(draft);
+  const [tooLong, setTooLong] = useState(false);
+  const mentions = useMentions();
   const edit = useMutation({
-    mutationFn: (body: string) => Comments.edit(issueKey, commentId, body, mentions.mentions(body)),
+    mutationFn: (comment: { body: string; named: string[] }) =>
+      Comments.edit(issueKey, commentId, comment.body, comment.named),
     onSuccess: () => onDone(true),
   });
 
@@ -183,8 +176,10 @@ function EditComment({
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
-        if (draft.trim() !== '') {
-          edit.mutate(draft);
+        const checked = commentBodySchema.safeParse(draft);
+        setTooLong(draft.length > COMMENT_BODY_MAX_LENGTH);
+        if (checked.success) {
+          edit.mutate({ body: checked.data, named: mentions.named(text) });
         }
       }}
       className="flex flex-col gap-3"
@@ -192,20 +187,21 @@ function EditComment({
       {edit.isError ? (
         <Alert tone="danger">{requestErrorMessage(edit.error, t, COMMENT_ERRORS)}</Alert>
       ) : null}
-      <label htmlFor={fieldId} className="sr-only">
-        {t('issues.comments.editLabel')}
-      </label>
-      <div className="relative">
-        <Textarea
-          id={fieldId}
-          value={draft}
-          rows={3}
-          maxLength={COMMENT_BODY_MAX_LENGTH}
-          {...mentions.field}
-          className="min-h-20 resize-y"
-        />
-        {mentions.list}
-      </div>
+      {tooLong ? (
+        <Alert tone="danger">{t('validation.tooLong', { max: COMMENT_BODY_MAX_LENGTH })}</Alert>
+      ) : null}
+      <MarkdownEditor
+        label={t('issues.comments.editLabel')}
+        control={{ id: fieldId, 'aria-invalid': tooLong }}
+        value={draft}
+        onChange={(markdown, read) => {
+          onDraft(markdown);
+          setText(read);
+        }}
+        beside={(editor, keys) => (
+          <MentionList editor={editor} keys={keys} issueKey={issueKey} onPick={mentions.pick} />
+        )}
+      />
       <div className="flex justify-end gap-2">
         <Button variant="secondary" onClick={() => onDone(false)}>
           {t('issues.cancel')}
