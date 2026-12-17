@@ -1,0 +1,3131 @@
+{
+  "name": "1.3.0",
+  "migration": "0064_statistic_widget_shapes",
+  "tables": {
+    "accounts": [
+      {
+        "id": "01a285b6-c379-77fb-b5b0-be5280911563",
+        "account_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "provider_id": "credential",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "password": "79ca735a5718d2ae530a9d63db8d4cea:b1b7afcf6c5b663d30de374204b33742fb4220de506510bcfb0a24c3487a1722974b8117aa82a515914101b205796229b9602c114fbc892746a2950fd5f0cac8",
+        "access_token": null,
+        "refresh_token": null,
+        "id_token": null,
+        "access_token_expires_at": null,
+        "refresh_token_expires_at": null,
+        "scope": null,
+        "created_at": "2026-12-17T20:34:36.995373+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00"
+      },
+      {
+        "id": "01a285b6-c4cd-77aa-aabb-71dd67e50c33",
+        "account_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "provider_id": "credential",
+        "user_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "password": "de9bb3aeb69c5f050c5b670078e57a66:b5c1ed2b70755f3a34424211bf18d810efdca0658f94277724a6e0a4ab8792b03ff48f163aa58f792994909aff9f887a8cedd53e3ed4408f7734819eaa94b056",
+        "access_token": null,
+        "refresh_token": null,
+        "id_token": null,
+        "access_token_expires_at": null,
+        "refresh_token_expires_at": null,
+        "scope": null,
+        "created_at": "2026-12-17T20:34:37.336431+00:00",
+        "updated_at": "2026-12-17T20:34:37.336431+00:00"
+      },
+      {
+        "id": "01a285b6-c54f-73d4-b803-d17c39b99757",
+        "account_id": "01a285b6-c54a-7435-b2cf-0f9555431470",
+        "provider_id": "credential",
+        "user_id": "01a285b6-c54a-7435-b2cf-0f9555431470",
+        "password": "c10626bd11f53dec5d076f0ddd94514e:7fa7fa8467eb9cd92608048a4b8178aa98690c65471a0bd0e929a34778726ee522b62283dcdc68a29d9bd12ee507753eede9d44260c904fe103a6578a06a67ca",
+        "access_token": null,
+        "refresh_token": null,
+        "id_token": null,
+        "access_token_expires_at": null,
+        "refresh_token_expires_at": null,
+        "scope": null,
+        "created_at": "2026-12-17T20:34:37.467912+00:00",
+        "updated_at": "2026-12-17T20:34:37.467912+00:00"
+      },
+      {
+        "id": "01a285b6-c5d2-76ef-ad74-7e71f8dadf9d",
+        "account_id": "01a285b6-c5cd-777f-bab9-fa88296b2960",
+        "provider_id": "credential",
+        "user_id": "01a285b6-c5cd-777f-bab9-fa88296b2960",
+        "password": "255596c80ef853a7ec389ab8f94d2d4f:eae0947a4fad6301a025770ec918d4b8187e6b192951a637f76566be31e98f2775c5d7afe544514c969d916d720b873ca0e793ac1dd9cfa3588f6e5fe594fc35",
+        "access_token": null,
+        "refresh_token": null,
+        "id_token": null,
+        "access_token_expires_at": null,
+        "refresh_token_expires_at": null,
+        "scope": null,
+        "created_at": "2026-12-17T20:34:37.599097+00:00",
+        "updated_at": "2026-12-17T20:34:37.599097+00:00"
+      }
+    ],
+    "activities": [
+      {
+        "id": "01a285b6-c6ab-7578-b7cb-b11fa6d86e49",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.created",
+        "payload": {
+          "assigneeId": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3"
+        },
+        "created_at": "2026-12-17T20:34:37.836316+00:00",
+        "updated_at": "2026-12-17T20:34:37.836316+00:00"
+      },
+      {
+        "id": "01a285b6-c6ce-7423-a60d-33f467d46ee0",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "actor_id": "01a285b6-c54a-7435-b2cf-0f9555431470",
+        "type": "issue.created",
+        "payload": {
+          "assigneeId": null
+        },
+        "created_at": "2026-12-17T20:34:37.880117+00:00",
+        "updated_at": "2026-12-17T20:34:37.880117+00:00"
+      },
+      {
+        "id": "01a285b6-c6f4-7250-8561-e978aa56632b",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6ee-732a-b636-94ee5383108e",
+        "actor_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "type": "issue.created",
+        "payload": {
+          "assigneeId": null
+        },
+        "created_at": "2026-12-17T20:34:37.922605+00:00",
+        "updated_at": "2026-12-17T20:34:37.922605+00:00"
+      },
+      {
+        "id": "01a285b6-c732-703d-bb54-e40a87d50084",
+        "project_id": "01a285b6-c3ea-74de-b850-3a07b8263195",
+        "issue_id": "01a285b6-c72d-773a-ba8b-930bc9cbc22c",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.created",
+        "payload": {
+          "assigneeId": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3"
+        },
+        "created_at": "2026-12-17T20:34:37.983922+00:00",
+        "updated_at": "2026-12-17T20:34:37.983922+00:00"
+      },
+      {
+        "id": "01a285b6-c755-727e-9363-3b399bf5feb4",
+        "project_id": "01a285b6-c3f6-75e2-90a3-d0550622e999",
+        "issue_id": "01a285b6-c750-740d-be48-12ca1c15e257",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.created",
+        "payload": {
+          "assigneeId": null
+        },
+        "created_at": "2026-12-17T20:34:38.020422+00:00",
+        "updated_at": "2026-12-17T20:34:38.020422+00:00"
+      },
+      {
+        "id": "01a285b6-c76b-7556-a0c2-dad4d51dff78",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.statusChanged",
+        "payload": {
+          "to": {
+            "id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+            "name": "In progress"
+          },
+          "from": {
+            "id": "01a16286-f097-76c3-99ef-142009179f39",
+            "name": "New"
+          }
+        },
+        "created_at": "2026-12-17T20:34:38.051706+00:00",
+        "updated_at": "2026-12-17T20:34:38.051706+00:00"
+      },
+      {
+        "id": "01a285b6-c77d-70a6-86e9-05022234b76c",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.labelsChanged",
+        "payload": {
+          "added": [
+            {
+              "id": "01a285b6-c403-714a-b57f-cdb161283772",
+              "name": "Billing"
+            }
+          ],
+          "removed": []
+        },
+        "created_at": "2026-12-17T20:34:38.070713+00:00",
+        "updated_at": "2026-12-17T20:34:38.070713+00:00"
+      },
+      {
+        "id": "01a285b6-c790-7088-88d7-225956f07404",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.propertyChanged",
+        "payload": {
+          "to": "1.2.1",
+          "from": "1.2.0",
+          "type": "text",
+          "property": {
+            "id": "01a285b6-c430-7649-8ef8-03d623816e45",
+            "name": "Version"
+          }
+        },
+        "created_at": "2026-12-17T20:34:38.088727+00:00",
+        "updated_at": "2026-12-17T20:34:38.088727+00:00"
+      },
+      {
+        "id": "01a285b6-c7a1-7006-878f-4aa622185642",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.titleChanged",
+        "payload": {
+          "to": "Crash when exporting the invoices",
+          "from": "Crash when exporting invoices"
+        },
+        "created_at": "2026-12-17T20:34:38.106909+00:00",
+        "updated_at": "2026-12-17T20:34:38.106909+00:00"
+      },
+      {
+        "id": "01a285b6-c7a1-7007-99a3-53681e91cc6b",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.descriptionChanged",
+        "payload": {
+          "to": "**Steps**\n\n1. Open the invoices\n2. Click *Export*\n\nIt crashes in Firefox.",
+          "from": "**Steps**\n\n1. Open the invoices\n2. Click *Export*\n\nIt crashes."
+        },
+        "created_at": "2026-12-17T20:34:38.106909+00:00",
+        "updated_at": "2026-12-17T20:34:38.106909+00:00"
+      },
+      {
+        "id": "01a285b6-c7b2-7639-9d21-668450050406",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.categoryChanged",
+        "payload": {
+          "to": {
+            "id": "01a16286-f098-7e89-95b4-e2b2aa971d11",
+            "name": "Bug"
+          },
+          "from": {
+            "id": "01a16286-f098-7eba-93de-76873ba83fec",
+            "name": "Request"
+          }
+        },
+        "created_at": "2026-12-17T20:34:38.122896+00:00",
+        "updated_at": "2026-12-17T20:34:38.122896+00:00"
+      },
+      {
+        "id": "01a285b6-c7b2-763a-8783-c0fd2ae46d93",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.priorityChanged",
+        "payload": {
+          "to": {
+            "id": "01a16286-f097-7031-b0a5-653999e6a1e3",
+            "name": "High",
+            "level": 3
+          },
+          "from": {
+            "id": "01a16286-f097-741e-8499-8d3adbd5c2d6",
+            "name": "Normal",
+            "level": 2
+          }
+        },
+        "created_at": "2026-12-17T20:34:38.122896+00:00",
+        "updated_at": "2026-12-17T20:34:38.122896+00:00"
+      },
+      {
+        "id": "01a285b6-c7c4-7791-a5dd-1933ef7c86f6",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "actor_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "type": "issue.assigneeChanged",
+        "payload": {
+          "to": "01a285b6-c5cd-777f-bab9-fa88296b2960",
+          "from": null
+        },
+        "created_at": "2026-12-17T20:34:38.143557+00:00",
+        "updated_at": "2026-12-17T20:34:38.143557+00:00"
+      },
+      {
+        "id": "01a285b6-c7d7-744f-9055-71526d9f4c74",
+        "project_id": "01a285b6-c3ea-74de-b850-3a07b8263195",
+        "issue_id": "01a285b6-c72d-773a-ba8b-930bc9cbc22c",
+        "actor_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "type": "issue.statusChanged",
+        "payload": {
+          "to": {
+            "id": "01a16286-f097-7d2f-8165-6070ac26c187",
+            "name": "Resolved"
+          },
+          "from": {
+            "id": "01a16286-f097-76c3-99ef-142009179f39",
+            "name": "New"
+          }
+        },
+        "created_at": "2026-12-17T20:34:38.158717+00:00",
+        "updated_at": "2026-12-17T20:34:38.158717+00:00"
+      },
+      {
+        "id": "01a285b6-c7fa-77e8-b3e4-6a5c7ded0935",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "type": "issue.commented",
+        "payload": {
+          "commentId": "01a285b6-c7f7-7666-9db7-5c32620b07f7",
+          "mentioned": ["01a285b6-c375-75ee-8849-7989a49aa756"]
+        },
+        "created_at": "2026-12-17T20:34:38.197237+00:00",
+        "updated_at": "2026-12-17T20:34:38.197237+00:00"
+      },
+      {
+        "id": "01a285b6-c814-77c7-8860-4bfb8562f868",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "type": "issue.commentEdited",
+        "payload": {
+          "commentId": "01a285b6-c7f7-7666-9db7-5c32620b07f7",
+          "mentioned": []
+        },
+        "created_at": "2026-12-17T20:34:38.222014+00:00",
+        "updated_at": "2026-12-17T20:34:38.222014+00:00"
+      },
+      {
+        "id": "01a285b6-c822-7250-9a49-62d5d356af45",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "actor_id": "01a285b6-c54a-7435-b2cf-0f9555431470",
+        "type": "issue.commented",
+        "payload": {
+          "commentId": "01a285b6-c81f-7465-a29c-af4bc34c7831",
+          "mentioned": []
+        },
+        "created_at": "2026-12-17T20:34:38.238992+00:00",
+        "updated_at": "2026-12-17T20:34:38.238992+00:00"
+      },
+      {
+        "id": "01a285b6-c830-71c8-bdea-93999e0f15bd",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "actor_id": "01a285b6-c54a-7435-b2cf-0f9555431470",
+        "type": "issue.commented",
+        "payload": {
+          "commentId": "01a285b6-c82f-757b-ae74-a28943a25675",
+          "mentioned": []
+        },
+        "created_at": "2026-12-17T20:34:38.254107+00:00",
+        "updated_at": "2026-12-17T20:34:38.254107+00:00"
+      },
+      {
+        "id": "01a285b6-c840-77b5-aa46-21748a5bf693",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "actor_id": "01a285b6-c54a-7435-b2cf-0f9555431470",
+        "type": "issue.commentDeleted",
+        "payload": {
+          "commentId": "01a285b6-c81f-7465-a29c-af4bc34c7831"
+        },
+        "created_at": "2026-12-17T20:34:38.268585+00:00",
+        "updated_at": "2026-12-17T20:34:38.268585+00:00"
+      },
+      {
+        "id": "01a285b6-c856-72f8-a2ae-9afc08f290ba",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "type": "issue.attachmentAdded",
+        "payload": {
+          "attachmentId": "01a285b6-c854-70e3-8366-8a38681b49be"
+        },
+        "created_at": "2026-12-17T20:34:38.287168+00:00",
+        "updated_at": "2026-12-17T20:34:38.287168+00:00"
+      },
+      {
+        "id": "01a285b6-c868-7346-95f3-e5f7361466d7",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "type": "issue.attachmentAdded",
+        "payload": {
+          "attachmentId": "01a285b6-c866-71a4-a6f7-2ec692c666d2"
+        },
+        "created_at": "2026-12-17T20:34:38.307365+00:00",
+        "updated_at": "2026-12-17T20:34:38.307365+00:00"
+      },
+      {
+        "id": "01a285b6-c877-75df-beb4-a52fb03d6853",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "type": "issue.attachmentRemoved",
+        "payload": {
+          "attachmentId": "01a285b6-c866-71a4-a6f7-2ec692c666d2"
+        },
+        "created_at": "2026-12-17T20:34:38.324229+00:00",
+        "updated_at": "2026-12-17T20:34:38.324229+00:00"
+      },
+      {
+        "id": "01a285b6-c8a0-7215-b1c9-23d5882a7875",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6ee-732a-b636-94ee5383108e",
+        "actor_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "type": "issue.duplicateChanged",
+        "payload": {
+          "to": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+          "from": null
+        },
+        "created_at": "2026-12-17T20:34:38.357622+00:00",
+        "updated_at": "2026-12-17T20:34:38.357622+00:00"
+      },
+      {
+        "id": "01a285b6-c8a5-771c-a9bc-6d51196ecddd",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6ee-732a-b636-94ee5383108e",
+        "actor_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "type": "issue.statusChanged",
+        "payload": {
+          "to": {
+            "id": "01a16286-f097-7d2f-8165-6070ac26c187",
+            "name": "Resolved"
+          },
+          "from": {
+            "id": "01a16286-f097-76c3-99ef-142009179f39",
+            "name": "New"
+          }
+        },
+        "created_at": "2026-12-17T20:34:38.357622+00:00",
+        "updated_at": "2026-12-17T20:34:38.357622+00:00"
+      },
+      {
+        "id": "01a285b6-c8b7-7360-ab50-c0b1bffeb416",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.labelsChanged",
+        "payload": {
+          "added": [
+            {
+              "id": "01a285b6-c403-7149-8a6f-96901bd86923",
+              "name": "Mobile"
+            }
+          ],
+          "removed": []
+        },
+        "created_at": "2026-12-17T20:34:38.384602+00:00",
+        "updated_at": "2026-12-17T20:34:38.384602+00:00"
+      },
+      {
+        "id": "01a285b6-c8b7-7361-8520-ca62f38720f6",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.labelsChanged",
+        "payload": {
+          "added": [
+            {
+              "id": "01a285b6-c403-7149-8a6f-96901bd86923",
+              "name": "Mobile"
+            }
+          ],
+          "removed": []
+        },
+        "created_at": "2026-12-17T20:34:38.384602+00:00",
+        "updated_at": "2026-12-17T20:34:38.384602+00:00"
+      },
+      {
+        "id": "01a285b6-c8c9-7242-b75b-f6850cd9f193",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": null,
+        "actor_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "type": "issue.deleted",
+        "payload": {
+          "key": "WEB-4",
+          "issueId": "01a285b6-c70c-718b-92aa-1c13e2506214"
+        },
+        "created_at": "2026-12-17T20:34:38.403711+00:00",
+        "updated_at": "2026-12-17T20:34:38.403711+00:00"
+      }
+    ],
+    "attachments": [
+      {
+        "id": "01a285b6-c854-70e3-8366-8a38681b49be",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "comment_id": null,
+        "uploader_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "file_name": "export.log",
+        "media_type": "text/plain",
+        "size": 35,
+        "storage_key": "08b6b222632461e21cb110baa67c452031f08049a0af580f5414d6cd90a2b4de",
+        "created_at": "2026-12-17T20:34:38.287168+00:00",
+        "updated_at": "2026-12-17T20:34:38.287168+00:00"
+      }
+    ],
+    "comments": [
+      {
+        "id": "01a285b6-c7f7-7666-9db7-5c32620b07f7",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "author_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "body": "@Ada Lovelace it comes from the PDF library, version 4.",
+        "edited_at": "2026-12-17T20:34:38.222014+00:00",
+        "created_at": "2026-12-17T20:34:38.197237+00:00",
+        "updated_at": "2026-12-17T20:34:38.222014+00:00"
+      },
+      {
+        "id": "01a285b6-c82f-757b-ae74-a28943a25675",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "author_id": "01a285b6-c54a-7435-b2cf-0f9555431470",
+        "body": "Still waiting.",
+        "edited_at": null,
+        "created_at": "2026-12-17T20:34:38.254107+00:00",
+        "updated_at": "2026-12-17T20:34:38.254107+00:00"
+      }
+    ],
+    "instance_settings": [
+      {
+        "id": 1,
+        "setup_completed_at": "2026-12-17T20:34:37.065+00:00",
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00",
+        "latest_version": null,
+        "latest_version_url": null,
+        "latest_version_checked_at": null
+      }
+    ],
+    "invitation_projects": [
+      {
+        "id": "01a285b6-c495-75ef-be52-83c37b114ac3",
+        "invitation_id": "01a285b6-c492-7175-b2f4-8a9ff8a65ef6",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "created_at": "2026-12-17T20:34:37.322231+00:00",
+        "updated_at": "2026-12-17T20:34:37.322231+00:00"
+      },
+      {
+        "id": "01a285b6-c495-75f0-8d09-9851e6557fb6",
+        "invitation_id": "01a285b6-c492-7175-b2f4-8a9ff8a65ef6",
+        "project_id": "01a285b6-c3ea-74de-b850-3a07b8263195",
+        "created_at": "2026-12-17T20:34:37.322231+00:00",
+        "updated_at": "2026-12-17T20:34:37.322231+00:00"
+      },
+      {
+        "id": "01a285b6-c51a-7379-b3fc-f629c6b93633",
+        "invitation_id": "01a285b6-c519-7591-b79e-9f40e4dc1aff",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "created_at": "2026-12-17T20:34:37.45734+00:00",
+        "updated_at": "2026-12-17T20:34:37.45734+00:00"
+      },
+      {
+        "id": "01a285b6-c59d-743b-8d48-88a9e60a2ad9",
+        "invitation_id": "01a285b6-c59b-7547-ac64-8bccbe75ec16",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "created_at": "2026-12-17T20:34:37.588777+00:00",
+        "updated_at": "2026-12-17T20:34:37.588777+00:00"
+      },
+      {
+        "id": "01a285b6-c61c-7632-a450-5abf435c5e5a",
+        "invitation_id": "01a285b6-c61a-73dd-bcde-4dbcb4260b7c",
+        "project_id": "01a285b6-c3ea-74de-b850-3a07b8263195",
+        "created_at": "2026-12-17T20:34:37.716307+00:00",
+        "updated_at": "2026-12-17T20:34:37.716307+00:00"
+      }
+    ],
+    "invitations": [
+      {
+        "id": "01a285b6-c492-7175-b2f4-8a9ff8a65ef6",
+        "email": "grace@example.com",
+        "role_id": "01a1569b-9801-747e-91c9-d058653f2a8e",
+        "token_hash": "a6c6db6040554e88aaa7d0882bae51b9c9f0be7f44deff8f9ae81a075851621f",
+        "invited_by_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "expires_at": "2026-12-24T20:34:37.332+00:00",
+        "accepted_at": "2026-12-17T20:34:37.39+00:00",
+        "created_at": "2026-12-17T20:34:37.322231+00:00",
+        "updated_at": "2026-12-17T20:34:37.336431+00:00",
+        "all_projects": false
+      },
+      {
+        "id": "01a285b6-c519-7591-b79e-9f40e4dc1aff",
+        "email": "rita@example.com",
+        "role_id": "01a1569b-9802-7f0a-b82f-656d1e2109c6",
+        "token_hash": "cc12ab4a036c878c7286a9ad66db04b0dae2ee950c9514b4db824cc61f5aea33",
+        "invited_by_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "expires_at": "2026-12-24T20:34:37.465+00:00",
+        "accepted_at": "2026-12-17T20:34:37.52+00:00",
+        "created_at": "2026-12-17T20:34:37.45734+00:00",
+        "updated_at": "2026-12-17T20:34:37.467912+00:00",
+        "all_projects": false
+      },
+      {
+        "id": "01a285b6-c59b-7547-ac64-8bccbe75ec16",
+        "email": "otto@example.com",
+        "role_id": "01a1569b-9801-747e-91c9-d058653f2a8e",
+        "token_hash": "dbaf92ac5e65a96973e3b7b6e3e8ca640c56a5a873d22dd7a873bbc2cd80e0d8",
+        "invited_by_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "expires_at": "2026-12-24T20:34:37.596+00:00",
+        "accepted_at": "2026-12-17T20:34:37.651+00:00",
+        "created_at": "2026-12-17T20:34:37.588777+00:00",
+        "updated_at": "2026-12-17T20:34:37.599097+00:00",
+        "all_projects": false
+      },
+      {
+        "id": "01a285b6-c61a-73dd-bcde-4dbcb4260b7c",
+        "email": "pending@example.com",
+        "role_id": "01a1569b-9801-747e-91c9-d058653f2a8e",
+        "token_hash": "5289c5b56c29f1ae4c8a84f4a0f266fa587db19bb098269be122ecbe565a1fa4",
+        "invited_by_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "expires_at": "2026-12-24T20:34:37.723+00:00",
+        "accepted_at": null,
+        "created_at": "2026-12-17T20:34:37.716307+00:00",
+        "updated_at": "2026-12-17T20:34:37.716307+00:00",
+        "all_projects": false
+      }
+    ],
+    "issue_categories": [
+      {
+        "id": "01a16286-f098-7082-a99d-9636cf947dea",
+        "name": "Question",
+        "color": "gray",
+        "position": 2,
+        "is_default": false,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00"
+      },
+      {
+        "id": "01a16286-f098-7e89-95b4-e2b2aa971d11",
+        "name": "Bug",
+        "color": "gray",
+        "position": 0,
+        "is_default": false,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00"
+      },
+      {
+        "id": "01a16286-f098-7eba-93de-76873ba83fec",
+        "name": "Request",
+        "color": "gray",
+        "position": 1,
+        "is_default": true,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00"
+      }
+    ],
+    "issue_followers": [
+      {
+        "id": "01a285b6-c883-70ca-96df-760a51923809",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "user_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "following": true,
+        "created_at": "2026-12-17T20:34:38.338539+00:00",
+        "updated_at": "2026-12-17T20:34:38.338539+00:00"
+      },
+      {
+        "id": "01a285b6-c8a4-77d6-accf-39f5022fc469",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "user_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "following": true,
+        "created_at": "2026-12-17T20:34:38.357622+00:00",
+        "updated_at": "2026-12-17T20:34:38.357622+00:00"
+      }
+    ],
+    "issue_labels": [
+      {
+        "id": "01a285b6-c77b-7333-bd77-8b9e84ac5f09",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "label_id": "01a285b6-c403-714a-b57f-cdb161283772",
+        "created_at": "2026-12-17T20:34:38.070713+00:00",
+        "updated_at": "2026-12-17T20:34:38.070713+00:00"
+      },
+      {
+        "id": "01a285b6-c8b4-768f-8038-9f552bb79bee",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "label_id": "01a285b6-c403-7149-8a6f-96901bd86923",
+        "created_at": "2026-12-17T20:34:38.384602+00:00",
+        "updated_at": "2026-12-17T20:34:38.384602+00:00"
+      },
+      {
+        "id": "01a285b6-c8b4-7690-8e04-64815d5c78b3",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "label_id": "01a285b6-c403-7149-8a6f-96901bd86923",
+        "created_at": "2026-12-17T20:34:38.384602+00:00",
+        "updated_at": "2026-12-17T20:34:38.384602+00:00"
+      }
+    ],
+    "issue_words": [
+      {
+        "id": "01a285b6-c6a9-77c5-9faa-8956474028b7",
+        "word": "click",
+        "created_at": "2026-12-17T20:34:37.836316+00:00",
+        "updated_at": "2026-12-17T20:34:37.836316+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6a9-77c6-a691-b6f0fd5a14f1",
+        "word": "crash",
+        "created_at": "2026-12-17T20:34:37.836316+00:00",
+        "updated_at": "2026-12-17T20:34:37.836316+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6a9-77c7-92d4-540cf0b7f0ce",
+        "word": "crashes",
+        "created_at": "2026-12-17T20:34:37.836316+00:00",
+        "updated_at": "2026-12-17T20:34:37.836316+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6a9-77c8-a080-4c009b2d377e",
+        "word": "export",
+        "created_at": "2026-12-17T20:34:37.836316+00:00",
+        "updated_at": "2026-12-17T20:34:37.836316+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6a9-77c9-8fd3-2edad568ba52",
+        "word": "exporting",
+        "created_at": "2026-12-17T20:34:37.836316+00:00",
+        "updated_at": "2026-12-17T20:34:37.836316+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6a9-77ca-ab93-49c720f2c983",
+        "word": "invoices",
+        "created_at": "2026-12-17T20:34:37.836316+00:00",
+        "updated_at": "2026-12-17T20:34:37.836316+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6a9-77cb-84d5-0ed3ccc5a66e",
+        "word": "open",
+        "created_at": "2026-12-17T20:34:37.836316+00:00",
+        "updated_at": "2026-12-17T20:34:37.836316+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6a9-77cc-b843-6c809b9f8a47",
+        "word": "steps",
+        "created_at": "2026-12-17T20:34:37.836316+00:00",
+        "updated_at": "2026-12-17T20:34:37.836316+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6a9-77cd-84b2-dcc396b5b0c6",
+        "word": "when",
+        "created_at": "2026-12-17T20:34:37.836316+00:00",
+        "updated_at": "2026-12-17T20:34:37.836316+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6cd-7085-a707-603bed593623",
+        "word": "again",
+        "created_at": "2026-12-17T20:34:37.880117+00:00",
+        "updated_at": "2026-12-17T20:34:37.880117+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6cd-7086-8f8d-e7a75c31c4b2",
+        "word": "cannot",
+        "created_at": "2026-12-17T20:34:37.880117+00:00",
+        "updated_at": "2026-12-17T20:34:37.880117+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6cd-7087-9e45-65decf97b6b7",
+        "word": "find",
+        "created_at": "2026-12-17T20:34:37.880117+00:00",
+        "updated_at": "2026-12-17T20:34:37.880117+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6cd-7088-9629-a64488c67b12",
+        "word": "invoice",
+        "created_at": "2026-12-17T20:34:37.880117+00:00",
+        "updated_at": "2026-12-17T20:34:37.880117+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6cd-7089-970c-23ec7d5e06bb",
+        "word": "mailbox",
+        "created_at": "2026-12-17T20:34:37.880117+00:00",
+        "updated_at": "2026-12-17T20:34:37.880117+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6cd-708a-b158-c023ce0b0e90",
+        "word": "please",
+        "created_at": "2026-12-17T20:34:37.880117+00:00",
+        "updated_at": "2026-12-17T20:34:37.880117+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c6cd-708b-824e-39ad2034e631",
+        "word": "send",
+        "created_at": "2026-12-17T20:34:37.880117+00:00",
+        "updated_at": "2026-12-17T20:34:37.880117+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c710-733a-b298-fec1ff3170b9",
+        "word": "home",
+        "created_at": "2026-12-17T20:34:37.9525+00:00",
+        "updated_at": "2026-12-17T20:34:37.9525+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c710-733b-8b3a-8ed5e039f6dc",
+        "word": "page",
+        "created_at": "2026-12-17T20:34:37.9525+00:00",
+        "updated_at": "2026-12-17T20:34:37.9525+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c710-733c-993b-d0a77e849fcb",
+        "word": "typo",
+        "created_at": "2026-12-17T20:34:37.9525+00:00",
+        "updated_at": "2026-12-17T20:34:37.9525+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      },
+      {
+        "id": "01a285b6-c731-7497-a297-6a03fefc4cb6",
+        "word": "limit",
+        "created_at": "2026-12-17T20:34:37.983922+00:00",
+        "updated_at": "2026-12-17T20:34:37.983922+00:00",
+        "project_id": "01a285b6-c3ea-74de-b850-3a07b8263195"
+      },
+      {
+        "id": "01a285b6-c731-7498-8ae3-0a804fc34ac0",
+        "word": "rate",
+        "created_at": "2026-12-17T20:34:37.983922+00:00",
+        "updated_at": "2026-12-17T20:34:37.983922+00:00",
+        "project_id": "01a285b6-c3ea-74de-b850-3a07b8263195"
+      },
+      {
+        "id": "01a285b6-c754-74f2-b6d4-491b634a89ac",
+        "word": "migrate",
+        "created_at": "2026-12-17T20:34:38.020422+00:00",
+        "updated_at": "2026-12-17T20:34:38.020422+00:00",
+        "project_id": "01a285b6-c3f6-75e2-90a3-d0550622e999"
+      },
+      {
+        "id": "01a285b6-c754-74f3-93f3-30929409e443",
+        "word": "pages",
+        "created_at": "2026-12-17T20:34:38.020422+00:00",
+        "updated_at": "2026-12-17T20:34:38.020422+00:00",
+        "project_id": "01a285b6-c3f6-75e2-90a3-d0550622e999"
+      },
+      {
+        "id": "01a285b6-c79f-7200-ae22-84f5ea4bacac",
+        "word": "firefox",
+        "created_at": "2026-12-17T20:34:38.106909+00:00",
+        "updated_at": "2026-12-17T20:34:38.106909+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c"
+      }
+    ],
+    "issues": [
+      {
+        "id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "number": 1,
+        "category_id": "01a16286-f098-7eba-93de-76873ba83fec",
+        "title": "Crash when exporting the invoices",
+        "description": "**Steps**\n\n1. Open the invoices\n2. Click *Export*\n\nIt crashes in Firefox.",
+        "status_id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+        "priority_id": "01a16286-f097-741e-8499-8d3adbd5c2d6",
+        "assignee_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "reporter_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "closed_at": null,
+        "created_at": "2026-12-17T20:34:37.836316+00:00",
+        "updated_at": "2026-12-17T20:34:38.384602+00:00",
+        "properties": {
+          "01a285b6-c418-77e9-a5f5-ddf91ee51f60": "01a285b6-c419-754f-983c-270468bec723",
+          "01a285b6-c424-7313-a2f1-ca07c3e38978": [
+            "01a285b6-c425-709c-9270-a2d10e6f9be5",
+            "01a285b6-c425-709d-baeb-44e87434f433"
+          ],
+          "01a285b6-c430-7649-8ef8-03d623816e45": "1.2.1",
+          "01a285b6-c43a-74cb-9c0f-0d1bf0bf56fa": 3.5,
+          "01a285b6-c444-71fa-a6c5-dacdb0d078c3": "2026-11-02",
+          "01a285b6-c44d-75ab-a21a-07ec70605eb2": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+          "01a285b6-c455-76b8-82aa-87d384328aca": true,
+          "01a285b6-c9ce-7347-9760-3bc63f1edc35": 135
+        },
+        "duplicate_of_id": null
+      },
+      {
+        "id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "number": 2,
+        "category_id": "01a16286-f098-7e89-95b4-e2b2aa971d11",
+        "title": "Please send my invoice again",
+        "description": "I cannot find it in my mailbox.",
+        "status_id": "01a16286-f097-76c3-99ef-142009179f39",
+        "priority_id": "01a16286-f097-7031-b0a5-653999e6a1e3",
+        "assignee_id": "01a285b6-c5cd-777f-bab9-fa88296b2960",
+        "reporter_id": "01a285b6-c54a-7435-b2cf-0f9555431470",
+        "closed_at": null,
+        "created_at": "2026-12-17T20:34:37.880117+00:00",
+        "updated_at": "2026-12-17T20:34:38.384602+00:00",
+        "properties": {
+          "01a285b6-c9ce-7347-9760-3bc63f1edc35": 30
+        },
+        "duplicate_of_id": null
+      },
+      {
+        "id": "01a285b6-c6ee-732a-b636-94ee5383108e",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "number": 3,
+        "category_id": "01a16286-f098-7eba-93de-76873ba83fec",
+        "title": "Export of invoices crashes",
+        "description": "",
+        "status_id": "01a16286-f097-7d2f-8165-6070ac26c187",
+        "priority_id": "01a16286-f097-741e-8499-8d3adbd5c2d6",
+        "assignee_id": null,
+        "reporter_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "closed_at": "2026-12-17T20:34:38.367+00:00",
+        "created_at": "2026-12-17T20:34:37.922605+00:00",
+        "updated_at": "2026-12-17T20:34:38.357622+00:00",
+        "properties": {},
+        "duplicate_of_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402"
+      },
+      {
+        "id": "01a285b6-c72d-773a-ba8b-930bc9cbc22c",
+        "project_id": "01a285b6-c3ea-74de-b850-3a07b8263195",
+        "number": 1,
+        "category_id": "01a16286-f098-7eba-93de-76873ba83fec",
+        "title": "Rate limit too low",
+        "description": "",
+        "status_id": "01a16286-f097-7d2f-8165-6070ac26c187",
+        "priority_id": "01a16286-f097-741e-8499-8d3adbd5c2d6",
+        "assignee_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "reporter_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "closed_at": "2026-12-17T20:34:38.166+00:00",
+        "created_at": "2026-12-17T20:34:37.983922+00:00",
+        "updated_at": "2026-12-17T20:34:38.158717+00:00",
+        "properties": {},
+        "duplicate_of_id": null
+      },
+      {
+        "id": "01a285b6-c750-740d-be48-12ca1c15e257",
+        "project_id": "01a285b6-c3f6-75e2-90a3-d0550622e999",
+        "number": 1,
+        "category_id": "01a16286-f098-7eba-93de-76873ba83fec",
+        "title": "Migrate the old pages",
+        "description": "",
+        "status_id": "01a16286-f097-76c3-99ef-142009179f39",
+        "priority_id": "01a16286-f097-741e-8499-8d3adbd5c2d6",
+        "assignee_id": null,
+        "reporter_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "closed_at": null,
+        "created_at": "2026-12-17T20:34:38.020422+00:00",
+        "updated_at": "2026-12-17T20:34:38.020422+00:00",
+        "properties": {},
+        "duplicate_of_id": null
+      }
+    ],
+    "jobs": [
+      {
+        "id": "01a285b6-c2bf-728f-bda2-9366015e8a79",
+        "type": "files.sweep",
+        "payload": {},
+        "run_at": "2026-12-17T21:34:36.87478+00:00",
+        "attempts": 0,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": null,
+        "unique_key": "files.sweep",
+        "created_at": "2026-12-17T20:34:36.858291+00:00",
+        "updated_at": "2026-12-17T20:34:36.87478+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-c2c3-775c-8761-849ad3df2973",
+        "type": "plugins.packages.sweep",
+        "payload": {},
+        "run_at": "2026-12-17T21:34:36.899646+00:00",
+        "attempts": 0,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": null,
+        "unique_key": "plugins.packages.sweep",
+        "created_at": "2026-12-17T20:34:36.862273+00:00",
+        "updated_at": "2026-12-17T20:34:36.899646+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-c2c4-7266-819d-836dac7d5823",
+        "type": "notifications.prune",
+        "payload": {},
+        "run_at": "2026-12-18T20:34:36.914007+00:00",
+        "attempts": 0,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": null,
+        "unique_key": "notifications.prune",
+        "created_at": "2026-12-17T20:34:36.863426+00:00",
+        "updated_at": "2026-12-17T20:34:36.914007+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-c2c5-72b2-bafb-bdc6033ad86c",
+        "type": "search.rebuildWords",
+        "payload": {},
+        "run_at": "2026-12-18T20:34:36.928919+00:00",
+        "attempts": 0,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": null,
+        "unique_key": "search.rebuildWords",
+        "created_at": "2026-12-17T20:34:36.864459+00:00",
+        "updated_at": "2026-12-17T20:34:36.928919+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-c2c6-752b-9cbb-bb007036ccf7",
+        "type": "updates.check",
+        "payload": {},
+        "run_at": "2026-12-18T20:34:36.944266+00:00",
+        "attempts": 0,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": null,
+        "unique_key": "updates.check",
+        "created_at": "2026-12-17T20:34:36.865518+00:00",
+        "updated_at": "2026-12-17T20:34:36.944266+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-c2c7-727e-8e0d-0b8c9f829126",
+        "type": "rateLimits.prune",
+        "payload": {},
+        "run_at": "2026-12-17T21:34:36.960217+00:00",
+        "attempts": 0,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": null,
+        "unique_key": "rateLimits.prune",
+        "created_at": "2026-12-17T20:34:36.866466+00:00",
+        "updated_at": "2026-12-17T20:34:36.960217+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-c2c8-73dc-b23c-e742df4e0b00",
+        "type": "plugin.onceKeys.sweep",
+        "payload": {},
+        "run_at": "2026-12-18T20:34:36.976138+00:00",
+        "attempts": 0,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": null,
+        "unique_key": "plugin.onceKeys.sweep",
+        "created_at": "2026-12-17T20:34:36.867394+00:00",
+        "updated_at": "2026-12-17T20:34:36.976138+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-c2c9-7778-84df-e118e72602e1",
+        "type": "plugin.jobs.schedule",
+        "payload": {},
+        "run_at": "2026-12-17T21:34:36.992003+00:00",
+        "attempts": 0,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": null,
+        "unique_key": "plugin.jobs.schedule",
+        "created_at": "2026-12-17T20:34:36.868333+00:00",
+        "updated_at": "2026-12-17T20:34:36.992003+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-c8d6-7220-9052-a593d454c701",
+        "type": "webhook.deliver",
+        "payload": {
+          "deliveryId": "01a285b6-c8d5-7292-99a3-8ae76bad93f4"
+        },
+        "run_at": "2026-12-17T20:35:13.988924+00:00",
+        "attempts": 1,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": "The webhook 01a285b6-c634-7024-87e0-9eca50a2c0ec was not delivered: NETWORK_ERROR",
+        "unique_key": null,
+        "created_at": "2026-12-17T20:34:38.41969+00:00",
+        "updated_at": "2026-12-17T20:34:38.892924+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-cb47-7619-a49e-6e5fa817fa47",
+        "type": "webhook.deliver",
+        "payload": {
+          "deliveryId": "01a285b6-cb45-7688-a6e8-39da28672537"
+        },
+        "run_at": "2026-12-17T20:35:14.797145+00:00",
+        "attempts": 1,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": "The webhook 01a285b6-c634-7024-87e0-9eca50a2c0ec was not delivered: NETWORK_ERROR",
+        "unique_key": null,
+        "created_at": "2026-12-17T20:34:39.034917+00:00",
+        "updated_at": "2026-12-17T20:34:40.911145+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-cb70-7422-b441-5dfa6670a069",
+        "type": "webhook.deliver",
+        "payload": {
+          "deliveryId": "01a285b6-cb6f-7309-805a-1f4784000a23"
+        },
+        "run_at": "2026-12-17T20:35:10.262905+00:00",
+        "attempts": 1,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": "The webhook 01a285b6-c634-7024-87e0-9eca50a2c0ec was not delivered: NETWORK_ERROR",
+        "unique_key": null,
+        "created_at": "2026-12-17T20:34:39.082605+00:00",
+        "updated_at": "2026-12-17T20:34:40.925905+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-cb8a-7030-9f73-206cfa271434",
+        "type": "webhook.deliver",
+        "payload": {
+          "deliveryId": "01a285b6-cb89-74e0-8e16-77a625aa69ed"
+        },
+        "run_at": "2026-12-17T20:35:06.462986+00:00",
+        "attempts": 1,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": "The webhook 01a285b6-c634-7024-87e0-9eca50a2c0ec was not delivered: NETWORK_ERROR",
+        "unique_key": null,
+        "created_at": "2026-12-17T20:34:39.108176+00:00",
+        "updated_at": "2026-12-17T20:34:40.940986+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-cbd6-7798-a564-cfbd93291438",
+        "type": "webhook.deliver",
+        "payload": {
+          "deliveryId": "01a285b6-cbd5-7526-a9cf-88ffaaa2e9d8"
+        },
+        "run_at": "2026-12-17T20:35:07.952091+00:00",
+        "attempts": 1,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": "The webhook 01a285b6-c634-7024-87e0-9eca50a2c0ec was not delivered: NETWORK_ERROR",
+        "unique_key": null,
+        "created_at": "2026-12-17T20:34:39.184854+00:00",
+        "updated_at": "2026-12-17T20:34:40.941091+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-cc49-7365-a6d3-3769e4c41a3c",
+        "type": "webhook.deliver",
+        "payload": {
+          "deliveryId": "01a285b6-cc48-76a9-850e-3628473ab70a"
+        },
+        "run_at": "2026-12-17T20:35:10.068581+00:00",
+        "attempts": 1,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": "The webhook 01a285b6-c634-7024-87e0-9eca50a2c0ec was not delivered: NETWORK_ERROR",
+        "unique_key": null,
+        "created_at": "2026-12-17T20:34:39.297908+00:00",
+        "updated_at": "2026-12-17T20:34:40.956581+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-cca4-7783-a305-84915e7630c9",
+        "type": "webhook.deliver",
+        "payload": {
+          "deliveryId": "01a285b6-cca2-77ef-9aee-45b683258256"
+        },
+        "run_at": "2026-12-17T20:35:11.544619+00:00",
+        "attempts": 1,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": "The webhook 01a285b6-c634-7024-87e0-9eca50a2c0ec was not delivered: NETWORK_ERROR",
+        "unique_key": null,
+        "created_at": "2026-12-17T20:34:39.390468+00:00",
+        "updated_at": "2026-12-17T20:34:40.956619+00:00",
+        "priority": 0
+      },
+      {
+        "id": "01a285b6-ccff-73cf-877d-77b7684a5dc2",
+        "type": "webhook.deliver",
+        "payload": {
+          "deliveryId": "01a285b6-ccfe-7658-9ad4-f119d0e83298"
+        },
+        "run_at": "2026-12-17T20:35:15.351207+00:00",
+        "attempts": 1,
+        "max_attempts": 5,
+        "status": "pending",
+        "last_error": "The webhook 01a285b6-c634-7024-87e0-9eca50a2c0ec was not delivered: NETWORK_ERROR",
+        "unique_key": null,
+        "created_at": "2026-12-17T20:34:39.483081+00:00",
+        "updated_at": "2026-12-17T20:34:40.972207+00:00",
+        "priority": 0
+      }
+    ],
+    "labels": [
+      {
+        "id": "01a285b6-c403-7149-8a6f-96901bd86923",
+        "name": "Mobile",
+        "color": "blue",
+        "created_at": "2026-12-17T20:34:37.181758+00:00",
+        "updated_at": "2026-12-17T20:34:37.181758+00:00"
+      },
+      {
+        "id": "01a285b6-c403-714a-b57f-cdb161283772",
+        "name": "Billing",
+        "color": "green",
+        "created_at": "2026-12-17T20:34:37.181758+00:00",
+        "updated_at": "2026-12-17T20:34:37.181758+00:00"
+      },
+      {
+        "id": "01a285b6-c403-714b-af40-5f0a104e8d17",
+        "name": "Security",
+        "color": "pink",
+        "created_at": "2026-12-17T20:34:37.181758+00:00",
+        "updated_at": "2026-12-17T20:34:37.181758+00:00"
+      }
+    ],
+    "mail_settings": [],
+    "notifications": [
+      {
+        "id": "01a285b6-cb31-7432-ab82-a3d54ce3c4b4",
+        "user_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "activity_id": "01a285b6-c6ab-7578-b7cb-b11fa6d86e49",
+        "reason": "assigned",
+        "read_at": "2026-12-17T20:34:39.210989+00:00",
+        "created_at": "2026-12-17T20:34:39.020546+00:00",
+        "updated_at": "2026-12-17T20:34:39.210989+00:00"
+      },
+      {
+        "id": "01a285b6-cb31-7433-b955-656807584fae",
+        "user_id": "01a285b6-c5cd-777f-bab9-fa88296b2960",
+        "activity_id": "01a285b6-c6ab-7578-b7cb-b11fa6d86e49",
+        "reason": "newIssue",
+        "read_at": null,
+        "created_at": "2026-12-17T20:34:39.020546+00:00",
+        "updated_at": "2026-12-17T20:34:39.020546+00:00"
+      },
+      {
+        "id": "01a285b6-cb52-7446-bb28-97707c92912a",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "activity_id": "01a285b6-c6ce-7423-a60d-33f467d46ee0",
+        "reason": "newIssue",
+        "read_at": null,
+        "created_at": "2026-12-17T20:34:39.054924+00:00",
+        "updated_at": "2026-12-17T20:34:39.054924+00:00"
+      },
+      {
+        "id": "01a285b6-cb52-7447-bd1d-432987229a70",
+        "user_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "activity_id": "01a285b6-c6ce-7423-a60d-33f467d46ee0",
+        "reason": "newIssue",
+        "read_at": "2026-12-17T20:34:39.210989+00:00",
+        "created_at": "2026-12-17T20:34:39.054924+00:00",
+        "updated_at": "2026-12-17T20:34:39.210989+00:00"
+      },
+      {
+        "id": "01a285b6-cb52-7448-889c-7e2044a0a6eb",
+        "user_id": "01a285b6-c5cd-777f-bab9-fa88296b2960",
+        "activity_id": "01a285b6-c6ce-7423-a60d-33f467d46ee0",
+        "reason": "newIssue",
+        "read_at": null,
+        "created_at": "2026-12-17T20:34:39.054924+00:00",
+        "updated_at": "2026-12-17T20:34:39.054924+00:00"
+      },
+      {
+        "id": "01a285b6-cb7c-7789-9495-30fcc3768049",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "activity_id": "01a285b6-c6f4-7250-8561-e978aa56632b",
+        "reason": "newIssue",
+        "read_at": null,
+        "created_at": "2026-12-17T20:34:39.097097+00:00",
+        "updated_at": "2026-12-17T20:34:39.097097+00:00"
+      },
+      {
+        "id": "01a285b6-cb7c-778a-8424-518673738f94",
+        "user_id": "01a285b6-c5cd-777f-bab9-fa88296b2960",
+        "activity_id": "01a285b6-c6f4-7250-8561-e978aa56632b",
+        "reason": "newIssue",
+        "read_at": null,
+        "created_at": "2026-12-17T20:34:39.097097+00:00",
+        "updated_at": "2026-12-17T20:34:39.097097+00:00"
+      },
+      {
+        "id": "01a285b6-cba4-71d6-8bcd-186d6af571f5",
+        "user_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "activity_id": "01a285b6-c732-703d-bb54-e40a87d50084",
+        "reason": "assigned",
+        "read_at": "2026-12-17T20:34:39.210989+00:00",
+        "created_at": "2026-12-17T20:34:39.13736+00:00",
+        "updated_at": "2026-12-17T20:34:39.210989+00:00"
+      },
+      {
+        "id": "01a285b6-cc07-7717-bc48-e27b120f3d62",
+        "user_id": "01a285b6-c54a-7435-b2cf-0f9555431470",
+        "activity_id": "01a285b6-c7c4-7791-a5dd-1933ef7c86f6",
+        "reason": "participating",
+        "read_at": null,
+        "created_at": "2026-12-17T20:34:39.235912+00:00",
+        "updated_at": "2026-12-17T20:34:39.235912+00:00"
+      },
+      {
+        "id": "01a285b6-cc16-711b-8f74-7edeef28bd53",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "activity_id": "01a285b6-c7d7-744f-9055-71526d9f4c74",
+        "reason": "participating",
+        "read_at": null,
+        "created_at": "2026-12-17T20:34:39.250931+00:00",
+        "updated_at": "2026-12-17T20:34:39.250931+00:00"
+      },
+      {
+        "id": "01a285b6-cc36-755a-8b0d-7efbee3ce6a5",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "activity_id": "01a285b6-c7fa-77e8-b3e4-6a5c7ded0935",
+        "reason": "mentioned",
+        "read_at": null,
+        "created_at": "2026-12-17T20:34:39.282419+00:00",
+        "updated_at": "2026-12-17T20:34:39.282419+00:00"
+      },
+      {
+        "id": "01a285b6-cc74-7457-9757-11fd4be86745",
+        "user_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "activity_id": "01a285b6-c822-7250-9a49-62d5d356af45",
+        "reason": "following",
+        "read_at": null,
+        "created_at": "2026-12-17T20:34:39.344379+00:00",
+        "updated_at": "2026-12-17T20:34:39.344379+00:00"
+      },
+      {
+        "id": "01a285b6-cc94-7599-bb53-73f7571514f7",
+        "user_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "activity_id": "01a285b6-c830-71c8-bdea-93999e0f15bd",
+        "reason": "following",
+        "read_at": null,
+        "created_at": "2026-12-17T20:34:39.375405+00:00",
+        "updated_at": "2026-12-17T20:34:39.375405+00:00"
+      }
+    ],
+    "plugin_http_calls": [],
+    "plugin_once_keys": [],
+    "plugin_project_settings": [
+      {
+        "id": "01a285b6-ca96-70cd-ada0-78e653a50859",
+        "plugin_id": "01a285b6-c990-764d-b122-ae14051e2602",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "settings": {
+          "budgetDays": 20
+        },
+        "refused": false,
+        "created_at": "2026-12-17T20:34:38.870192+00:00",
+        "updated_at": "2026-12-17T20:34:38.870192+00:00"
+      }
+    ],
+    "plugin_projects": [
+      {
+        "id": "01a285b6-c9d1-7100-a8d6-e38a8b40fbd8",
+        "plugin_id": "01a285b6-c990-764d-b122-ae14051e2602",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "created_at": "2026-12-17T20:34:38.648976+00:00",
+        "updated_at": "2026-12-17T20:34:38.648976+00:00"
+      }
+    ],
+    "plugin_record_slots": [
+      {
+        "id": "01a285b6-c99c-75b6-8dca-e0825d3f186d",
+        "plugin_slug": "time-tracking",
+        "entity": "timeEntry",
+        "field": "spentOn",
+        "slot": "date1",
+        "declared": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "filled_at": "2026-12-17T20:34:38.432314+00:00",
+        "created_at": "2026-12-17T20:34:38.432314+00:00",
+        "updated_at": "2026-12-17T20:34:38.432314+00:00"
+      }
+    ],
+    "plugin_records": [
+      {
+        "id": "01a285b6-caec-73ef-9462-f686dc71e9a0",
+        "plugin_slug": "time-tracking",
+        "entity": "timeEntry",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "created_by_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "data": {
+          "note": "Found the PDF library",
+          "minutes": 90,
+          "spentOn": "2026-10-28"
+        },
+        "created_at": "2026-12-17T20:34:38.944065+00:00",
+        "updated_at": "2026-12-17T20:34:38.944065+00:00",
+        "date_1": "2026-10-28T00:00:00+00:00",
+        "date_2": null,
+        "date_3": null,
+        "number_1": null,
+        "number_2": null,
+        "number_3": null,
+        "text_1": null,
+        "text_2": null,
+        "text_3": null,
+        "ref_1": null,
+        "ref_2": null,
+        "person_id": null
+      },
+      {
+        "id": "01a285b6-cb4c-747f-9c12-cc359fbece8a",
+        "plugin_slug": "time-tracking",
+        "entity": "timeEntry",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+        "created_by_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "data": {
+          "minutes": 45,
+          "spentOn": "2026-10-29"
+        },
+        "created_at": "2026-12-17T20:34:39.042443+00:00",
+        "updated_at": "2026-12-17T20:34:39.042443+00:00",
+        "date_1": "2026-10-29T00:00:00+00:00",
+        "date_2": null,
+        "date_3": null,
+        "number_1": null,
+        "number_2": null,
+        "number_3": null,
+        "text_1": null,
+        "text_2": null,
+        "text_3": null,
+        "ref_1": null,
+        "ref_2": null,
+        "person_id": null
+      },
+      {
+        "id": "01a285b6-cbb0-7424-a1f1-84e910d15af0",
+        "plugin_slug": "time-tracking",
+        "entity": "timeEntry",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "issue_id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+        "created_by_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "data": {
+          "minutes": 30,
+          "spentOn": "2026-10-29"
+        },
+        "created_at": "2026-12-17T20:34:39.145968+00:00",
+        "updated_at": "2026-12-17T20:34:39.145968+00:00",
+        "date_1": "2026-10-29T00:00:00+00:00",
+        "date_2": null,
+        "date_3": null,
+        "number_1": null,
+        "number_2": null,
+        "number_3": null,
+        "text_1": null,
+        "text_2": null,
+        "text_3": null,
+        "ref_1": null,
+        "ref_2": null,
+        "person_id": null
+      }
+    ],
+    "plugins": [
+      {
+        "id": "01a285b6-c990-764d-b122-ae14051e2602",
+        "slug": "time-tracking",
+        "version": "0.1.0",
+        "state": "enabled",
+        "manifest": {
+          "id": "time-tracking",
+          "name": "plugin.name",
+          "description": "plugin.description",
+          "logo": "logo.png",
+          "apiVersion": "^1.0",
+          "needs": ["issue.read"],
+          "permissions": {
+            "entries.log": {
+              "scope": "project",
+              "label": "permissions.log"
+            }
+          },
+          "settings": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "hoursPerDay": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 24,
+                "default": 8
+              },
+              "summaryUrl": {
+                "type": "string",
+                "format": "uri",
+                "writeOnly": true
+              },
+              "summaryLanguage": {
+                "type": "string",
+                "enum": ["en", "fr"],
+                "default": "en"
+              }
+            }
+          },
+          "projectSettings": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "budgetDays": {
+                "type": "number",
+                "maximum": 100000,
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "entities": {
+            "timeEntry": {
+              "attachedTo": "issue",
+              "fields": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "minutes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1440
+                  },
+                  "spentOn": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": ["minutes", "spentOn"]
+              },
+              "indexes": ["spentOn"],
+              "limits": {}
+            }
+          },
+          "properties": {
+            "timeSpent": {
+              "name": "properties.timeSpent",
+              "type": "number",
+              "display": "duration",
+              "writtenBy": "plugin"
+            }
+          },
+          "messages": {
+            "en": {
+              "plugin": {
+                "name": "Time tracking",
+                "description": "Log the time spent on each issue, and see where it went."
+              },
+              "permissions": {
+                "log": "Log time"
+              },
+              "properties": {
+                "timeSpent": "Time spent"
+              },
+              "pages": {
+                "report": {
+                  "title": "Time",
+                  "nav": "Time",
+                  "description": "The time logged in the projects you see, in days of {hours} hours, against each project’s budget.",
+                  "project": "Project",
+                  "allProjects": "All projects",
+                  "caption": "Time by project",
+                  "empty": "No time logged yet.",
+                  "columns": {
+                    "project": "Project",
+                    "spent": "Spent",
+                    "budget": "Budget",
+                    "closed": "Closed issues",
+                    "open": "Other issues",
+                    "status": "Budget"
+                  },
+                  "days": "{days} d",
+                  "chart": "Days spent by project, against each budget",
+                  "logTime": "Log time",
+                  "overBudget": "Over budget",
+                  "withinBudget": "Within budget",
+                  "noBudget": "No budget"
+                }
+              },
+              "dialogs": {
+                "logTime": {
+                  "title": "Log time",
+                  "noIssue": "No issue chosen yet.",
+                  "choose": "Choose an issue",
+                  "change": "Another issue"
+                }
+              },
+              "panels": {
+                "issueTime": {
+                  "title": "Time spent",
+                  "total": "Total",
+                  "caption": "Time logged on this issue",
+                  "empty": "No time logged on this issue yet.",
+                  "columns": {
+                    "who": "Who",
+                    "day": "Day",
+                    "time": "Time",
+                    "note": "Note"
+                  },
+                  "time": "Time spent",
+                  "day": "Day",
+                  "note": "Note",
+                  "log": "Log time",
+                  "logged": "Time logged."
+                }
+              },
+              "errors": {
+                "forbidden": "You may not log time on this issue.",
+                "invalid": "Check the time and the day.",
+                "failed": "This could not be done. Try again."
+              },
+              "settings": {
+                "hoursPerDay": {
+                  "label": "Hours in a working day",
+                  "help": "The time logged counts in days of this many hours, as projects’ budgets do."
+                },
+                "summaryUrl": {
+                  "label": "Weekly summary, to a chat",
+                  "help": "The address of an incoming webhook (Slack, Mattermost, Rocket.Chat): each week, the time of the week by project. Kept secret."
+                },
+                "summaryLanguage": {
+                  "label": "Language of the summary",
+                  "options": {
+                    "en": "English",
+                    "fr": "French"
+                  }
+                }
+              },
+              "jobs": {
+                "weeklySummary": "Sends the time of the week to a chat"
+              },
+              "summary": {
+                "title": "Time logged from {from} to {to}:",
+                "line": "• {project}: {week} h this week, {spent} d in all",
+                "lineBudget": "• {project}: {week} h this week, {spent} d of {budget} d",
+                "lineOver": "• {project}: {week} h this week, {spent} d of {budget} d, over budget"
+              },
+              "projectSettings": {
+                "budgetDays": {
+                  "label": "Budget, in days",
+                  "help": "The working days this project may take, all issues together. No time is refused."
+                }
+              }
+            },
+            "fr": {
+              "plugin": {
+                "name": "Suivi du temps",
+                "description": "Saisissez le temps passé sur chaque ticket, et voyez où il est allé."
+              },
+              "permissions": {
+                "log": "Saisir du temps"
+              },
+              "properties": {
+                "timeSpent": "Temps passé"
+              },
+              "pages": {
+                "report": {
+                  "title": "Temps",
+                  "nav": "Temps",
+                  "description": "Le temps saisi dans les projets que vous voyez, en journées de {hours} heures, face au budget de chaque projet.",
+                  "project": "Projet",
+                  "allProjects": "Tous les projets",
+                  "caption": "Temps par projet",
+                  "empty": "Aucun temps saisi pour l’instant.",
+                  "columns": {
+                    "project": "Projet",
+                    "spent": "Passé",
+                    "budget": "Budget",
+                    "closed": "Tickets fermés",
+                    "open": "Autres tickets",
+                    "status": "Budget"
+                  },
+                  "days": "{days} j",
+                  "chart": "Jours passés par projet, face à chaque budget",
+                  "logTime": "Saisir du temps",
+                  "overBudget": "Budget dépassé",
+                  "withinBudget": "Dans le budget",
+                  "noBudget": "Pas de budget"
+                }
+              },
+              "dialogs": {
+                "logTime": {
+                  "title": "Saisir du temps",
+                  "noIssue": "Aucun ticket choisi pour l’instant.",
+                  "choose": "Choisir un ticket",
+                  "change": "Un autre ticket"
+                }
+              },
+              "panels": {
+                "issueTime": {
+                  "title": "Temps passé",
+                  "total": "Total",
+                  "caption": "Temps saisi sur ce ticket",
+                  "empty": "Aucun temps saisi sur ce ticket pour l’instant.",
+                  "columns": {
+                    "who": "Qui",
+                    "day": "Jour",
+                    "time": "Temps",
+                    "note": "Note"
+                  },
+                  "time": "Temps passé",
+                  "day": "Jour",
+                  "note": "Note",
+                  "log": "Saisir du temps",
+                  "logged": "Temps saisi."
+                }
+              },
+              "errors": {
+                "forbidden": "Vous ne pouvez pas saisir de temps sur ce ticket.",
+                "invalid": "Vérifiez le temps et le jour.",
+                "failed": "Cela n’a pas pu se faire. Réessayez."
+              },
+              "settings": {
+                "hoursPerDay": {
+                  "label": "Heures dans une journée de travail",
+                  "help": "Le temps saisi se compte en journées de ce nombre d’heures, comme les budgets des projets."
+                },
+                "summaryUrl": {
+                  "label": "Résumé de la semaine, vers un chat",
+                  "help": "L’adresse d’un webhook entrant (Slack, Mattermost, Rocket.Chat) : chaque semaine, le temps de la semaine par projet. Gardée secrète."
+                },
+                "summaryLanguage": {
+                  "label": "Langue du résumé",
+                  "options": {
+                    "en": "Anglais",
+                    "fr": "Français"
+                  }
+                }
+              },
+              "jobs": {
+                "weeklySummary": "Envoie le temps de la semaine à un chat"
+              },
+              "summary": {
+                "title": "Temps saisi du {from} au {to} :",
+                "line": "• {project} : {week} h cette semaine, {spent} j en tout",
+                "lineBudget": "• {project} : {week} h cette semaine, {spent} j sur {budget} j",
+                "lineOver": "• {project} : {week} h cette semaine, {spent} j sur {budget} j, budget dépassé"
+              },
+              "projectSettings": {
+                "budgetDays": {
+                  "label": "Budget, en jours",
+                  "help": "Les journées de travail que ce projet peut prendre, tous tickets confondus. Aucun temps n’est refusé."
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "name": "timeEntry.list",
+              "access": {
+                "issue": "issueId"
+              },
+              "input": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "issueId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": ["issueId"]
+              }
+            },
+            {
+              "name": "timeEntry.log",
+              "access": {
+                "issue": "issueId",
+                "permission": "entries.log"
+              },
+              "input": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "minutes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1440
+                  },
+                  "spentOn": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  "issueId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": ["minutes", "spentOn", "issueId"]
+              }
+            },
+            {
+              "name": "report.projects",
+              "access": "authenticated",
+              "input": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "projectId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                }
+              }
+            }
+          ],
+          "pages": [
+            {
+              "name": "report",
+              "zone": "main",
+              "access": "authenticated",
+              "title": "pages.report.title",
+              "nav": {
+                "label": "pages.report.nav",
+                "icon": "clock"
+              }
+            }
+          ],
+          "panels": [
+            {
+              "name": "issueTime",
+              "on": "issue",
+              "access": "authenticated",
+              "title": "panels.issueTime.title"
+            }
+          ],
+          "dialogs": [
+            {
+              "name": "logTime",
+              "access": "authenticated",
+              "title": "dialogs.logTime.title",
+              "size": "small",
+              "side": false
+            }
+          ],
+          "events": [],
+          "jobs": [
+            {
+              "name": "weeklySummary",
+              "every": "week",
+              "label": "jobs.weeklySummary"
+            }
+          ],
+          "http": {
+            "fromSettings": ["summaryUrl"]
+          },
+          "routes": []
+        },
+        "package_sha256": "70c2934c11e13a3681510c2c0e32bbfd2cbc840ec4bc7cdd396445496914dc9f",
+        "all_projects": false,
+        "settings": {
+          "summaryUrl": {
+            "sealed": "v1.MMW1FbDCAf29PYo4.OEXQBjDtawcEr1ii9AGI6Q.rPeSK1A4h0JBioLdJeg3Ujgbonsu3f4V01_IYBGVFrzaS7f1l1PU"
+          },
+          "hoursPerDay": 7,
+          "summaryLanguage": "fr"
+        },
+        "approved_by_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "approved_at": "2026-12-17T20:34:38.648976+00:00",
+        "failures": 0,
+        "last_error": null,
+        "created_at": "2026-12-17T20:34:38.432314+00:00",
+        "updated_at": "2026-12-17T20:34:38.852822+00:00",
+        "logo": "\\x89504e470d0a1a0a0000000d49484452000001000000010008060000005c72a86600000f8a4944415478daed9d2f8c6c5911878f1dd7123912390efbdcda4e3a41923188752f216b372330a811a077c42ad424a4cd0ad2c91a42100f12d62018120c2124030941601a6ae91beeebd7afff9d3ae7d49fef26bff004fb5edf7b4f7db7aa4e559db25edd14a7ba5baf6e96fffdf3c37a75f3b45edd6c767a5daf6eb60835d0eb6c9d3dedd6de72b7165dda91971fba58af6eeed7ab9bc7f5eae61d0b1119d5bbdd1abddfad590050f985c7e0510420dc0180f374bb73ab5e583c28985e766bfb16007ca837ebd5cd338b0425d1f36ecda707c03d5f7b94dc2bb8cf08000c1f21032018e1ea6f78e1081dd4a67768d0731bef91178cd0597aecb58dd8c3f89714e7207455d1d1d23300f8ea2364dc1b6859c443010f427a0545775e0080cb8f90939040dbf8dff2a2106aaab75601f0c4cb41a88b9eac0100e347c82104307e84124300e347283104307e841243806c3f42897707aedde7e78123644fcbd600b8a3c80721d3c54277ad00b0a0bc17211765c38b1600a0b107213f0d44aa0020ee4728603ee05cd79fb81f217ff98085060070fd110a1a0a9c33c38f0789905fbda90100033c11f2adcdb500b8e7e1211442f7d70080b9fd08c5d0cba500e0eb8f50022f80af3f4289bd0032ff46f5abcf3fd9fe79f3e5f65f7ffdd3d6eb25bf5dee41ee85776a7347e0100038a577a0befed1f7b67ffbfdd7db6897dc93dc1bef78a89e4f01e0968734d6f8fffdcfbf6fa35e726f4060b86e8f01e0810784f10381d07a380600927f8314d1ed3f160ef0ce6d2403f7877df0800625fcb25d240687eaee100068fa1924c99467bbe49e79f7e39b84e60060dacf2079deeaabd922e4dd0f9d1af41e00163c9471ca7af1ee876a310700a5bf000000242c0d26fe27042004489c0720fe2709481230711e6002000f846d40b601f3a9b0ff4f2110854089eb0118f94d2930a5c079b5a4fe1f0860fc89fb0238e69b7660da81f3ea89c9bf0c046120485e6d0000054614ec240700c77e0100009053afd400000000905800000000000080000000000008000000008000000000000800000000800000cf120020371584a23ffcfcc76a0090bf6bfa7b79c6000019d02f3ffdeef6373ff9feb7c62975f63d4b86e5df927f53fe6df90df25b782700003536f8dffeec8766fb03a6ba7ff98d000100202577fe8feb9fba6c0892df2cbf9db00100a02bba0023cd05907ba12b1000a023eebdc4d319a603cb3dcabd12260000bef69f7fb2fdcbaf7f91f65c00b977bc0200904e9228cb7816c031af409ec9a8094cdf7cf1d9b75e89fc6fb6a9450000c34f098263ef6224900000860f081a1ae0573ff8ced93317331c5e02001ac7f8187e1d0834730462fcff78f9dd45bf213a040040a3ac7ea6833e7a4c14aedd35b8c6f8a72b7238000094a55983cff5614f426fe3df063fc81400e0ee870e0b6a8d7fbaa2ee0e00000549c92b57df4b9e792fe3974bb6080100fa600f596b81715d7ec9b3ffd89759d3f86bc20f0010786bcf6abdbe2cfca95d77decb3f69bfa3707e82cf5cd37f2f7f9755d0c93bd84fd2691b3f1e007a4f622c9662e2a90db7479c2aff86c5b6e469bbae85f19303404d17d7a55f3c4b7df7f33905a33d2279372dde0fbb0068e8d1dd93d1cbf41debcf497e63b47666ea00924b16f588052ddd721e8cfed873f3deed28f90f2a019327fb7a7fed658b2b52bfbcdc8bdc9337af40c20909fb0000c6dfc5f025e31e79c1c9bdc93d7a004106e30700068c3f83e17b034116e30700838d5fdce24c867f0804d6aa2833193f001864fc1add6d744f62fc00c099f18bcbeb39ab1f75b725abf10380bdc5d77a4bcfc2029b32f2f38219f9b3959d077946bdb70eb31a3f00e850e4237faf953af253fd0b87eaea47499e590f6f20b3f10380dd17a7d5423bd6ad6639bcb10281d6dd96d98d1f00ac6e9a2d302b2effe4f65f0239f9ff5a4952b60c09e4dd732e005d7dea97b5def16bb6dace19b81161d45a86c9bf00a063c6df62e3c8355e8ec5af63a67706009c25fde4efb37accd5b597d5d98b2dde5db613815203403beeb7be802201a015c0b3e603d20140bbf4d4c3d7231a005a41c05ade030034701f33ba8e1101d00a02d94e2b4e0500ed19765e164b5400b4807ae4f15fa901a0bd8de429731c19002d7607a28e004f0b00296ac9bc40a203a005e0b3746ba6008066aba954a579bbff0c001069560c469f059806009a31a2d7daf12c00d01edb9e21215848fcc52f16c90200ed9d810c09c1d000d04c0e793e1a2a1300a65662ca840180dad7df63dc9f19009af980e85e40e1eb7fdaf5f7de339e11009a731e381928f1d73fc20cbf8c00d01cf3c6d98049bffe51b682b20240730b38aa1750f8fac72f06c90c00ad22b0a85e40380068edfb47ea0ccb0c00cd0ed0887501e100a091fd8d90f80300fa0941efbb41e101a0e5ee456b06c90e00cd5e81683d0285971cfbeb0f0074bd80681f8742f22f7e2b2800d0fb40444b0616927fb1bffe0040df0b88940c0c03008d19ff5167c20100dd1d8148670984018006d9a30e810000ba8962596b002098fb1f718b0700b4db2a8e120614dcba3835ff00a05f8f4094703104006ab3ff915c3a00d027648cb21b5088e9e21f100900da248d23e48cdc0340a3f32fb2fb0f00da8501113a044b76924777ffad034066f849424dd4fb8b5a1b0644f01c4bf6f83fc3f9f0d60020462f49b443ef4efaf77b65d86b3f1e11f200257bfc9fe16c780b00907725c33acf1ddbdd23cbae113e7acf0394ec715c8613604601404a6fc5c8aedd776f3d8959e303e23d7fe41a00b5cd1d590e82ec0d00310a71af6b63ec1ebd19b521a4f7e631d700a89df79621feef058063717dcdd5da0ba8cd03789f1b5932270033c4ff2d0170695c6fd1c06af300debdc89271614f97d7a3be4602a036aeb706005903b5170070da0094c1f8b500a015d75b74b1333706a50580b8ad00e0b487d422aeb7d674531bc20000873b0059ce7fd7f8c28dbc7a18576d32d9f34e405a00449cfd170d00bd6634645e4b6e01509b840200b62f71cb7bcd67ac0580e761326e0150ebb6453ce5250a0024d9d873386b6d3ec9733809000080894b128d92f01b519a0d001216010180f1976c29cad77ef4bba80580e762a092755167317e8b009098d95a1566d6f504000040b7a49e940d5b3d7805000000001028ae673d01000030000056e27ad6130000001d016031ae673d010000a050eb7e2aae8f30550900f0c2c24ae3e4a4fdb83e5a2b3500e08585957ca16bda78a7b89ee3d3000085404e75cde49b29aeb7ba75472110a5c000e042089cf20422c5f5940203000070201c90187e9e18943f478ceb0100edc0b40323da8119080200106b09000471db1023c1180aca5050c4505000402d001a5d0300009cbeb8ac596ff47f713088e31fcfd160684481549422a03587837e89112417878326debec9723c386ae745723cf84049734aed95a9e4157d5815597b796f902ad95f207900e2ffcc1f9092dd85230f40fc9f39842cd95fa274c7610c39557bd479848f47c18ddb861e7481dae58f22848f85440e6100ee7fde047289f0326bf3008401b8ff59b79043004063e8256100eeff2597ac390010a831c8f35007d477984ca4895205978ea2208a7ff2868c85a44e3cb70eb50d1723258dc30040230c10b2471f819d59f26e353cc54803654ba4175cbb1bc0acc0d8aa6d1e8bd8405678c178017cfdf37e200a091ebc00befe7913c525da8bd6d8e2c10be0eb9f65ab381c00349281ec0890f9cf729a5489f8c2359281d405101666981e1512001a1d821c1e1243b57323a30f8e29515fbc9617408f40ee9affe8b323c30240cb0b2021983bf1177d6c5c89bc08b4bc001a8572ee0665981c1d1a005a5e805cdf7cf11986e544f2aeb4aee843634bf4c5a0e505883bc95162f625ef48cbf5cf706e44780068d5054c270a930fb01df7d79ef41b7ddf3f1d0034b782c807e488fb336d01a70080563108bd02f16bfdb31581151608c92192bd79015f322d14ad8460a61831538e27e381b185c5c2ce0019ffbc502fd9168d566718108867fc193b404bc6c5a3b95504046218bfac898ccfb2b080f420404ea04f18d7e2dd650578c9ba90b433c7ec0ef0ce008033699c25409d80cf6d5c0e8605004df201f38a41ca8675ca7b352bfc88fb0140b3bef1430b8ce4605daea615a099f300009a2605e70b8d56e2eb5a7a5bbe13c00c009a8c8f2224b0ebf233e60d000cc932cfbf3c2cbee3106ef5d527e30f004c40606a3565e4f8fbdd9a9a2ddb183f00300f81a9f434735820f7ae5d9a8df103005710109757f6b8338140ee55eeb9b5bb8ff103001710c80282de868ff1030057109840206e71a41c81dc8bdc534fc3c7f8cf07c02b0f627c76fa635b879e770de4b7b7ded263b7a54aaf02800d0f626cb1d0390b5a6ad63d2c6af98df25b473e2b8a7cced606005c18c3b62a4dbd1406e2de5a0813e437c86f1969f4f3d26b8aad2e07c0130fc24617e1b533ec2620f4f8f2c9bf3119bcf68c45bafabaeb4900f0c083b82e3938fa8b77ec4b288535927117c9108d49e70cdc9834fdf7f2778df67c8e794424fbaed6830060c983b0d7adc645b765072d0500773c085b8346b9ceaba264ed55eb4e00402d80d2ac3a4b3171d44b9e31b317d5542600bce361d81e5dc5c5a83565bd9b03e09107e2afbb2dcb45f764133dce0170cf03212cc0dd4fa5fb3900163c90b65b8680e032c3676bafb916730090070004187eb2f87f1f00e4010001869f28fedf0700f50003720423bae5ac5c72efc4f863f6ff0f0140f4c2c319b36b205b5c19bc02b947b957b2fac3f432b7f97d00d01760c02bb0d059a75daf2ff7c4d7de46fdff3100dcf2806cc1404a5e3d7a06f29be5b763f4e6747b0c00a2671e92cd30c1621beedce02dcd294007f5bc6fef8700f08607e50308327d676ad7ed0905f9b7a67663f90d18bc1bbd39070024039d870df35e7ec9b48bb19e0b89c9b845f2dfeecf14e019c748fe9d0200a5c108052cfd3d170078010805fffa9f02005e004281bffea700c0c46084fc6b73ccc64f01801d01848265fe2f01004d42080568faa901c082e3c31072a7d7a9e7bf16008c0e47c89f96e7d8f6b9002014402890eb7f0d00164c0d42c8c5b49f450b004c4343c807206437eebfbbc4a62f0500f900849cc7fdb50010bde56123644a6fafb1e56b01c0b1e208d9d1d3b5765c030020809063e3d700001040c8a9f16b01000820e4d0f835010004107266fcda0060770021a3d9fe5e0098ea0428164248bfc867a96daf2d0030550c52368c905e79ef5d0b5b6d0580a97780062284ea1b7b16adecb4250008091032e6f28f0000de004286befa2300309f31c8a051840e6b736a869f7700cc478e73ee0042ffd3cbb1d1dd11010008101a68f85600300f0d38951865d1736f57df3a0026c9d9e50f780528e8d7fe61b7c6cdd89c3500ec17133d5250849c17f03cb62ae2890e80fd6dc47b80809c18fc7daf6dbc2c00f89887b0dcb9554fbb2d940d4547a87171ceb4ce9e766b6f69f90b7f4aff0197cbd2fccc2944910000000049454e44ae426082",
+        "logo_type": "image/png",
+        "settings_refused": false,
+        "private_hosts": []
+      }
+    ],
+    "priorities": [
+      {
+        "id": "01a16286-f097-7031-b0a5-653999e6a1e3",
+        "level": 3,
+        "name": "High",
+        "is_default": false,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00"
+      },
+      {
+        "id": "01a16286-f097-741e-8499-8d3adbd5c2d6",
+        "level": 2,
+        "name": "Normal",
+        "is_default": true,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00"
+      },
+      {
+        "id": "01a16286-f097-7420-b8b5-53e31ece4809",
+        "level": 1,
+        "name": "Low",
+        "is_default": false,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00"
+      },
+      {
+        "id": "01a16286-f098-702e-b31c-00b4639a6236",
+        "level": 4,
+        "name": "Urgent",
+        "is_default": false,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00"
+      }
+    ],
+    "project_members": [
+      {
+        "id": "01a285b6-c3df-70a7-b0ed-83724c62eaa6",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "role_id": null,
+        "created_at": "2026-12-17T20:34:37.144193+00:00",
+        "updated_at": "2026-12-17T20:34:37.144193+00:00"
+      },
+      {
+        "id": "01a285b6-c3ec-76f8-8e79-de0fbb46eda4",
+        "project_id": "01a285b6-c3ea-74de-b850-3a07b8263195",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "role_id": null,
+        "created_at": "2026-12-17T20:34:37.157453+00:00",
+        "updated_at": "2026-12-17T20:34:37.157453+00:00"
+      },
+      {
+        "id": "01a285b6-c3f8-709f-8586-01bac3d61f81",
+        "project_id": "01a285b6-c3f6-75e2-90a3-d0550622e999",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "role_id": null,
+        "created_at": "2026-12-17T20:34:37.169788+00:00",
+        "updated_at": "2026-12-17T20:34:37.169788+00:00"
+      },
+      {
+        "id": "01a285b6-c4cc-7573-a514-afe47f18eb3e",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "user_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "role_id": null,
+        "created_at": "2026-12-17T20:34:37.336431+00:00",
+        "updated_at": "2026-12-17T20:34:37.336431+00:00"
+      },
+      {
+        "id": "01a285b6-c4cc-7574-b675-5a464f37697f",
+        "project_id": "01a285b6-c3ea-74de-b850-3a07b8263195",
+        "user_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "role_id": null,
+        "created_at": "2026-12-17T20:34:37.336431+00:00",
+        "updated_at": "2026-12-17T20:34:37.336431+00:00"
+      },
+      {
+        "id": "01a285b6-c54d-7748-9ad3-6c64177b5773",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "user_id": "01a285b6-c54a-7435-b2cf-0f9555431470",
+        "role_id": null,
+        "created_at": "2026-12-17T20:34:37.467912+00:00",
+        "updated_at": "2026-12-17T20:34:37.467912+00:00"
+      },
+      {
+        "id": "01a285b6-c5d0-7449-b38d-c49943c28584",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "user_id": "01a285b6-c5cd-777f-bab9-fa88296b2960",
+        "role_id": null,
+        "created_at": "2026-12-17T20:34:37.599097+00:00",
+        "updated_at": "2026-12-17T20:34:37.599097+00:00"
+      }
+    ],
+    "project_properties": [
+      {
+        "id": "01a285b6-c471-7535-81b4-9c3fe026be6e",
+        "project_id": "01a285b6-c3ea-74de-b850-3a07b8263195",
+        "property_id": "01a285b6-c43a-74cb-9c0f-0d1bf0bf56fa",
+        "hidden": true,
+        "own_options": false,
+        "created_at": "2026-12-17T20:34:37.289227+00:00",
+        "updated_at": "2026-12-17T20:34:37.289227+00:00"
+      }
+    ],
+    "projects": [
+      {
+        "id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "key": "WEB",
+        "name": "Website",
+        "description": "The website.",
+        "archived_at": null,
+        "next_issue_number": 5,
+        "created_at": "2026-12-17T20:34:37.144193+00:00",
+        "updated_at": "2026-12-17T20:34:37.9525+00:00",
+        "color": "blue",
+        "category_hidden": false,
+        "category_required": false,
+        "priority_hidden": false,
+        "priority_required": false
+      },
+      {
+        "id": "01a285b6-c3ea-74de-b850-3a07b8263195",
+        "key": "API",
+        "name": "Public API",
+        "description": "The public api.",
+        "archived_at": null,
+        "next_issue_number": 2,
+        "created_at": "2026-12-17T20:34:37.157453+00:00",
+        "updated_at": "2026-12-17T20:34:37.983922+00:00",
+        "color": "orange",
+        "category_hidden": false,
+        "category_required": false,
+        "priority_hidden": false,
+        "priority_required": false
+      },
+      {
+        "id": "01a285b6-c3f6-75e2-90a3-d0550622e999",
+        "key": "OLD",
+        "name": "Old intranet",
+        "description": "The old intranet.",
+        "archived_at": "2026-12-17T20:34:39.226+00:00",
+        "next_issue_number": 2,
+        "created_at": "2026-12-17T20:34:37.169788+00:00",
+        "updated_at": "2026-12-17T20:34:39.229707+00:00",
+        "color": "violet",
+        "category_hidden": false,
+        "category_required": false,
+        "priority_hidden": false,
+        "priority_required": false
+      }
+    ],
+    "properties": [
+      {
+        "id": "01a285b6-c418-77e9-a5f5-ddf91ee51f60",
+        "name": "Browser",
+        "type": "list",
+        "shown_in_list": true,
+        "asked_at_creation": true,
+        "required": false,
+        "created_at": "2026-12-17T20:34:37.200181+00:00",
+        "updated_at": "2026-12-17T20:34:37.200181+00:00",
+        "project_id": null,
+        "plugin_slug": null,
+        "plugin_property": null,
+        "written_by": "people",
+        "display": null
+      },
+      {
+        "id": "01a285b6-c424-7313-a2f1-ca07c3e38978",
+        "name": "Platforms",
+        "type": "multiSelect",
+        "shown_in_list": true,
+        "asked_at_creation": true,
+        "required": false,
+        "created_at": "2026-12-17T20:34:37.213229+00:00",
+        "updated_at": "2026-12-17T20:34:37.213229+00:00",
+        "project_id": null,
+        "plugin_slug": null,
+        "plugin_property": null,
+        "written_by": "people",
+        "display": null
+      },
+      {
+        "id": "01a285b6-c430-7649-8ef8-03d623816e45",
+        "name": "Version",
+        "type": "text",
+        "shown_in_list": true,
+        "asked_at_creation": true,
+        "required": false,
+        "created_at": "2026-12-17T20:34:37.224952+00:00",
+        "updated_at": "2026-12-17T20:34:37.224952+00:00",
+        "project_id": null,
+        "plugin_slug": null,
+        "plugin_property": null,
+        "written_by": "people",
+        "display": null
+      },
+      {
+        "id": "01a285b6-c43a-74cb-9c0f-0d1bf0bf56fa",
+        "name": "Estimate",
+        "type": "number",
+        "shown_in_list": true,
+        "asked_at_creation": true,
+        "required": false,
+        "created_at": "2026-12-17T20:34:37.234656+00:00",
+        "updated_at": "2026-12-17T20:34:37.234656+00:00",
+        "project_id": null,
+        "plugin_slug": null,
+        "plugin_property": null,
+        "written_by": "people",
+        "display": null
+      },
+      {
+        "id": "01a285b6-c444-71fa-a6c5-dacdb0d078c3",
+        "name": "Due",
+        "type": "date",
+        "shown_in_list": true,
+        "asked_at_creation": true,
+        "required": false,
+        "created_at": "2026-12-17T20:34:37.244653+00:00",
+        "updated_at": "2026-12-17T20:34:37.244653+00:00",
+        "project_id": null,
+        "plugin_slug": null,
+        "plugin_property": null,
+        "written_by": "people",
+        "display": null
+      },
+      {
+        "id": "01a285b6-c44d-75ab-a21a-07ec70605eb2",
+        "name": "Reviewer",
+        "type": "user",
+        "shown_in_list": true,
+        "asked_at_creation": true,
+        "required": false,
+        "created_at": "2026-12-17T20:34:37.255024+00:00",
+        "updated_at": "2026-12-17T20:34:37.255024+00:00",
+        "project_id": null,
+        "plugin_slug": null,
+        "plugin_property": null,
+        "written_by": "people",
+        "display": null
+      },
+      {
+        "id": "01a285b6-c455-76b8-82aa-87d384328aca",
+        "name": "Regression",
+        "type": "checkbox",
+        "shown_in_list": true,
+        "asked_at_creation": true,
+        "required": false,
+        "created_at": "2026-12-17T20:34:37.263477+00:00",
+        "updated_at": "2026-12-17T20:34:37.263477+00:00",
+        "project_id": null,
+        "plugin_slug": null,
+        "plugin_property": null,
+        "written_by": "people",
+        "display": null
+      },
+      {
+        "id": "01a285b6-c47e-72ba-aa06-731ca4c1c6d3",
+        "name": "Customer",
+        "type": "text",
+        "shown_in_list": true,
+        "asked_at_creation": true,
+        "required": false,
+        "created_at": "2026-12-17T20:34:37.303383+00:00",
+        "updated_at": "2026-12-17T20:34:37.303383+00:00",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "plugin_slug": null,
+        "plugin_property": null,
+        "written_by": "people",
+        "display": null
+      },
+      {
+        "id": "01a285b6-c9ce-7347-9760-3bc63f1edc35",
+        "name": "Time spent",
+        "type": "number",
+        "shown_in_list": false,
+        "asked_at_creation": false,
+        "required": false,
+        "created_at": "2026-12-17T20:34:38.648976+00:00",
+        "updated_at": "2026-12-17T20:34:38.648976+00:00",
+        "project_id": null,
+        "plugin_slug": "time-tracking",
+        "plugin_property": "timeSpent",
+        "written_by": "plugin",
+        "display": "duration"
+      }
+    ],
+    "property_options": [
+      {
+        "id": "01a285b6-c419-754f-983c-270468bec723",
+        "property_id": "01a285b6-c418-77e9-a5f5-ddf91ee51f60",
+        "name": "Firefox",
+        "color": "orange",
+        "position": 0,
+        "created_at": "2026-12-17T20:34:37.200181+00:00",
+        "updated_at": "2026-12-17T20:34:37.200181+00:00",
+        "project_id": null
+      },
+      {
+        "id": "01a285b6-c419-7550-bc0c-46aa84a5069d",
+        "property_id": "01a285b6-c418-77e9-a5f5-ddf91ee51f60",
+        "name": "Chrome",
+        "color": "blue",
+        "position": 1,
+        "created_at": "2026-12-17T20:34:37.200181+00:00",
+        "updated_at": "2026-12-17T20:34:37.200181+00:00",
+        "project_id": null
+      },
+      {
+        "id": "01a285b6-c425-709c-9270-a2d10e6f9be5",
+        "property_id": "01a285b6-c424-7313-a2f1-ca07c3e38978",
+        "name": "Web",
+        "color": "cyan",
+        "position": 0,
+        "created_at": "2026-12-17T20:34:37.213229+00:00",
+        "updated_at": "2026-12-17T20:34:37.213229+00:00",
+        "project_id": null
+      },
+      {
+        "id": "01a285b6-c425-709d-baeb-44e87434f433",
+        "property_id": "01a285b6-c424-7313-a2f1-ca07c3e38978",
+        "name": "iOS",
+        "color": "gray",
+        "position": 1,
+        "created_at": "2026-12-17T20:34:37.213229+00:00",
+        "updated_at": "2026-12-17T20:34:37.213229+00:00",
+        "project_id": null
+      },
+      {
+        "id": "01a285b6-c425-709e-839e-a5c2f2280d89",
+        "property_id": "01a285b6-c424-7313-a2f1-ca07c3e38978",
+        "name": "Android",
+        "color": "green",
+        "position": 2,
+        "created_at": "2026-12-17T20:34:37.213229+00:00",
+        "updated_at": "2026-12-17T20:34:37.213229+00:00",
+        "project_id": null
+      }
+    ],
+    "roles": [
+      {
+        "id": "01a1569b-9800-7e64-8269-eb18fddc30ee",
+        "name": "Administrator",
+        "permissions": [],
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00",
+        "grants_all": true,
+        "color": "blue",
+        "notify_new_issues": true
+      },
+      {
+        "id": "01a1569b-9801-747e-91c9-d058653f2a8e",
+        "name": "Team",
+        "permissions": [
+          "issue.read",
+          "issue.read.own",
+          "issue.create",
+          "issue.update",
+          "issue.assign",
+          "stats.read",
+          "comment.create",
+          "time-tracking.entries.log"
+        ],
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:38.891247+00:00",
+        "grants_all": false,
+        "color": "green",
+        "notify_new_issues": true
+      },
+      {
+        "id": "01a1569b-9802-7f0a-b82f-656d1e2109c6",
+        "name": "Requester",
+        "permissions": ["issue.read.own", "issue.create", "comment.create"],
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00",
+        "grants_all": false,
+        "color": "gray",
+        "notify_new_issues": false
+      },
+      {
+        "id": "01a285b6-c487-743b-9c12-cf0e745a0022",
+        "name": "Reviewer",
+        "permissions": [],
+        "created_at": "2026-12-17T20:34:37.312852+00:00",
+        "updated_at": "2026-12-17T20:34:37.312852+00:00",
+        "grants_all": false,
+        "color": "violet",
+        "notify_new_issues": false
+      }
+    ],
+    "statistic_widgets": [
+      {
+        "id": "01a285b6-cbd0-7771-84f4-f8db89aa37a4",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "position": 0,
+        "title": "Open issues",
+        "project_id": null,
+        "shape": "number",
+        "question": {
+          "state": "open",
+          "measure": "count"
+        },
+        "created_at": "2026-12-17T20:34:39.18418+00:00",
+        "updated_at": "2026-12-17T20:34:39.18418+00:00",
+        "width": 6,
+        "height": 2
+      },
+      {
+        "id": "01a285b6-cbd1-714a-b1cd-0611f87aa94d",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "position": 1,
+        "title": "Website by status",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "shape": "bars",
+        "question": {
+          "state": "open",
+          "groupBy": "status",
+          "measure": "count"
+        },
+        "created_at": "2026-12-17T20:34:39.18418+00:00",
+        "updated_at": "2026-12-17T20:34:39.18418+00:00",
+        "width": 4,
+        "height": 6
+      },
+      {
+        "id": "01a285b6-cbd1-714b-9d47-b39a21816b75",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "position": 2,
+        "title": "Created each week",
+        "project_id": null,
+        "shape": "columns",
+        "question": {
+          "days": 84,
+          "state": "all",
+          "groupBy": "createdWeek",
+          "measure": "count"
+        },
+        "created_at": "2026-12-17T20:34:39.18418+00:00",
+        "updated_at": "2026-12-17T20:34:39.18418+00:00",
+        "width": 6,
+        "height": 4
+      },
+      {
+        "id": "01a285b6-cbd2-7140-8614-ae2f0aa95c83",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "position": 3,
+        "title": "By browser",
+        "project_id": null,
+        "shape": "donut",
+        "question": {
+          "state": "all",
+          "groupBy": "property",
+          "measure": "count",
+          "groupProperty": "01a285b6-c418-77e9-a5f5-ddf91ee51f60"
+        },
+        "created_at": "2026-12-17T20:34:39.18418+00:00",
+        "updated_at": "2026-12-17T20:34:39.18418+00:00",
+        "width": 6,
+        "height": 4
+      },
+      {
+        "id": "01a285b6-cbd4-7108-a84f-ec4b2b2f6e65",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "position": 4,
+        "title": "Days estimated each week",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "shape": "line",
+        "question": {
+          "state": "all",
+          "groupBy": "createdWeek",
+          "measure": "sum",
+          "property": "01a285b6-c43a-74cb-9c0f-0d1bf0bf56fa"
+        },
+        "created_at": "2026-12-17T20:34:39.18418+00:00",
+        "updated_at": "2026-12-17T20:34:39.18418+00:00",
+        "width": 12,
+        "height": 4
+      },
+      {
+        "id": "01a285b6-cbd4-7109-ba4d-54a32750a0f8",
+        "user_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "position": 5,
+        "title": "Created and closed",
+        "project_id": null,
+        "shape": "flow",
+        "question": {
+          "days": 84,
+          "state": "all",
+          "measure": "count"
+        },
+        "created_at": "2026-12-17T20:34:39.18418+00:00",
+        "updated_at": "2026-12-17T20:34:39.18418+00:00",
+        "width": 12,
+        "height": 4
+      },
+      {
+        "id": "01a285b6-cbe0-7312-9c68-f710d419d98c",
+        "user_id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "position": 0,
+        "title": "Mine, time to close",
+        "project_id": "01a285b6-c3ea-74de-b850-3a07b8263195",
+        "shape": "number",
+        "question": {
+          "days": 30,
+          "state": "closed",
+          "measure": "resolutionTime",
+          "assignee": "me"
+        },
+        "created_at": "2026-12-17T20:34:39.199325+00:00",
+        "updated_at": "2026-12-17T20:34:39.199325+00:00",
+        "width": 6,
+        "height": 2
+      }
+    ],
+    "statuses": [
+      {
+        "id": "01a16286-f097-7230-ae0a-2665141a1c79",
+        "name": "To do",
+        "color": "blue",
+        "project_id": null,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00",
+        "closes": false,
+        "notifies": true
+      },
+      {
+        "id": "01a16286-f097-76c3-99ef-142009179f39",
+        "name": "New",
+        "color": "cyan",
+        "project_id": null,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00",
+        "closes": false,
+        "notifies": true
+      },
+      {
+        "id": "01a16286-f097-7910-adf1-e82c47706491",
+        "name": "Waiting",
+        "color": "amber",
+        "project_id": null,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00",
+        "closes": false,
+        "notifies": true
+      },
+      {
+        "id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+        "name": "In progress",
+        "color": "violet",
+        "project_id": null,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00",
+        "closes": false,
+        "notifies": false
+      },
+      {
+        "id": "01a16286-f097-7d2f-8165-6070ac26c187",
+        "name": "Resolved",
+        "color": "green",
+        "project_id": null,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00",
+        "closes": true,
+        "notifies": true
+      }
+    ],
+    "users": [
+      {
+        "id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "email_verified": true,
+        "image": null,
+        "instance_role_id": "01a1569b-9800-7e64-8269-eb18fddc30ee",
+        "created_at": "2026-12-17T20:34:36.995373+00:00",
+        "updated_at": "2026-12-17T20:34:36.995373+00:00",
+        "deactivated_at": null,
+        "deleted_at": null,
+        "all_projects": false,
+        "locale": "en",
+        "email_muted_events": [],
+        "plugin_slug": null
+      },
+      {
+        "id": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+        "name": "Grace Hopper",
+        "email": "grace@example.com",
+        "email_verified": false,
+        "image": null,
+        "instance_role_id": "01a1569b-9801-747e-91c9-d058653f2a8e",
+        "created_at": "2026-12-17T20:34:37.336431+00:00",
+        "updated_at": "2026-12-17T20:34:37.735525+00:00",
+        "deactivated_at": null,
+        "deleted_at": null,
+        "all_projects": false,
+        "locale": "en",
+        "email_muted_events": ["statusChanged", "duplicateChanged"],
+        "plugin_slug": null
+      },
+      {
+        "id": "01a285b6-c54a-7435-b2cf-0f9555431470",
+        "name": "Rita Client",
+        "email": "rita@example.com",
+        "email_verified": false,
+        "image": null,
+        "instance_role_id": "01a1569b-9802-7f0a-b82f-656d1e2109c6",
+        "created_at": "2026-12-17T20:34:37.467912+00:00",
+        "updated_at": "2026-12-17T20:34:37.728528+00:00",
+        "deactivated_at": null,
+        "deleted_at": null,
+        "all_projects": false,
+        "locale": "fr",
+        "email_muted_events": [],
+        "plugin_slug": null
+      },
+      {
+        "id": "01a285b6-c5cd-777f-bab9-fa88296b2960",
+        "name": "Otto Former",
+        "email": "otto@example.com",
+        "email_verified": false,
+        "image": null,
+        "instance_role_id": "01a1569b-9801-747e-91c9-d058653f2a8e",
+        "created_at": "2026-12-17T20:34:37.599097+00:00",
+        "updated_at": "2026-12-17T20:34:39.218372+00:00",
+        "deactivated_at": "2026-12-17T20:34:39.218+00:00",
+        "deleted_at": null,
+        "all_projects": false,
+        "locale": "en",
+        "email_muted_events": [],
+        "plugin_slug": null
+      },
+      {
+        "id": "01a285b6-c9c2-7305-9eaa-4aa8c76ba35f",
+        "name": "Time tracking",
+        "email": "time-tracking@plugins.invalid",
+        "email_verified": false,
+        "image": null,
+        "instance_role_id": null,
+        "created_at": "2026-12-17T20:34:38.648976+00:00",
+        "updated_at": "2026-12-17T20:34:38.648976+00:00",
+        "deactivated_at": null,
+        "deleted_at": null,
+        "all_projects": false,
+        "locale": "en",
+        "email_muted_events": [],
+        "plugin_slug": "time-tracking"
+      }
+    ],
+    "webhook_deliveries": [
+      {
+        "id": "01a285b6-c8d5-7292-99a3-8ae76bad93f4",
+        "webhook_id": "01a285b6-c634-7024-87e0-9eca50a2c0ec",
+        "message_id": "01a285b6-c8d4-762a-94c6-51092439bf74",
+        "event_type": "webhook.test",
+        "payload": {
+          "data": {
+            "sentBy": "01a285b6-c375-75ee-8849-7989a49aa756",
+            "webhook": {
+              "id": "01a285b6-c634-7024-87e0-9eca50a2c0ec",
+              "name": "Deployments"
+            }
+          },
+          "type": "webhook.test",
+          "timestamp": "2026-12-17T20:34:38.421Z"
+        },
+        "status": "pending",
+        "attempts": 1,
+        "response_status": null,
+        "error": "NETWORK_ERROR",
+        "duration_ms": 18,
+        "created_at": "2026-12-17T20:34:38.41969+00:00",
+        "updated_at": "2026-12-17T20:34:38.91647+00:00"
+      },
+      {
+        "id": "01a285b6-cb45-7688-a6e8-39da28672537",
+        "webhook_id": "01a285b6-c634-7024-87e0-9eca50a2c0ec",
+        "message_id": "01a285b6-c6ab-7578-b7cb-b11fa6d86e49",
+        "event_type": "issue.created",
+        "payload": {
+          "data": {
+            "event": {
+              "id": "01a285b6-c6ab-7578-b7cb-b11fa6d86e49",
+              "type": "issue.created",
+              "actorId": "01a285b6-c375-75ee-8849-7989a49aa756",
+              "occurredAt": "2026-12-17T20:34:37.836Z"
+            },
+            "issue": {
+              "id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+              "key": "WEB-1",
+              "title": "Crash when exporting the invoices",
+              "status": {
+                "id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+                "name": "In progress",
+                "closes": false
+              },
+              "category": {
+                "id": "01a16286-f098-7eba-93de-76873ba83fec",
+                "name": "Request"
+              },
+              "closedAt": null,
+              "priority": {
+                "id": "01a16286-f097-741e-8499-8d3adbd5c2d6",
+                "name": "Normal",
+                "level": 2
+              },
+              "createdAt": "2026-12-17T20:34:37.836Z",
+              "projectId": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+              "updatedAt": "2026-12-17T20:34:38.384Z",
+              "assigneeId": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+              "projectKey": "WEB",
+              "reporterId": "01a285b6-c375-75ee-8849-7989a49aa756",
+              "description": "**Steps**\n\n1. Open the invoices\n2. Click *Export*\n\nIt crashes in Firefox."
+            },
+            "change": {}
+          },
+          "type": "issue.created",
+          "timestamp": "2026-12-17T20:34:37.836Z"
+        },
+        "status": "pending",
+        "attempts": 1,
+        "response_status": null,
+        "error": "NETWORK_ERROR",
+        "duration_ms": 1,
+        "created_at": "2026-12-17T20:34:39.034917+00:00",
+        "updated_at": "2026-12-17T20:34:40.91626+00:00"
+      },
+      {
+        "id": "01a285b6-cb6f-7309-805a-1f4784000a23",
+        "webhook_id": "01a285b6-c634-7024-87e0-9eca50a2c0ec",
+        "message_id": "01a285b6-c6ce-7423-a60d-33f467d46ee0",
+        "event_type": "issue.created",
+        "payload": {
+          "data": {
+            "event": {
+              "id": "01a285b6-c6ce-7423-a60d-33f467d46ee0",
+              "type": "issue.created",
+              "actorId": "01a285b6-c54a-7435-b2cf-0f9555431470",
+              "occurredAt": "2026-12-17T20:34:37.880Z"
+            },
+            "issue": {
+              "id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+              "key": "WEB-2",
+              "title": "Please send my invoice again",
+              "status": {
+                "id": "01a16286-f097-76c3-99ef-142009179f39",
+                "name": "New",
+                "closes": false
+              },
+              "category": {
+                "id": "01a16286-f098-7e89-95b4-e2b2aa971d11",
+                "name": "Bug"
+              },
+              "closedAt": null,
+              "priority": {
+                "id": "01a16286-f097-7031-b0a5-653999e6a1e3",
+                "name": "High",
+                "level": 3
+              },
+              "createdAt": "2026-12-17T20:34:37.880Z",
+              "projectId": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+              "updatedAt": "2026-12-17T20:34:38.384Z",
+              "assigneeId": "01a285b6-c5cd-777f-bab9-fa88296b2960",
+              "projectKey": "WEB",
+              "reporterId": "01a285b6-c54a-7435-b2cf-0f9555431470",
+              "description": "I cannot find it in my mailbox."
+            },
+            "change": {}
+          },
+          "type": "issue.created",
+          "timestamp": "2026-12-17T20:34:37.880Z"
+        },
+        "status": "pending",
+        "attempts": 1,
+        "response_status": null,
+        "error": "NETWORK_ERROR",
+        "duration_ms": 1,
+        "created_at": "2026-12-17T20:34:39.082605+00:00",
+        "updated_at": "2026-12-17T20:34:40.930465+00:00"
+      },
+      {
+        "id": "01a285b6-cb89-74e0-8e16-77a625aa69ed",
+        "webhook_id": "01a285b6-c634-7024-87e0-9eca50a2c0ec",
+        "message_id": "01a285b6-c6f4-7250-8561-e978aa56632b",
+        "event_type": "issue.created",
+        "payload": {
+          "data": {
+            "event": {
+              "id": "01a285b6-c6f4-7250-8561-e978aa56632b",
+              "type": "issue.created",
+              "actorId": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+              "occurredAt": "2026-12-17T20:34:37.922Z"
+            },
+            "issue": {
+              "id": "01a285b6-c6ee-732a-b636-94ee5383108e",
+              "key": "WEB-3",
+              "title": "Export of invoices crashes",
+              "status": {
+                "id": "01a16286-f097-7d2f-8165-6070ac26c187",
+                "name": "Resolved",
+                "closes": true
+              },
+              "category": {
+                "id": "01a16286-f098-7eba-93de-76873ba83fec",
+                "name": "Request"
+              },
+              "closedAt": "2026-12-17T20:34:38.367Z",
+              "priority": {
+                "id": "01a16286-f097-741e-8499-8d3adbd5c2d6",
+                "name": "Normal",
+                "level": 2
+              },
+              "createdAt": "2026-12-17T20:34:37.922Z",
+              "projectId": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+              "updatedAt": "2026-12-17T20:34:38.357Z",
+              "assigneeId": null,
+              "projectKey": "WEB",
+              "reporterId": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+              "description": ""
+            },
+            "change": {}
+          },
+          "type": "issue.created",
+          "timestamp": "2026-12-17T20:34:37.922Z"
+        },
+        "status": "pending",
+        "attempts": 1,
+        "response_status": null,
+        "error": "NETWORK_ERROR",
+        "duration_ms": 1,
+        "created_at": "2026-12-17T20:34:39.108176+00:00",
+        "updated_at": "2026-12-17T20:34:40.945561+00:00"
+      },
+      {
+        "id": "01a285b6-cbd5-7526-a9cf-88ffaaa2e9d8",
+        "webhook_id": "01a285b6-c634-7024-87e0-9eca50a2c0ec",
+        "message_id": "01a285b6-c76b-7556-a0c2-dad4d51dff78",
+        "event_type": "issue.statusChanged",
+        "payload": {
+          "data": {
+            "event": {
+              "id": "01a285b6-c76b-7556-a0c2-dad4d51dff78",
+              "type": "issue.statusChanged",
+              "actorId": "01a285b6-c375-75ee-8849-7989a49aa756",
+              "occurredAt": "2026-12-17T20:34:38.051Z"
+            },
+            "issue": {
+              "id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+              "key": "WEB-1",
+              "title": "Crash when exporting the invoices",
+              "status": {
+                "id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+                "name": "In progress",
+                "closes": false
+              },
+              "category": {
+                "id": "01a16286-f098-7eba-93de-76873ba83fec",
+                "name": "Request"
+              },
+              "closedAt": null,
+              "priority": {
+                "id": "01a16286-f097-741e-8499-8d3adbd5c2d6",
+                "name": "Normal",
+                "level": 2
+              },
+              "createdAt": "2026-12-17T20:34:37.836Z",
+              "projectId": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+              "updatedAt": "2026-12-17T20:34:38.384Z",
+              "assigneeId": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+              "projectKey": "WEB",
+              "reporterId": "01a285b6-c375-75ee-8849-7989a49aa756",
+              "description": "**Steps**\n\n1. Open the invoices\n2. Click *Export*\n\nIt crashes in Firefox."
+            },
+            "change": {
+              "to": {
+                "id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+                "name": "In progress"
+              },
+              "from": {
+                "id": "01a16286-f097-76c3-99ef-142009179f39",
+                "name": "New"
+              }
+            }
+          },
+          "type": "issue.statusChanged",
+          "timestamp": "2026-12-17T20:34:38.051Z"
+        },
+        "status": "pending",
+        "attempts": 1,
+        "response_status": null,
+        "error": "NETWORK_ERROR",
+        "duration_ms": 1,
+        "created_at": "2026-12-17T20:34:39.184854+00:00",
+        "updated_at": "2026-12-17T20:34:40.945835+00:00"
+      },
+      {
+        "id": "01a285b6-cc48-76a9-850e-3628473ab70a",
+        "webhook_id": "01a285b6-c634-7024-87e0-9eca50a2c0ec",
+        "message_id": "01a285b6-c7fa-77e8-b3e4-6a5c7ded0935",
+        "event_type": "issue.commented",
+        "payload": {
+          "data": {
+            "event": {
+              "id": "01a285b6-c7fa-77e8-b3e4-6a5c7ded0935",
+              "type": "issue.commented",
+              "actorId": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+              "occurredAt": "2026-12-17T20:34:38.197Z"
+            },
+            "issue": {
+              "id": "01a285b6-c6a1-7220-8b3f-5b427f1c7402",
+              "key": "WEB-1",
+              "title": "Crash when exporting the invoices",
+              "status": {
+                "id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+                "name": "In progress",
+                "closes": false
+              },
+              "category": {
+                "id": "01a16286-f098-7eba-93de-76873ba83fec",
+                "name": "Request"
+              },
+              "closedAt": null,
+              "priority": {
+                "id": "01a16286-f097-741e-8499-8d3adbd5c2d6",
+                "name": "Normal",
+                "level": 2
+              },
+              "createdAt": "2026-12-17T20:34:37.836Z",
+              "projectId": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+              "updatedAt": "2026-12-17T20:34:38.384Z",
+              "assigneeId": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+              "projectKey": "WEB",
+              "reporterId": "01a285b6-c375-75ee-8849-7989a49aa756",
+              "description": "**Steps**\n\n1. Open the invoices\n2. Click *Export*\n\nIt crashes in Firefox."
+            },
+            "change": {
+              "comment": {
+                "id": "01a285b6-c7f7-7666-9db7-5c32620b07f7",
+                "body": "@Ada Lovelace it comes from the PDF library, version 4.",
+                "authorId": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+                "mentioned": ["01a285b6-c375-75ee-8849-7989a49aa756"]
+              }
+            }
+          },
+          "type": "issue.commented",
+          "timestamp": "2026-12-17T20:34:38.197Z"
+        },
+        "status": "pending",
+        "attempts": 1,
+        "response_status": null,
+        "error": "NETWORK_ERROR",
+        "duration_ms": 1,
+        "created_at": "2026-12-17T20:34:39.297908+00:00",
+        "updated_at": "2026-12-17T20:34:40.961397+00:00"
+      },
+      {
+        "id": "01a285b6-cca2-77ef-9aee-45b683258256",
+        "webhook_id": "01a285b6-c634-7024-87e0-9eca50a2c0ec",
+        "message_id": "01a285b6-c830-71c8-bdea-93999e0f15bd",
+        "event_type": "issue.commented",
+        "payload": {
+          "data": {
+            "event": {
+              "id": "01a285b6-c830-71c8-bdea-93999e0f15bd",
+              "type": "issue.commented",
+              "actorId": "01a285b6-c54a-7435-b2cf-0f9555431470",
+              "occurredAt": "2026-12-17T20:34:38.254Z"
+            },
+            "issue": {
+              "id": "01a285b6-c6c7-759c-9e06-2e112695a93f",
+              "key": "WEB-2",
+              "title": "Please send my invoice again",
+              "status": {
+                "id": "01a16286-f097-76c3-99ef-142009179f39",
+                "name": "New",
+                "closes": false
+              },
+              "category": {
+                "id": "01a16286-f098-7e89-95b4-e2b2aa971d11",
+                "name": "Bug"
+              },
+              "closedAt": null,
+              "priority": {
+                "id": "01a16286-f097-7031-b0a5-653999e6a1e3",
+                "name": "High",
+                "level": 3
+              },
+              "createdAt": "2026-12-17T20:34:37.880Z",
+              "projectId": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+              "updatedAt": "2026-12-17T20:34:38.384Z",
+              "assigneeId": "01a285b6-c5cd-777f-bab9-fa88296b2960",
+              "projectKey": "WEB",
+              "reporterId": "01a285b6-c54a-7435-b2cf-0f9555431470",
+              "description": "I cannot find it in my mailbox."
+            },
+            "change": {
+              "comment": {
+                "id": "01a285b6-c82f-757b-ae74-a28943a25675",
+                "body": "Still waiting.",
+                "authorId": "01a285b6-c54a-7435-b2cf-0f9555431470",
+                "mentioned": []
+              }
+            }
+          },
+          "type": "issue.commented",
+          "timestamp": "2026-12-17T20:34:38.254Z"
+        },
+        "status": "pending",
+        "attempts": 1,
+        "response_status": null,
+        "error": "NETWORK_ERROR",
+        "duration_ms": 1,
+        "created_at": "2026-12-17T20:34:39.390468+00:00",
+        "updated_at": "2026-12-17T20:34:40.961668+00:00"
+      },
+      {
+        "id": "01a285b6-ccfe-7658-9ad4-f119d0e83298",
+        "webhook_id": "01a285b6-c634-7024-87e0-9eca50a2c0ec",
+        "message_id": "01a285b6-c8a5-771c-a9bc-6d51196ecddd",
+        "event_type": "issue.statusChanged",
+        "payload": {
+          "data": {
+            "event": {
+              "id": "01a285b6-c8a5-771c-a9bc-6d51196ecddd",
+              "type": "issue.statusChanged",
+              "actorId": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+              "occurredAt": "2026-12-17T20:34:38.357Z"
+            },
+            "issue": {
+              "id": "01a285b6-c6ee-732a-b636-94ee5383108e",
+              "key": "WEB-3",
+              "title": "Export of invoices crashes",
+              "status": {
+                "id": "01a16286-f097-7d2f-8165-6070ac26c187",
+                "name": "Resolved",
+                "closes": true
+              },
+              "category": {
+                "id": "01a16286-f098-7eba-93de-76873ba83fec",
+                "name": "Request"
+              },
+              "closedAt": "2026-12-17T20:34:38.367Z",
+              "priority": {
+                "id": "01a16286-f097-741e-8499-8d3adbd5c2d6",
+                "name": "Normal",
+                "level": 2
+              },
+              "createdAt": "2026-12-17T20:34:37.922Z",
+              "projectId": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+              "updatedAt": "2026-12-17T20:34:38.357Z",
+              "assigneeId": null,
+              "projectKey": "WEB",
+              "reporterId": "01a285b6-c4c9-70a9-b8da-2a90e8c063d3",
+              "description": ""
+            },
+            "change": {
+              "to": {
+                "id": "01a16286-f097-7d2f-8165-6070ac26c187",
+                "name": "Resolved"
+              },
+              "from": {
+                "id": "01a16286-f097-76c3-99ef-142009179f39",
+                "name": "New"
+              }
+            }
+          },
+          "type": "issue.statusChanged",
+          "timestamp": "2026-12-17T20:34:38.357Z"
+        },
+        "status": "pending",
+        "attempts": 1,
+        "response_status": null,
+        "error": "NETWORK_ERROR",
+        "duration_ms": 1,
+        "created_at": "2026-12-17T20:34:39.483081+00:00",
+        "updated_at": "2026-12-17T20:34:40.976535+00:00"
+      }
+    ],
+    "webhook_projects": [
+      {
+        "id": "01a285b6-c635-774d-a255-759d9b2212ff",
+        "webhook_id": "01a285b6-c634-7024-87e0-9eca50a2c0ec",
+        "project_id": "01a285b6-c3dd-713c-9419-6f49ffcaeb7c",
+        "created_at": "2026-12-17T20:34:37.743293+00:00",
+        "updated_at": "2026-12-17T20:34:37.743293+00:00"
+      }
+    ],
+    "webhooks": [
+      {
+        "id": "01a285b6-c634-7024-87e0-9eca50a2c0ec",
+        "name": "Deployments",
+        "url": "https://hooks.example.invalid/toppo",
+        "secret_sealed": "v1.sRVj9xo4XUQWZjFI.w1dCYhoMrwKTzQU93HtVGQ.2Hfs_w0amNc1b_hxA86KbnR__c3qfkVEurmGKrK0CiaW4M8M7O_NcS5O7WTF8l2dkcw",
+        "events": ["issue.created", "issue.commented", "issue.statusChanged"],
+        "all_projects": false,
+        "allow_private": false,
+        "enabled": true,
+        "failures": 0,
+        "last_error": null,
+        "created_by_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "created_at": "2026-12-17T20:34:37.743293+00:00",
+        "updated_at": "2026-12-17T20:34:37.743293+00:00"
+      },
+      {
+        "id": "01a285b6-c63e-7490-bb21-48c4283baeba",
+        "name": "Team chat",
+        "url": "https://chat.example.invalid/hooks/toppo",
+        "secret_sealed": "v1.f5uEnI15EXoDKmPA.Lmh5QjfaKRtkv97uwMSrWQ.kM3PjQxpkSzgPh3kuKMEyTlyP2lTu_0qyTrrUXkOd-4DquDr_PbzieVxFCnN81kDeOQ",
+        "events": ["issue.created"],
+        "all_projects": true,
+        "allow_private": false,
+        "enabled": false,
+        "failures": 0,
+        "last_error": null,
+        "created_by_id": "01a285b6-c375-75ee-8849-7989a49aa756",
+        "created_at": "2026-12-17T20:34:37.754893+00:00",
+        "updated_at": "2026-12-17T20:34:37.762631+00:00"
+      }
+    ],
+    "workflow_statuses": [
+      {
+        "id": "01a16286-f097-728e-8429-a636fe6a8ba0",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "status_id": "01a16286-f097-76c3-99ef-142009179f39",
+        "position": 0,
+        "is_initial": true,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a16286-f097-76fd-a12f-c4e528008154",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "status_id": "01a16286-f097-7910-adf1-e82c47706491",
+        "position": 3,
+        "is_initial": false,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a16286-f097-7896-93d3-94335035dec0",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "status_id": "01a16286-f097-7d2f-8165-6070ac26c187",
+        "position": 4,
+        "is_initial": false,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a16286-f097-7b84-b497-9e484c1b6b09",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "status_id": "01a16286-f097-7230-ae0a-2665141a1c79",
+        "position": 1,
+        "is_initial": false,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a16286-f097-7ce6-80c3-8b1f10af70f4",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "status_id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+        "position": 2,
+        "is_initial": false,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      }
+    ],
+    "workflow_transitions": [
+      {
+        "id": "01a285b6-c667-76dc-a199-2d562cb7b3cc",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "from_status_id": "01a16286-f097-76c3-99ef-142009179f39",
+        "to_status_id": "01a16286-f097-7d2f-8165-6070ac26c187",
+        "created_at": "2026-12-17T20:34:37.783455+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a285b6-c667-76dd-9f1a-e80b9a75f7b2",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "from_status_id": "01a16286-f097-76c3-99ef-142009179f39",
+        "to_status_id": "01a16286-f097-7230-ae0a-2665141a1c79",
+        "created_at": "2026-12-17T20:34:37.783455+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a285b6-c667-76de-aeb5-9e771d1d97a1",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "from_status_id": "01a16286-f097-7230-ae0a-2665141a1c79",
+        "to_status_id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+        "created_at": "2026-12-17T20:34:37.783455+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a285b6-c667-76df-b6e7-dd877d28a060",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "from_status_id": "01a16286-f097-76c3-99ef-142009179f39",
+        "to_status_id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+        "created_at": "2026-12-17T20:34:37.783455+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a285b6-c667-76e0-9ffa-65fbef487685",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "from_status_id": "01a16286-f097-7910-adf1-e82c47706491",
+        "to_status_id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+        "created_at": "2026-12-17T20:34:37.783455+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a285b6-c667-76e1-bf15-5fa32358ee86",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "from_status_id": "01a16286-f097-7230-ae0a-2665141a1c79",
+        "to_status_id": "01a16286-f097-7d2f-8165-6070ac26c187",
+        "created_at": "2026-12-17T20:34:37.783455+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a285b6-c667-76e2-a230-03a1cc605f09",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "from_status_id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+        "to_status_id": "01a16286-f097-7230-ae0a-2665141a1c79",
+        "created_at": "2026-12-17T20:34:37.783455+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a285b6-c667-76e3-8465-d259b5f3ceaf",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "from_status_id": "01a16286-f097-7d2f-8165-6070ac26c187",
+        "to_status_id": "01a16286-f097-7230-ae0a-2665141a1c79",
+        "created_at": "2026-12-17T20:34:37.783455+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a285b6-c667-76e4-b7f6-35e37a2545e3",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "from_status_id": "01a16286-f097-7910-adf1-e82c47706491",
+        "to_status_id": "01a16286-f097-7d2f-8165-6070ac26c187",
+        "created_at": "2026-12-17T20:34:37.783455+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a285b6-c667-76e5-a81e-e15774c000ee",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "from_status_id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+        "to_status_id": "01a16286-f097-7910-adf1-e82c47706491",
+        "created_at": "2026-12-17T20:34:37.783455+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      },
+      {
+        "id": "01a285b6-c667-76e6-8057-594da3f0d61b",
+        "workflow_id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "from_status_id": "01a16286-f097-797e-8ffe-9d08ab570fed",
+        "to_status_id": "01a16286-f097-7d2f-8165-6070ac26c187",
+        "created_at": "2026-12-17T20:34:37.783455+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00"
+      }
+    ],
+    "workflows": [
+      {
+        "id": "01a16286-f096-7c5d-94b4-022c1ffb35a5",
+        "project_id": null,
+        "created_at": "2026-12-17T20:34:36.319995+00:00",
+        "updated_at": "2026-12-17T20:34:37.783455+00:00",
+        "mode": "defined"
+      }
+    ]
+  }
+}
